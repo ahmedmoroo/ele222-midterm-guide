@@ -8,17 +8,9 @@
 .filterbar{border-top:1px solid var(--line);background:var(--bg)}
 .filter-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px max(16px,env(safe-area-inset-left,0px)) 6px max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:1100px){.filter-in{max-width:1560px}}
-.modes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pill{font:inherit;font-size:.82rem;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:4px 12px;cursor:pointer;min-height:32px;transition:border-color .12s,background .12s}
-.pill:hover{border-color:var(--accent)}
-.pill[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-:root[data-theme="dark"] .pill[aria-pressed="true"]{color:#071214}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill[aria-pressed="true"]{color:#071214}}
-.jumps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
-.jumps a{font-size:.8rem;font-weight:700;text-decoration:none;color:var(--muted);padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--surface)}
+.jumps{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;align-items:center;scrollbar-width:thin;padding-bottom:2px;width:100%}
+.jumps a{font-size:.8rem;font-weight:700;text-decoration:none;color:var(--muted);padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
 .jumps a:hover{color:var(--accent);border-color:var(--accent)}
-.mode-count{font-size:.78rem;color:var(--muted);font-weight:700;padding:0 4px}
-.mode-hidden{display:none!important}
 /* Simulink inline SVG block diagrams on lined paper */
 .simdiag{overflow-x:auto;margin:8px 0 10px;-webkit-overflow-scrolling:touch;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px}
 .simdiag svg{display:block;min-width:560px;width:100%;height:auto}
@@ -26,9 +18,10 @@
 .sb-sub{font-family:var(--f-body);font-size:10.5px;font-weight:700;fill:var(--muted)}
 .sb-sig{font-family:var(--f-hand);font-size:12px;font-weight:700;fill:var(--accent)}
 html{scroll-padding-top:116px}
+h3.part{margin:1.8em 0 .7em;padding:8px 14px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:1.08rem}
 
 </style>
-<title>ELE222 Complete Guide — MATLAB &amp; Simulink (Midterm + Final)</title>
+<title>ELE222 Final Guide — MATLAB &amp; Simulink from zero</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap">
@@ -61,7 +54,7 @@ html{scroll-padding-top:116px}
   --def:#8cb8ff; --def-bg:#16243a; --tip:#7fd6a0; --tip-bg:#142a1d; --trap:#ffb769; --trap-bg:#2f2213;
   --err:#ff8f86; --err-bg:#331816; --mem:#c5a6ff; --mem-bg:#241a38; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
 @media (min-width:760px){body{font-size:18px}}
@@ -205,106 +198,51 @@ main,.top-in{max-width:1560px}
 <body>
 
 <div class="top"><div class="top-in">
-  <div class="brand">ELE222 Complete Guide<small>Midterm + Final · L1–L8 &amp; Simulink</small></div>
+  <div class="brand">ELE222 Final Guide<small>MATLAB L1–L8 &amp; Simulink</small></div>
   <button class="btn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme: Auto</button>
   <button class="btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="drawer">Contents</button>
 </div>
-<div class="filterbar"><div class="filter-in">
-  <div class="modes" role="group" aria-label="Study mode filter">
-    <button class="pill" data-mode="all" aria-pressed="true" type="button">All (Full Course)</button>
-    <button class="pill" data-mode="final" aria-pressed="false" type="button">Final Focus (New + Simulink)</button>
-    <button class="pill" data-mode="must" aria-pressed="false" type="button">MUST DO Only</button>
-    <span class="mode-count" id="modeCount"></span>
-  </div>
-  <div class="jumps" aria-label="Quick section jumps">
-    <a href="#finals-map">Finals Map</a>
-    <a href="#l1">L1–L7</a>
-    <a href="#fin-matlab">Final MATLAB</a>
-    <a href="#l8">L8</a>
-    <a href="#sim1">Simulink</a>
-    <a href="#sim-blocks">Blocks Sheet</a>
-    <a href="#sim4">Ex 1–9</a>
-  </div>
-</div></div>
+<div class="filterbar"><div class="filter-in"><nav class="jumps" aria-label="Jump to chapter">
+    <a href="#l1">L1</a><a href="#l2">L2</a><a href="#l3">L3</a><a href="#l4">L4</a><a href="#l5">L5</a><a href="#l6">L6</a><a href="#l7">L7</a><a href="#l8">L8</a>
+    <a href="#fin-matlab">Final MATLAB</a><a href="#sim1">Sim 1</a><a href="#sim2">Sim 2</a><a href="#sim3">Sim 3</a><a href="#sim4">Sim 4</a>
+    <a href="#sim-blocks">Blocks sheet</a><a href="#quick">Quick-fire</a><a href="#cheat">Cheat sheet</a>
+  </nav></div></div>
 <div class="prog" id="prog"></div></div>
 
 <div class="drawer" id="drawer" hidden><nav aria-label="Contents"><h2>Contents</h2><ol id="tocList"></ol></nav></div>
 
 <main id="top">
 
-<section class="sec hero" id="now" data-scope="both">
-  <p class="eyebrow">Computer Applications · ELE222 · Complete Guide (Midterm + Final · L1–L8 &amp; Simulink)</p>
-  <h1>ELE222 Complete Guide: MATLAB &amp; Simulink, from zero</h1>
-  <p class="lede">Everything for both the Midterm and the <b>Final Exam</b> in one place: Lectures 1–7, the new Final-only MATLAB problems, Lecture 8 (Interpolation &amp; Curve Fitting), and the complete <b>MATLAB Simulink</b> guide with all Exercises 1–9 and 4 years of Past Finals (2020–2024) solved.</p>
-  <div class="stats">
-    <div class="stat"><b>8 + Sim</b><span>MATLAB lectures + 19-chapter Simulink guide</span></div>
-    <div class="stat"><b>58</b><span>solved cards (midterms, 4 past finals, sheets 1–7 &amp; Simulink Ex 1–9)</span></div>
-    <div class="stat"><b>16</b><span>marked MUST DO: the highest-repeat MATLAB + Simulink exam questions</span></div>
-    <div class="stat"><b>1 A4</b><span>printed Simulink blocks sheet allowed in the Final (no handwriting!)</span></div>
+<section class="sec hero" id="now">
+  <p class="eyebrow">Computer Applications · ELE222 · Final exam guide</p>
+  <h1>ELE222 from zero: MATLAB &amp; Simulink</h1>
+  <p class="lede">Every lecture, every sheet question and every past final in one page. Read it from top to bottom: each chapter teaches the idea first, then you practise on the real exam questions.</p>
+  <div class="box def"><span class="bt">How every chapter works</span>
+    <ol class="tight">
+      <li><b>Part A · Learn</b>: the idea from zero, with small examples and the exact MATLAB output.</li>
+      <li><b>Common mistakes</b>: the errors that lose marks.</li>
+      <li><b>Self-check</b>: answer in your head, then open to check.</li>
+      <li><b>Part B · Practice</b>: solved sheet and exam questions. The picture is the original question, the lined paper is what you write, the dark box is the Command Window output, and "Line by line" explains it.</li>
+    </ol></div>
+  <h3>The route</h3>
+  <ol class="tight">
+    <li><a href="#l1">Lectures 1–8</a>: MATLAB, in order.</li>
+    <li><a href="#fin-matlab">Final exam MATLAB problems</a>: the new twists that appear only in finals.</li>
+    <li><a href="#sim1">Simulink 1–4</a>: blocks, logic, equations, then every exercise and past-final question.</li>
+    <li><a href="#quick">Quick-fire theory</a> and the <a href="#cheat">cheat sheet</a> for the last hour.</li>
+  </ol>
+  <div class="box err"><span class="bt">Exam rule</span>
+    <p><b>Simulink is 20–30% of the final</b> (17–30 marks). You may bring <b>one printed double-sided A4 sheet of the Simulink blocks chart (<a href="#sim-blocks">Fig. VII</a>)</b> with no handwriting on it.</p>
   </div>
-  <div class="box err"><span class="bt">Final Exam Day Rule (printed on 2023 &amp; 2024 Finals)</span>
-    <p><b>Simulink is 20–30% of the Final Exam</b> (17–30 marks). You are officially allowed to bring <b>one printed double-sided A4 sheet of the Simulink Commonly Used Blocks (<a href="#sim-blocks">Fig. VII</a>)</b> into the exam hall — with <b>zero handwriting on it</b>. Use the <b>Final Focus</b> or <b>MUST DO Only</b> toggle in the top bar whenever you want to focus strictly on Finals!</p>
-  </div>
-  <div class="box tip"><span class="bt">How to write your answer on paper (MATLAB + Simulink)</span>
+<div class="box tip"><span class="bt">How to write your answer on paper (MATLAB + Simulink)</span>
     <ol class="tight">
       <li><b>MATLAB questions:</b> start every program with <code>clear all</code> and <code>clc</code>, use <code>%%</code> section headers, put <code>;</code> where output isn't needed, and copy the dark Command Window box whenever the question asks for output.</li>
       <li><b>Circuits:</b> write the mesh/nodal equations first (cards 2.3, 2.5, 2.6, F.2), then the matrix code — it earns method marks even if one number slips.</li>
       <li><b>Simulink questions:</b> draw clean boxes/triangles/circles with exact block names from Fig. VII, label key signals (<code>v1</code>, <code>vo</code>, <code>y'</code>, <code>y''</code>), and write a short <b>Block Parameters</b> bullet list underneath (Amplitude, Frequency in <b>rad/s</b>, Phase in <b>rad</b>, Threshold, Save format <code>Array</code>).</li>
-      <li><b>Short answers:</b> 1-sentence block definitions (Final 2020/21 Q5) and theory side-questions live in <a href="#sim1">Simulink 1</a> and <a href="#quick">Quick-Fire</a>.</li>
+      <li><b>Short answers:</b> 1-sentence block definitions (Final 2020/21 Q5) and theory side-questions live in <a href="#sim1">Simulink 1</a> and the <a href="#quick">Quick-fire</a> section.</li>
     </ol></div>
-  <h3>How each card works</h3>
-  <div class="tbl"><table><tbody>
-    <tr><td><span class="chip hot">Final 2023/24 Q9</span> <span class="chip">All Sheets Ex 9</span> <span class="chip must">MUST DO</span></td><td>Where the question comes from, and whether it is a high-repeat exam priority</td></tr>
-    <tr><td><b>The picture</b></td><td>The question or circuit diagram exactly as printed in your exam or sheet</td></tr>
-    <tr><td><b>The lined paper</b></td><td>What you write or draw on your answer sheet: MATLAB code or Simulink block diagram + parameters</td></tr>
-    <tr><td><b>The dark box / sketch</b></td><td>Command Window output or Scope waveform to sketch when asked</td></tr>
-    <tr><td><b>Line by line / Block by block</b></td><td>Why each important line or Simulink block is there</td></tr>
-  </tbody></table></div>
-  <h3>Final Exam Study Plan (about 10–12 hours)</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Time</th><th>What to study</th><th>MUST DO cards</th></tr></thead>
-    <tbody>
-      <tr><td>2:00</td><td><b>Simulink 1–3:</b> 30-block sheet, Switch/If, Logic vs Fcn, To Workspace, ODE 4-step recipe</td><td><a href="#sim-blocks">Blocks Sheet</a></td></tr>
-      <tr><td>3:00</td><td><b>Simulink 4:</b> Solved Exercises 1–9 + Past Final problems (XOR/Fcn, Van der Pol, 3-ph Rectifier, SCR Gate, PID)</td><td><a href="#sim-ex8">S.8</a>, <a href="#sim-q1">S.9</a>, <a href="#sim-q2">S.10</a>, <a href="#sim-q3">S.11</a>, <a href="#sim-q4">S.12</a>, <a href="#sim-q7">S.13</a></td></tr>
-      <tr><td>2:00</td><td><b>Final MATLAB Extras + L8:</b> AC V/I phase shift detector, E1/E3 mesh sweep, 0.7V rectifier, interp1/polyfit</td><td><a href="#f1">F.1</a>, <a href="#f2">F.2</a>, <a href="#c82">8.2</a></td></tr>
-      <tr><td>3:00</td><td><b>MATLAB Core Revision (L1–L7):</b> Circuits (3-phase sweep, mesh), truth table + while check, flowcharts, feeder</td><td><a href="#s1">1.3</a>, <a href="#s3">2.3</a>, <a href="#s5">2.5</a>, <a href="#s11">6.3</a>, <a href="#s13">7.4</a></td></tr>
-      <tr><td>0:30</td><td><b>Final check:</b> 1-sentence Simulink block functions + theory quick-fire</td><td><a href="#quick">Quick-Fire</a></td></tr>
-    </tbody></table></div>
-</section>
-<section class="sec" id="files" data-scope="both">
-  <p class="eyebrow">Start here</p>
-  <h2>What is in your folder</h2>
-  <div class="tbl"><table>
-    <thead><tr><th>File</th><th>Contains</th><th>Use</th></tr></thead>
-    <tbody>
-      <tr><td>Lecture 01</td><td>Course outline (13 chapters), MATLAB windows, variables, built-in functions (math, rounding, trig, max/min, mean/median/mode, sum/prod/cumsum, sort/sortrows, rand), complex numbers</td><td>Ch 1</td></tr>
-      <tr><td>Lecture 02 (+ version B)</td><td>Defining matrices, colon, indexing, <code>linspace</code>, <code>.*</code>, <code>meshgrid</code>, special matrices; worked Sheet 1 Q19 (feeder), Sheet 2 Q6 (PV), Q13 (3-phase)</td><td>Ch 2</td></tr>
-      <tr><td>Lecture 03 (+ version B)</td><td>Plotting: plot styles, axis, legend, text, subplot, polar, log plots, bar / pie / hist, plotyy, plot3, mesh / surf; worked Sheet 3 Q1, Q5, Q8, Q10</td><td>Ch 3</td></tr>
-      <tr><td>Lecture 04</td><td>Function M-files, multiple inputs/outputs, toolbox path, subfunctions; worked Sheet 4 Q2–Q3 (sin series)</td><td>Ch 4</td></tr>
-      <tr><td>Lecture 05</td><td>input, disp, num2str, fprintf formats, ginput, debugging; Quiz (Δ→Y); worked Final 17/1/2022 Q4 (3-phase) and Sheet 4 Q6 (two-bus)</td><td>Ch 5</td></tr>
-      <tr><td>Lecture 06</td><td>Relational / logical operators, flowchart shapes, find, if / else / elseif, switch, menu; worked Sheet 6 Q2, Q5, Q9 (gates, decoder)</td><td>Ch 6</td></tr>
-      <tr><td>Lecture 07</td><td>for, while, break / continue, midpoint break, nested loops; worked Sheet 7 Q4, Q10 (PV), Final 11/3/2021 Q5–Q6</td><td>Ch 7</td></tr>
-      <tr><td>Lecture 08</td><td>Interpolation (<code>interp1</code> linear/spline) &amp; Curve Fitting (<code>polyfit</code>/<code>polyval</code>)</td><td>Ch 8 (<a href="#l8">included</a>)</td></tr>
-      <tr><td>تطبيقات حاسب … 2021-2022.pdf</td><td>Full scanned course book (291 MB), same chapters as the slides</td><td>Backup only</td></tr>
-      <tr><td>MATLAB Mids.pdf</td><td>5 midterms: 27-12-2020 (model answer), an undated 60-min one, 2023/24, 2024/25 ("Mid Term Matlab 25"), 16-11-2025</td><td>Most important</td></tr>
-      <tr><td>Quiz 2</td><td>Relay operating-time function + plot + tables</td><td>Function practice</td></tr>
-      <tr><td>Finals 20-21 … 23-24</td><td>4 complete past finals (16 scanned pages): 70–80% MATLAB + 20–30% Simulink</td><td><b>Core (<a href="#finals-map">analysed</a>)</b></td></tr>
-      <tr><td>All Sheets.pdf</td><td>All Ch 1–7 sheets (p.1–30) + 19-chapter Simulink guide (p.31–122) + Simulink Exercises 1–9 &amp; Fig. VII (p.123–135)</td><td><b>Core (<a href="#sim1">Simulink</a>)</b></td></tr>
-      <tr><td>Sheets Ch 1, 2, 3, 4&amp;5, 6, 7</td><td>Exercise sheets. Many midterm questions are copied from them word for word</td><td>Core</td></tr>
-    </tbody></table></div>
-  <div class="box def"><span class="bt">About the duplicate versions</span>
-    <ul class="tight">
-      <li><b>Lecture 2 vs version B:</b> the same 34 slides; only the page size differs (version B is 4:3). Its file title says "BEE3133 Electrical Power Systems", which is leftover template metadata. The content is ELE222 Chapter 2. Use either.</li>
-      <li><b>Lecture 3 vs version B:</b> identical except a tiny change on slide 9. Use either.</li>
-      <li><b>Sheet 1 (two copies):</b> same 6 pages of text; the 7-page copy only adds a blank page. Keep either.</li>
-      <li>Nothing in the folder belongs to a different course.</li>
-    </ul></div>
-</section>
-<section class="sec" id="exams" data-scope="both">
-  <p class="eyebrow">Start here</p>
-  <h2>What the doctor asks: past-exam analysis</h2>
-  <h3 id="finals-map">Past Finals Analysis (2020/21 – 2023/24 · Damietta Univ. ELE222)</h3>
-  <div class="tbl"><table>
+  <h3>What the final looks like (past finals 2021–2024)</h3>
+<div class="tbl"><table>
     <thead><tr><th>Final Exam</th><th>Marks (MATLAB + Simulink)</th><th>MATLAB Questions</th><th>Simulink Questions</th></tr></thead>
     <tbody>
       <tr><td><b>11/3/2021</b> (20-21)</td><td>80 (60 + <b>20 Sim</b>)</td><td>Q1 v1, v2 odd harmonics plot · Q2 2-loop mesh E2=0:0.1:20 + <code>plossfun</code> (while) · Q3 Series RLC resonance + semilogx · Q4 5-NAND truth table (while) + timing · Q5 Alternating harmonic flowchart · Q6 3-ph bridge waveforms</td><td><b>P2 Q1</b> v1+v2 odd harmonics · <b>Q2</b> <code>To Workspace</code> · <b>Q3</b> 5-NAND timing (3 subplots) · <b>Q4</b> <code>Fcn</code> for x(x+y'+z) · <b>Q5</b> 1-sentence function of 10 blocks</td></tr>
@@ -312,113 +250,14 @@ main,.top-in{max-width:1560px}
       <tr><td><b>9/1/2023</b> (22-23)</td><td>100 (70 + <b>30 Sim</b>)</td><td>Q1a x=-9:3:12 math funcs · Q1b–d AC V/I phase shift UPF/Lead/Lag (<code>switch-case</code>) + unknown pure &amp; distorted frequency · Q2a 3-ph star f=25:250Hz + plot · Q2b Two flowcharts (<code>fact2</code> &amp; ln 2)</td><td><b>Q3a</b> XOR F=A'B+AB' timing (3 subplots) · <b>Q3b</b> Half-wave SCR thyristor gate control (α=0..180°) · <b>Q3c</b> Van der Pol ODE y''+μ(y²−1)y'+y=0 + Scope(3) + Workspace + From/Goto</td></tr>
       <tr><td><b>13/1/2024</b> (23-24)</td><td>80 (63 + <b>17 Sim</b>)</td><td>Q1 x=-9:0.2:12 math + positive multiples of 3 (for) + flowchart · Q2 Transmission line drawing · Q3 5-NAND truth table + flowchart · Q4 24-h Feeder table (12 parts) · Q5 Mesh E1 &amp; E3 sweep (0.2 V) + <code>plossfun</code> · Q6 AC V/I phase shift &amp; PF detector</td><td><b>Q7</b> PID feedback loop analysis (blocks, Step settings, + feedback, Mux redraw) · <b>Q8</b> Add complex currents i1=10+j20, i2=30∠−45° → I_rms · <b>Q9</b> Half-wave SCR thyristor gate control (with phase shift)</td></tr>
     </tbody></table></div>
-  <div class="box mem"><span class="bt">What repeats most in Finals (highest ROI)</span>
-    <ul class="tight">
-      <li><b>Simulink Logic + <code>Fcn</code> + <code>To Workspace</code> (3/4 finals):</b> Card <a href="#sim-q2">S.10</a> — XOR / 5-NAND on 3 Scope subplots, then redo without gates using <code>Mux → Fcn</code>.</li>
-      <li><b>Simulink Half-Wave SCR Gate Control (2/4 finals — BOTH 2023 &amp; 2024!):</b> Card <a href="#sim-q4">S.12</a> — firing angle α ∈ [0°, 180°] driving a controlled <code>Switch</code>.</li>
-      <li><b>Simulink Power/Control Circuits:</b> 3-phase bridge rectifier (<a href="#sim-q3">S.11</a>), Van der Pol ODE with Goto/From (<a href="#sim-ex8">S.8</a>), PID loop analysis (<a href="#sim-q7">S.13</a>), Complex currents (<a href="#sim-q8">S.14</a>).</li>
-      <li><b>MATLAB Finals Core:</b> 2-loop mesh sweep + <code>plossfun.m</code> (3/4 finals, <a href="#f2">F.2</a>), 5-NAND / truth table + <code>while</code> (3/4 finals, <a href="#s11">6.3</a>), AC V/I phase shift UPF/Lead/Lag (2023 &amp; 2024, <a href="#f1">F.1</a>), 3-phase frequency sweep (2/4 finals, <a href="#s5">2.5</a>).</li>
-    </ul></div>
-  <h3>Midterm Format (for reference)</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Midterm</th><th>Time · marks</th><th>Questions</th></tr></thead>
-    <tbody>
-      <tr><td>27-12-2020</td><td>90 min · 40</td><td>Q1 matrix statistics Fa…Fo [5] · Q2 DC mesh, E2 = 0:0.5:20, function plossfun, table, sketch · Q3 interp1 / polyfit (Lecture 8) · Q4 trace a flowchart for k = 2…6 · Q5 factorial with while check + flowchart</td></tr>
-      <tr><td>Undated (60 min)</td><td>60 min · 25</td><td>Q1 3-phase IbB, VAN [6] + frequency sweep 25–250 Hz [6] · Q2 harmonics across R, L, C with subplot [5] + bar3 of powers [2] · Q3 sin series function [5] + 2 theory points</td></tr>
-      <tr><td>2023/2024</td><td>60 min · 20</td><td>Q1 3-phase (a) [3], (b) 50–25000 Hz [3], (c) subplot of 4 variables [3] · Q2 harmonics [4] + bar3 [2] · Q3 sin series [3] + theory [2]</td></tr>
-      <tr><td>2024/25 ("Mid Term Matlab 25")</td><td>—</td><td>Q1 factorial of a vector, input checking, exact output shown · Q2 draw a transmission-line layout [7] · Q3 matrix statistics [5] · Q4 DC mesh with E2 sweep + plossfun</td></tr>
-      <tr><td>16-11-2025 (newest)</td><td>60 min · 40</td><td>Q1 complex numbers (Sheet 1 Q18) · Q2 houses: demand, S, Q, θ, rand, sortrows, bar, 24-h curve · Q3 AC nodal analysis (Sheet 2 Q14) · Q4 truth table of F = xy + xy' + y'z with input checking · Q5 function powerCircuit with if / elseif</td></tr>
-    </tbody></table></div>
-  <div class="box tip"><span class="bt">The pattern</span>
-    <ul class="tight">
-      <li>Every question says <b>"Write a MATLAB M-file"</b>. There are no pure-theory questions, only 1-mark side questions ("matrix or loop, why?", "what if terms are doubled?").</li>
-      <li>Most questions are <b>sheet questions copied word for word</b>. The newest midterm took Sheet 1 Q18, Sheet 2 Q14 and Sheet 6 Q8.</li>
-      <li>Often you must also <b>write the output as it appears in the Command Window</b>. Practise exact formatting (see card 1.3, card 1.4).</li>
-      <li>Expect 4–5 questions in 60–90 minutes. Write short, clean code with <code>%%</code> section comments, as the doctor does.</li>
-    </ul></div>
-  <h3>Priority map</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Topic</th><th>Lecture</th><th>Sheet</th><th>How it appeared</th><th>Priority</th></tr></thead>
-    <tbody>
-      <tr><td>Circuit solved with matrices: DC mesh / branch, AC nodal, 3-phase mesh, parameter sweep</td><td>L2 (+L5, L7)</td><td>S2 Q8–14, S7 Q11–12</td><td>In all 5 midterms and every final</td><td class="pri p3">★★★</td></tr>
-      <tr><td>Function M-file (main + function), input / disp / fprintf tables</td><td>L4, L5</td><td>S4&amp;5</td><td>plossfun (2020, 2024/25), sin series (2 mids), powerCircuit (2025)</td><td class="pri p3">★★★</td></tr>
-      <tr><td>if / elseif, logical operators, input checking, truth tables</td><td>L6</td><td>S6 Q2–9</td><td>Truth table (2025), checks in factorial (2020, 2024/25)</td><td class="pri p3">★★★</td></tr>
-      <tr><td>for / while loops, counters, factorial, flowchart reading and tracing</td><td>L7</td><td>S7</td><td>2020 Q4, Q5; 2024/25 Q1</td><td class="pri p3">★★★</td></tr>
-      <tr><td>max / min / mean / median / mode / sort / sortrows with exact output</td><td>L1</td><td>S1 Q12–16</td><td>2020 Q1, 2024/25 Q3</td><td class="pri p3">★★★</td></tr>
-      <tr><td>Complex numbers: abs, angle, conj, ', real, imag</td><td>L1</td><td>S1 Q18</td><td>2025 Q1; needed in every AC circuit</td><td class="pri p3">★★★</td></tr>
-      <tr><td>Plotting: styles, subplot, legend, bar / bar3, plot + text drawings</td><td>L3</td><td>S3</td><td>Harmonics (2 mids), subplot (2023/24), drawing (2024/25), bar (2025)</td><td class="pri p2">★★</td></tr>
-      <tr><td>Harmonic waveforms across R / L / C, odd-harmonic symmetry</td><td>L3</td><td>S3 Q5–9</td><td>Two older midterms</td><td class="pri p2">★★</td></tr>
-      <tr><td>Feeder loading (S, pf, CB rating, sortrows), houses / demand</td><td>L2</td><td>S1 Q19</td><td>2025 Q2 (houses), final 2024</td><td class="pri p2">★★</td></tr>
-      <tr><td>PV I-V data, maximum power point with max / loops</td><td>L2, L3, L7</td><td>S2 Q6–7, S3 Q10, S7 Q9–10</td><td>Not in a midterm yet</td><td class="pri p2">★★</td></tr>
-      <tr><td>Desktop windows, diary, variable-name rules</td><td>L1</td><td>S1 Q1–6</td><td>Never asked</td><td class="pri p1">★</td></tr>
-      <tr><td>Simulink: Logic (5-NAND/XOR), <code>Fcn</code>, <code>To Workspace</code>, 30-block sheet</td><td>Sim 1–2, 4</td><td>All Sheets Ex 9</td><td>In ALL 4 Finals (2021–2024)</td><td class="pri p3">★★★</td></tr>
-      <tr><td>Simulink: Power/Control (SCR Gate, 3-ph Rectifier, Van der Pol ODE, PID)</td><td>Sim 3–4</td><td>All Sheets Ex 7–9</td><td>In ALL 4 Finals (SCR in 2023 &amp; 2024!)</td><td class="pri p3">★★★</td></tr>
-      <tr><td>AC V/I phase shift detector (UPF / Lead / Lag) &amp; frequency measurement</td><td>L4–L6</td><td>Final Extras</td><td>Final 2023 &amp; Final 2024</td><td class="pri p3">★★★</td></tr>
-      <tr><td>Interpolation (<code>interp1</code>) &amp; Curve Fitting (<code>polyfit</code>/<code>polyval</code>)</td><td>L8</td><td>Mid 2020 Q3</td><td>Mid 2020 Q3 (good backup for Final)</td><td class="pri p2">★★</td></tr>
-    </tbody></table></div>
-  <p class="muted">Use this as a guide, not a promise. Past exams show habits; the doctor can still write a new question on any lecture topic.</p>
+<div class="navrow"><a href="#l1">Lecture 1 →</a></div>
 </section>
-<section class="sec" id="big" data-scope="mid">
-  <p class="eyebrow">Start here</p>
-  <h2>The big picture</h2>
-  <p>This course teaches MATLAB as an engineer's calculator and plotter. Almost every exam question is an electrical problem (a circuit, a feeder, a PV panel, a logic gate) that you must turn into a short program: <b>enter the data → compute with matrices or loops → show the results with fprintf / plots</b>.</p>
-  <div class="legend">
-    <span class="def" style="color:var(--def)">Blue = definition</span>
-    <span class="tip" style="color:var(--tip)">Green = tip</span>
-    <span class="trap" style="color:var(--trap)">Orange = exam trap</span>
-    <span class="err" style="color:var(--err)">Red = common mistake</span>
-    <span class="mem" style="color:var(--mem)">Purple = memorise</span>
-  </div>
-  <h3>Lecture → exam question</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Lecture</th><th>Skill</th><th>Typical question</th></tr></thead>
-    <tbody>
-      <tr><td>L1 Introduction</td><td>Built-in functions, complex numbers</td><td>"Find max of each column and the row where it occurs… write the output"</td></tr>
-      <tr><td>L2 Matrices</td><td>Building and indexing matrices, solving <code>A*I = B</code></td><td>"Find the current in R3 using mesh analysis"</td></tr>
-      <tr><td>L3 Plotting</td><td>plot, subplot, styles, bar, bar3</td><td>"Draw v and i for R, L, C using subplot"</td></tr>
-      <tr><td>L4 Functions</td><td><code>function out = name(in)</code></td><td>"Losses must be calculated in plossfun.m"</td></tr>
-      <tr><td>L5 Input / output</td><td>input, disp, fprintf</td><td>"Print a table using disp and fprintf"</td></tr>
-      <tr><td>L6 Selection</td><td>if / elseif / else, switch, find, &amp; |</td><td>"If the user enters a value not 1 or 0, warn and re-enter"</td></tr>
-      <tr><td>L7 Loops</td><td>for, while, break</td><td>"Vary E2 from 0 to 20 in steps of 0.5 and find when I1 = 0"</td></tr>
-    </tbody></table></div>
-  <h3>Glossary of symbols and commands</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Write</th><th>Meaning</th><th>Example → result</th></tr></thead>
-    <tbody>
-      <tr><td><code>;</code></td><td>End of statement, hides the output</td><td><code>x=5;</code> prints nothing</td></tr>
-      <tr><td><code>%</code>, <code>%%</code></td><td>Comment; <code>%%</code> starts a code section</td><td><code>%% Q1_a</code></td></tr>
-      <tr><td><code>clear all</code>, <code>clc</code></td><td>Delete all variables; clear the Command Window</td><td>first two lines of every answer</td></tr>
-      <tr><td><code>a:s:b</code></td><td>Row from a to b in steps of s</td><td><code>0:0.5:2</code> → 0 0.5 1 1.5 2</td></tr>
-      <tr><td><code>linspace(a,b,n)</code></td><td>n evenly spaced points</td><td><code>linspace(300,3000,20)</code></td></tr>
-      <tr><td><code>A(r,c)</code>, <code>A(:,c)</code>, <code>A(r,:)</code>, <code>A(k)</code>, <code>A(:)</code></td><td>Element; column; row; k-th element counting down columns; everything as one column</td><td><code>M(8)</code> of a 3×5 M is row 2, column 3</td></tr>
-      <tr><td><code>'</code> and <code>.'</code></td><td>Conjugate transpose; plain transpose</td><td><code>(1+2i)'</code> → 1 − 2i</td></tr>
-      <tr><td><code>*</code> vs <code>.*</code>, <code>^</code> vs <code>.^</code>, <code>/</code> vs <code>./</code></td><td>Matrix operation vs element-by-element</td><td><code>[1 2].*[3 4]</code> → 3 8</td></tr>
-      <tr><td><code>inv(A)*B</code>, <code>A^-1*B</code>, <code>A\B</code></td><td>Solve the system A·X = B</td><td>mesh / nodal currents</td></tr>
-      <tr><td><code>size</code>, <code>length</code></td><td>[rows, cols]; the larger dimension</td><td><code>length(ones(3,5))</code> → 5</td></tr>
-      <tr><td><code>max</code>, <code>min</code></td><td>Largest / smallest of each column; <code>[v,k]=max(x)</code> also gives the position</td><td>see card 1.3</td></tr>
-      <tr><td><code>mean</code>, <code>median</code>, <code>mode</code></td><td>Average, middle value, most frequent (smallest if none repeat), each column</td><td>see card 1.3</td></tr>
-      <tr><td><code>sum</code>, <code>prod</code>, <code>cumsum</code>, <code>cumprod</code></td><td>Totals / running totals, each column</td><td><code>cumsum([1 5 3])</code> → 1 6 9</td></tr>
-      <tr><td><code>sort</code>, <code>sortrows(x,n)</code></td><td>Sort each column; sort whole rows by column n</td><td><code>sort(x,'descend')</code></td></tr>
-      <tr><td><code>rand</code>, <code>randn</code></td><td>Uniform 0–1; normal (mean 0, variance 1)</td><td><code>0.8+0.4*rand(1,3)</code> → between 0.8 and 1.2</td></tr>
-      <tr><td><code>abs</code>, <code>angle</code>, <code>conj</code>, <code>real</code>, <code>imag</code></td><td>Magnitude, angle (rad), conjugate, parts of a complex number</td><td>see card 1.4</td></tr>
-      <tr><td><code>sind</code>, <code>cosd</code>, <code>atand</code>, <code>acosd</code></td><td>Trig in degrees</td><td><code>120*(cosd(60)+j*sind(60))</code> = 120∠60°</td></tr>
-      <tr><td><code>round</code>, <code>fix</code>, <code>floor</code>, <code>ceil</code>, <code>rem</code></td><td>Nearest; toward 0; down; up; remainder</td><td><code>fix(-8.6)</code> → −8, <code>floor(-8.6)</code> → −9</td></tr>
-      <tr><td><code>find(cond)</code></td><td>Positions where the condition is true</td><td><code>find([8 11 9]&gt;=10)</code> → 2</td></tr>
-      <tr><td><code>&amp; | ~</code>, <code>&amp;&amp; ||</code>, <code>xor</code></td><td>AND, OR, NOT (element-wise); scalar short-circuit versions; exclusive OR</td><td><code>~xor(a,b)</code> = XNOR</td></tr>
-      <tr><td><code>== ~= &lt; &lt;= &gt; &gt;=</code></td><td>Comparisons, give 1 (true) or 0 (false)</td><td><code>5&lt;1</code> → 0</td></tr>
-      <tr><td><code>input('txt')</code>, <code>input('txt','s')</code></td><td>Ask for a number / matrix; ask for text</td><td><code>R=input('Enter R = ');</code></td></tr>
-      <tr><td><code>disp(x)</code>, <code>num2str</code></td><td>Show a value or text; number → text</td><td><code>disp(['P = ' num2str(P)])</code></td></tr>
-      <tr><td><code>fprintf('%8.2f\n',x)</code></td><td>Formatted print: width 8, 2 decimals, new line</td><td>see Lecture 5</td></tr>
-      <tr><td><code>return</code>, <code>break</code>, <code>continue</code></td><td>Stop the program; leave the loop; skip to the next pass</td><td>input checking</td></tr>
-      <tr><td><code>j</code> or <code>i</code></td><td>√−1 (don't use them as loop counters in AC problems)</td><td><code>zL = j*2*pi*f*L</code></td></tr>
-    </tbody></table></div>
-  <div class="box def"><span class="bt">Electrical symbols used in the exams</span>
-    <p><b>Z</b> impedance = R + jX. <b>X<sub>L</sub> = ωL = 2πfL</b>, <b>X<sub>C</sub> = 1/(ωC)</b>. <b>S = P + jQ</b>, |S| in VA. <b>pf = cos θ = P/|S|</b>. 3-phase line current <b>I = S / (√3·V<sub>line</sub>)</b>. Power in a resistor <b>P = I²R</b>; for a sine of peak V<sub>m</sub> across R, <b>P = V<sub>m</sub>²/(2R)</b>.</p></div>
-</section>
-<section class="sec" id="l1" data-scope="mid">
+
+<section class="sec" id="l1">
 <p class="eyebrow">Lecture 1 · Introduction to MATLAB</p>
 <h2>Lecture 1: your first MATLAB lines</h2>
-<div class="learn"><b>In this lecture</b><ul><li>How a MATLAB program is written and read</li><li>Variables, vectors and matrices</li><li>Built-in functions (sqrt, max, mean, sort…)</li><li>Complex numbers</li></ul><p class="muted">Order: basics → 2 sheet questions → 2 exam questions (both must-do).</p></div>
+<h3 class="part">Part A · Learn</h3>
+<div class="learn"><b>In this lecture</b><ul><li>How a MATLAB program is written and read</li><li>Variables, vectors and matrices</li><li>Built-in functions (sqrt, max, mean, sort…)</li><li>Complex numbers</li></ul></div>
 <div class="zero"><span class="bt">From zero · what MATLAB is and how a program reads</span>
 <p><b>MATLAB is a calculator that understands whole tables of numbers.</b> You type instructions; MATLAB runs them <b>one line at a time, from top to bottom</b>, and shows the result.</p>
 <p>A <b>program</b> (an <b>M-file</b>, because the file ends in <code>.m</code>) is just a list of these lines saved in a file. In the exam, "write a MATLAB M-file" means: write the lines on paper.</p>
@@ -433,7 +272,15 @@ main,.top-in{max-width:1560px}
 <h4>Trace these by hand (cover the right column, then check)</h4><div class="tbl"><table><thead><tr><th>You write</th><th>MATLAB shows</th></tr></thead><tbody><tr><td><span class="mono">a = 5 + 2</span></td><td><span class="mono">a =<br>&nbsp;&nbsp;&nbsp;&nbsp;7</span></td></tr><tr><td><span class="mono">b = 5*2;</span></td><td><span class="mono">(nothing: the ; hides it)</span></td></tr><tr><td><span class="mono">B = 3 + 2*(4+3)</span></td><td><span class="mono">B =<br>&nbsp;&nbsp;&nbsp;&nbsp;17 (brackets first, then ×, then +)</span></td></tr><tr><td><span class="mono">x = [4 1 3]</span></td><td><span class="mono">x =<br>&nbsp;&nbsp;&nbsp;&nbsp;4 &nbsp;&nbsp;1 &nbsp;&nbsp;3</span></td></tr><tr><td><span class="mono">max(x)</span></td><td><span class="mono">ans =<br>&nbsp;&nbsp;&nbsp;&nbsp;4 (no name given, so MATLAB calls it ans)</span></td></tr><tr><td><span class="mono">sort(x)</span></td><td><span class="mono">ans =<br>&nbsp;&nbsp;&nbsp;&nbsp;1 &nbsp;&nbsp;3 &nbsp;&nbsp;4</span></td></tr></tbody></table></div>
 <h4>The one rule for tables: functions work down each column</h4>
 <p>Give <code>max</code>, <code>mean</code>, <code>sort</code>… a table and they answer <b>once per column</b>. To work on rows instead, turn the table on its side first with <code>'</code> (transpose): rows become columns.</p>
-<div class="tbl"><table><thead><tr><th>You write</th><th>Result</th></tr></thead><tbody><tr><td><span class="mono">x = [1 5; 3 2]</span></td><td><span class="mono">x =<br>1 &nbsp;5<br>3 &nbsp;2</span></td></tr><tr><td><span class="mono">max(x)</span></td><td><span class="mono">3 &nbsp;5 (column 1: max of 1,3 · column 2: max of 5,2)</span></td></tr><tr><td><span class="mono">max(x')</span></td><td><span class="mono">5 &nbsp;3 (row 1: max of 1,5 · row 2: max of 3,2)</span></td></tr><tr><td><span class="mono">max(max(x))</span></td><td><span class="mono">5 (the max of the column maxima)</span></td></tr></tbody></table></div></div><article class="card" id="n1">
+<div class="tbl"><table><thead><tr><th>You write</th><th>Result</th></tr></thead><tbody><tr><td><span class="mono">x = [1 5; 3 2]</span></td><td><span class="mono">x =<br>1 &nbsp;5<br>3 &nbsp;2</span></td></tr><tr><td><span class="mono">max(x)</span></td><td><span class="mono">3 &nbsp;5 (column 1: max of 1,3 · column 2: max of 5,2)</span></td></tr><tr><td><span class="mono">max(x')</span></td><td><span class="mono">5 &nbsp;3 (row 1: max of 1,5 · row 2: max of 3,2)</span></td></tr><tr><td><span class="mono">max(max(x))</span></td><td><span class="mono">5 (the max of the column maxima)</span></td></tr></tbody></table></div></div><div class="zero"><span class="bt">More from Lecture 1 · the rest of the toolbox</span><h4>1. The MATLAB desktop and housekeeping commands</h4><ul class="tight"><li><b>Command Window</b>: type a line, press Enter, see the result. <b>Workspace</b>: every variable in memory. <b>Command History</b>: what you typed before. <b>Current Folder</b>: the files MATLAB can see. <b>Editor</b>: where you write M-files.</li><li><code>clc</code> clears the screen. <code>clear all</code> deletes all variables. <code>who</code> / <code>whos</code> list variables (whos adds size and type). <code>format long</code> shows 15 digits, <code>format short</code> goes back to 4 decimals. <code>diary</code> saves the session to a text file.</li><li><b>Variable names</b>: start with a letter, then letters, digits or <code>_</code>. Case matters (<code>a</code> and <code>A</code> are different). No spaces, no <code>-</code>, and not a keyword like <code>if</code>, <code>for</code>, <code>end</code>.</li></ul><h4>2. Math functions</h4><div class="tbl"><table><thead><tr><th>You write</th><th>Result</th><th>Remember</th></tr></thead><tbody><tr><td><span class="mono">sqrt(16)</span></td><td>4</td><td>square root</td></tr><tr><td><span class="mono">abs(-3)</span></td><td>3</td><td>size without sign (magnitude for complex)</td></tr><tr><td><span class="mono">exp(1)</span></td><td>2.7183</td><td>e<sup>x</sup></td></tr><tr><td><span class="mono">log(exp(2))</span></td><td>2</td><td><code>log</code> is ln (natural log)</td></tr><tr><td><span class="mono">log10(1000)</span></td><td>3</td><td>base-10 log</td></tr><tr><td><span class="mono">nthroot(27,3)</span></td><td>3</td><td>real n-th root</td></tr><tr><td><span class="mono">factorial(4)</span></td><td>24</td><td>4·3·2·1</td></tr><tr><td><span class="mono">rem(7,3)</span></td><td>1</td><td>remainder; <code>rem(-7,3)</code> = −1 (keeps the sign)</td></tr><tr><td><span class="mono">sin(pi/2)</span></td><td>1</td><td>trig works in <b>radians</b></td></tr><tr><td><span class="mono">sind(90)</span></td><td>1</td><td>the <code>d</code> versions work in degrees</td></tr><tr><td><span class="mono">asind(0.5)</span></td><td>30</td><td>inverse trig in degrees</td></tr></tbody></table></div><h4>3. Rounding: four functions, one table</h4><div class="tbl"><table><thead><tr><th>x</th><th><span class="mono">round(x)</span></th><th><span class="mono">fix(x)</span></th><th><span class="mono">floor(x)</span></th><th><span class="mono">ceil(x)</span></th></tr></thead><tbody><tr><td>8.6</td><td>9</td><td>8</td><td>8</td><td>9</td></tr><tr><td>−8.6</td><td>−9</td><td>−8</td><td>−9</td><td>−8</td></tr><tr><td>2.5</td><td>3</td><td>2</td><td>2</td><td>3</td></tr></tbody></table></div><p><b>round</b> = nearest. <b>fix</b> = chop toward 0. <b>floor</b> = down the number line. <b>ceil</b> = up the number line.</p><h4>4. Data functions (on x = [4 1 3 1])</h4><div class="tbl"><table><thead><tr><th>You write</th><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="mono">max(x)</span></td><td>4</td><td>largest</td></tr><tr><td><span class="mono">[m,k]=max(x)</span></td><td>m = 4, k = 1</td><td>value <b>and</b> its position</td></tr><tr><td><span class="mono">min(x)</span></td><td>1</td><td>smallest (first one found: position 2)</td></tr><tr><td><span class="mono">sum(x)</span></td><td>9</td><td>total</td></tr><tr><td><span class="mono">prod(x)</span></td><td>12</td><td>4·1·3·1</td></tr><tr><td><span class="mono">cumsum(x)</span></td><td>4 5 8 9</td><td>running total</td></tr><tr><td><span class="mono">mean(x)</span></td><td>2.2500</td><td>average 9/4</td></tr><tr><td><span class="mono">median(x)</span></td><td>2</td><td>middle of 1 1 3 4 → (1+3)/2</td></tr><tr><td><span class="mono">mode(x)</span></td><td>1</td><td>most frequent (smallest if no repeats)</td></tr><tr><td><span class="mono">sort(x)</span></td><td>1 1 3 4</td><td>ascending</td></tr><tr><td><span class="mono">sort(x,'descend')</span></td><td>4 3 1 1</td><td>descending</td></tr><tr><td><span class="mono">length(x)</span></td><td>4</td><td>number of elements (largest dimension)</td></tr><tr><td><span class="mono">size(x)</span></td><td>1 4</td><td>[rows columns]</td></tr></tbody></table></div><p>On a matrix, every one of these works <b>down each column</b>. <code>sortrows(A,n)</code> keeps each row together and sorts the rows by column n (negative n = descending).</p><p><b>Random numbers</b>: <code>rand(1,3)</code> gives 3 numbers between 0 and 1; <code>randn</code> gives normal numbers (mean 0, variance 1). Between a and b: <code>a+(b-a)*rand(m,n)</code>.</p><h4>5. Complex numbers (used in every AC circuit)</h4><div class="tbl"><table><thead><tr><th>You write</th><th>Result</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="mono">z = 3+4j</span></td><td>3.0000 + 4.0000i</td><td><code>i</code> and <code>j</code> both mean √−1</td></tr><tr><td><span class="mono">real(z)</span></td><td>3</td><td>real part</td></tr><tr><td><span class="mono">imag(z)</span></td><td>4</td><td>imaginary part</td></tr><tr><td><span class="mono">abs(z)</span></td><td>5</td><td>magnitude √(3²+4²)</td></tr><tr><td><span class="mono">angle(z)</span></td><td>0.9273</td><td>angle in <b>radians</b></td></tr><tr><td><span class="mono">angle(z)*180/pi</span></td><td>53.1301</td><td>angle in degrees</td></tr><tr><td><span class="mono">conj(z)</span></td><td>3.0000 − 4.0000i</td><td>conjugate</td></tr><tr><td><span class="mono">z'</span></td><td>3.0000 − 4.0000i</td><td><code>'</code> transposes <b>and</b> conjugates</td></tr><tr><td><span class="mono">10*(cosd(30)+j*sind(30))</span></td><td>8.6603 + 5.0000i</td><td>enter a polar value 10∠30°</td></tr></tbody></table></div></div><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li>Using degrees in <code>sin</code>/<code>cos</code>: <code>sin(30)</code> is sin of 30 <b>radians</b>. Use <code>sind(30)</code> or <code>sin(30*pi/180)</code>.</li><li>Using <code>i</code> or <code>j</code> as a loop counter, then using them as √−1 later in the same program.</li><li><code>max(A)</code> on a matrix gives one answer <b>per column</b>, not one number. The overall max is <code>max(max(A))</code> or <code>max(A(:))</code>.</li><li>Forgetting that <code>angle</code> gives radians: multiply by <code>180/pi</code> before writing degrees.</li><li>Writing the output without the variable name line. MATLAB shows <code>a =</code> on one line and the value under it.</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span><code>x = [3 -1 7 2]; [m,k] = max(x)</code>: what are m and k?</summary><div class="ytq">m = 7, k = 3 (7 is the 3rd element).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span>Give <code>round</code>, <code>fix</code>, <code>floor</code>, <code>ceil</code> of −2.5.</summary><div class="ytq">round → −3 (halves go away from 0), fix → −2, floor → −3, ceil → −2.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span><code>A = [2 9; 4 1];</code> What are <code>mean(A)</code>, <code>sort(A)</code> and <code>sum(A(:))</code>?</summary><div class="ytq">mean(A) = 3 5. sort(A) = [2 1; 4 9] (each column sorted). sum(A(:)) = 16.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span><code>z = 3+4j</code>: write abs(z), the angle in degrees and z'.</summary><div class="ytq">abs = 5, angle = 53.1301°, z' = 3 − 4i.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span>Which of these names are allowed: <code>2x</code>, <code>x_2</code>, <code>my-var</code>, <code>End</code>?</summary><div class="ytq"><code>x_2</code> and <code>End</code>. <code>2x</code> starts with a digit, <code>my-var</code> has a minus. <code>End</code> is fine because only lower-case <code>end</code> is a keyword.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 6</span><code>cumsum([2 4 6])</code> and <code>cumprod([2 4 6])</code>?</summary><div class="ytq">2 6 12 and 2 8 48.</div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="n1">
 <div class="q"><div class="src"><span class="chip">Sheet 1 Q1</span><span class="chip">Lecture 1 Exercise 1-1</span></div>
 <figure class="orig"><figcaption>As it appears in the sheet (Sheet 1 Q1)</figcaption><img src="guide-img/n_s1q1.jpg" alt="As it appears in the sheet (Sheet 1 Q1)" loading="lazy"></figure>
 <h3>1.1 · Type expressions and read the answers</h3>
@@ -628,13 +475,15 @@ s = sort(y(:,2))'
 mm = mean(mean(y))</pre><pre class="code">m1 =  6  9  8
 v  =  3  2  1     k = 1  2  1
 s  =  2  9
-mm =  4.8333</pre></div></details><div class="navrow"><a href="#big">← Part A</a><a href="#l2">Lecture 2 →</a></div>
+mm =  4.8333</pre></div></details>
+<div class="navrow"><a href="#now">← Start</a><a href="#l2">Lecture 2 →</a></div>
 </section>
 
-<section class="sec" id="l2" data-scope="mid">
+<section class="sec" id="l2">
 <p class="eyebrow">Lecture 2 · MATLAB Matrices</p>
 <h2>Lecture 2: matrices, and solving circuits with them</h2>
-<div class="learn"><b>In this lecture</b><ul><li>Pick parts of a matrix and build bigger ones</li><li>Element-by-element math with the dot</li><li>Turn a circuit into a matrix equation and solve it (the most-asked exam topic)</li></ul><p class="muted">Order: basics → indexing → two variables → DC mesh → DC nodal → AC nodal → 3-phase → feeder → houses.</p></div>
+<h3 class="part">Part A · Learn</h3>
+<div class="learn"><b>In this lecture</b><ul><li>Pick parts of a matrix and build bigger ones</li><li>Element-by-element math with the dot</li><li>Turn a circuit into a matrix equation and solve it (the most-asked exam topic)</li></ul></div>
 <div class="zero"><span class="bt">From zero · matrices and the circuit recipe</span>
 <h4>1. Picking parts of a matrix</h4>
 <p>Every element has an address <b>(row, column)</b>. A colon <code>:</code> alone means "all".</p><div class="tbl"><table><thead><tr><th>You write</th><th>Means</th></tr></thead><tbody><tr><td><span class="mono">M = [1 2 3; 4 5 6]</span></td><td><span class="mono">2 rows, 3 columns</span></td></tr><tr><td><span class="mono">M(2,3)</span></td><td><span class="mono">6 (row 2, column 3)</span></td></tr><tr><td><span class="mono">M(:,1)</span></td><td><span class="mono">1 and 4, as a column (all rows, column 1)</span></td></tr><tr><td><span class="mono">M(1,:)</span></td><td><span class="mono">1 2 3 (row 1, all columns)</span></td></tr><tr><td><span class="mono">M(4)</span></td><td><span class="mono">5 (single number: counts down the columns 1,4,2,5…)</span></td></tr><tr><td><span class="mono">M(:)</span></td><td><span class="mono">everything as one long column: 1 4 2 5 3 6</span></td></tr><tr><td><span class="mono">M'</span></td><td><span class="mono">the transpose: 3 rows, 2 columns</span></td></tr></tbody></table></div>
@@ -659,7 +508,15 @@ mm =  4.8333</pre></div></details><div class="navrow"><a href="#big">← Part A<
 <li><b>I</b> = current sources pushing into each node (a source E in series with R counts as E/R).</li>
 <li><code>V = inv(Y)*I</code>.</li></ol>
 <h4>6. AC: same recipe with complex numbers</h4>
-<p>Inductor: <code>ZL = j*2*pi*f*L</code>. Capacitor: <code>ZC = 1/(j*2*pi*f*C)</code> (if the reactance X<sub>C</sub> is given directly: <code>-j*XC</code>). A source 120∠60°: <code>120*(cosd(60)+j*sind(60))</code>.</p></div><article class="card" id="n3">
+<p>Inductor: <code>ZL = j*2*pi*f*L</code>. Capacitor: <code>ZC = 1/(j*2*pi*f*C)</code> (if the reactance X<sub>C</sub> is given directly: <code>-j*XC</code>). A source 120∠60°: <code>120*(cosd(60)+j*sind(60))</code>.</p></div><div class="zero"><span class="bt">More from Lecture 2 · building and changing matrices</span><h4>Ways to build a matrix</h4><div class="tbl"><table><thead><tr><th>You write</th><th>Result</th></tr></thead><tbody><tr><td><span class="mono">x = 0:2:9</span></td><td>0 2 4 6 8 (start : step : stop; stops before passing 9)</td></tr><tr><td><span class="mono">x = 5:-1:2</span></td><td>5 4 3 2 (negative step counts down)</td></tr><tr><td><span class="mono">linspace(0,1,5)</span></td><td>0 0.2500 0.5000 0.7500 1.0000 (exactly 5 points, ends included)</td></tr><tr><td><span class="mono">zeros(2,3)</span></td><td>2×3 of zeros</td></tr><tr><td><span class="mono">ones(2)</span></td><td>2×2 of ones</td></tr><tr><td><span class="mono">eye(3)</span></td><td>3×3 identity (1s on the diagonal)</td></tr><tr><td><span class="mono">rand(2,3)</span></td><td>2×3 random numbers 0–1</td></tr><tr><td><span class="mono">[A B]</span></td><td>A and B side by side (same number of rows)</td></tr><tr><td><span class="mono">[A; B]</span></td><td>A on top of B (same number of columns)</td></tr></tbody></table></div><h4>Changing a matrix</h4><div class="tbl"><table><thead><tr><th>You write</th><th>Effect</th></tr></thead><tbody><tr><td><span class="mono">A(2,3) = 0</span></td><td>changes one element (MATLAB grows A with zeros if (2,3) is outside it)</td></tr><tr><td><span class="mono">A(:,2) = []</span></td><td>deletes column 2</td></tr><tr><td><span class="mono">A(1,:) = []</span></td><td>deletes row 1</td></tr><tr><td><span class="mono">x(end)</span></td><td>last element; <code>x(end-1)</code> the one before it</td></tr><tr><td><span class="mono">numel(A)</span></td><td>total number of elements</td></tr></tbody></table></div><h4>Matrix maths vs element-by-element maths</h4><p><code>A*B</code> needs (columns of A) = (rows of B): a 2×3 times a 3×1 gives a 2×1. <code>A.*B</code> needs the same size and multiplies matching elements. <code>inv(A)</code> is the inverse, <code>det(A)</code> the determinant. <code>A\B</code> solves A·X = B, the same as <code>inv(A)*B</code>.</p><h4>Two variables at once: meshgrid</h4><p><code>[X,Y] = meshgrid(1:3,[10 20])</code> makes every combination: X = [1 2 3; 1 2 3] and Y = [10 10 10; 20 20 20]. Then <code>Z = X.*Y</code> computes the formula for all pairs at once (a table of results).</p><h4>Electrical formulas you need</h4><p><b>Z</b> = R + jX. <b>X<sub>L</sub> = 2πfL</b>, <b>X<sub>C</sub> = 1/(2πfC)</b>. <b>S = P + jQ</b> (VA). <b>pf = cos θ = P/|S|</b>. 3-phase line current <b>I = S/(√3·V<sub>line</sub>)</b>. Power in a resistor <b>P = I²R</b>.</p></div><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li><code>*</code> where you meant <code>.*</code> (or <code>^</code> for <code>.^</code>): "Inner matrix dimensions must agree".</li><li>Writing E as a row <code>[10 0]</code> instead of a column <code>[10; 0]</code>: <code>inv(Z)*E</code> then fails.</li><li>Writing <code>E*inv(Z)</code> instead of <code>inv(Z)*E</code>: order matters in matrix multiplication.</li><li>Wrong sign on the shared resistor in mesh analysis: off-diagonal terms are <b>minus</b> the shared value.</li><li>Typing an AC source angle in degrees inside <code>cos</code>: use <code>cosd</code>/<code>sind</code>.</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span><code>x = 0:3:10</code>: what is x and length(x)?</summary><div class="ytq">x = 0 3 6 9, length 4.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span><code>A = [1 2; 3 4];</code> Compare <code>A.*A</code> and <code>A*A</code>.</summary><div class="ytq">A.*A = [1 4; 9 16]. A*A = [7 10; 15 22] (row × column).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span><code>A = [1 2; 3 4];</code> What are <code>A(end,:)</code>, <code>A(:,end)'</code> and <code>A(3)</code>?</summary><div class="ytq">A(end,:) = 3 4. A(:,end)' = 2 4. A(3) = 2 (counting down column 1 then column 2: 1, 3, 2, 4).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span>Loop 1 has a 10 V source, R1 = 2 Ω and the shared R3 = 4 Ω. Loop 2 has R2 = 6 Ω and the shared R3. No source in loop 2. Write Z and E and find I1, I2.</summary><div class="ytq">Z = [6 -4; -4 10], E = [10; 0]. I = inv(Z)*E gives I1 = 2.2727 A, I2 = 0.9091 A. The current in R3 is I1 − I2 = 1.3636 A.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span><code>[X,Y] = meshgrid(1:2,1:3);</code> What size are X and Y?</summary><div class="ytq">Both 3×2: one row per value of the second input, one column per value of the first.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 6</span>A 100 Ω resistor in series with L = 0.1 H at 50 Hz. Write Z in MATLAB.</summary><div class="ytq"><code>Z = 100 + j*2*pi*50*0.1</code> = 100 + 31.4159i Ω.</div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="n3">
 <div class="q"><div class="src"><span class="chip">Sheet 2 Q1</span><span class="chip">Lecture 2 Exercise 2-1</span></div>
 <figure class="orig"><figcaption>As it appears in the sheet (Sheet 2 Q1)</figcaption><img src="guide-img/n_s2q1.jpg" alt="As it appears in the sheet (Sheet 2 Q1)" loading="lazy"></figure>
 <h3>2.1 · Pick parts of matrices and build new ones</h3>
@@ -1004,9 +861,10 @@ House 3 has min pf = 0.88</pre></div>
 <div class="navrow"><a href="#l1">← Lecture 1</a><a href="#l3">Lecture 3 →</a></div>
 </section>
 
-<section class="sec" id="l3" data-scope="mid">
+<section class="sec" id="l3">
 <p class="eyebrow">Lecture 3 · Plotting</p>
 <h2>Lecture 3: drawing graphs</h2>
+<h3 class="part">Part A · Learn</h3>
 <div class="learn"><b>In this lecture</b><ul><li>Make a graph from two lists of numbers</li><li>Styles, labels, legends, several graphs in one window</li><li>Sketch on paper what MATLAB would draw</li></ul></div>
 <div class="zero"><span class="bt">From zero · how a plot is made</span>
 <p>A graph needs two lists of the same length: x values and y values. <code>plot(x,y)</code> puts a point at every (x, y) pair and joins them with lines. So every plotting answer has the same 3 steps:</p>
@@ -1014,7 +872,15 @@ House 3 has min pf = 0.88</pre></div>
 <li><b>Compute y from x</b>: <code>y = sin(x);</code></li>
 <li><b>Plot, then decorate</b>: <code>plot(x,y), title('…'), xlabel('…'), ylabel('…'), grid on</code></li></ol>
 <p><b>Style string</b> in quotes after x, y: line type + marker + colour, in any order. <code>'--r'</code> = dashed red, <code>':g'</code> = dotted green, <code>'-o'</code> = solid with circles, <code>'*'</code> = stars only.</p>
-<p><b>Several curves</b>: list them in one call <code>plot(x,y1,x,y2)</code>, or use <code>hold on</code> between plots. <b>New window</b>: <code>figure</code>. <b>Grid of small graphs</b>: <code>subplot(rows,cols,number)</code>; numbers go left → right, then down:</p><div class="tbl"><table><thead><tr><th>You write</th><th>Draws in</th></tr></thead><tbody><tr><td><span class="mono">subplot(2,2,1)</span></td><td><span class="mono">top-left</span></td></tr><tr><td><span class="mono">subplot(2,2,2)</span></td><td><span class="mono">top-right</span></td></tr><tr><td><span class="mono">subplot(2,2,3)</span></td><td><span class="mono">bottom-left</span></td></tr><tr><td><span class="mono">subplot(2,2,4)</span></td><td><span class="mono">bottom-right</span></td></tr><tr><td><span class="mono">subplot(3,1,2)</span></td><td><span class="mono">middle of 3 stacked graphs</span></td></tr></tbody></table></div><p><b>On paper</b>: draw the axes, label them, write the title, and mark the important values (peaks, where it crosses zero, the maximum point). It does not need to be perfect, just the right shape and the right numbers.</p></div><article class="card" id="n7">
+<p><b>Several curves</b>: list them in one call <code>plot(x,y1,x,y2)</code>, or use <code>hold on</code> between plots. <b>New window</b>: <code>figure</code>. <b>Grid of small graphs</b>: <code>subplot(rows,cols,number)</code>; numbers go left → right, then down:</p><div class="tbl"><table><thead><tr><th>You write</th><th>Draws in</th></tr></thead><tbody><tr><td><span class="mono">subplot(2,2,1)</span></td><td><span class="mono">top-left</span></td></tr><tr><td><span class="mono">subplot(2,2,2)</span></td><td><span class="mono">top-right</span></td></tr><tr><td><span class="mono">subplot(2,2,3)</span></td><td><span class="mono">bottom-left</span></td></tr><tr><td><span class="mono">subplot(2,2,4)</span></td><td><span class="mono">bottom-right</span></td></tr><tr><td><span class="mono">subplot(3,1,2)</span></td><td><span class="mono">middle of 3 stacked graphs</span></td></tr></tbody></table></div><p><b>On paper</b>: draw the axes, label them, write the title, and mark the important values (peaks, where it crosses zero, the maximum point). It does not need to be perfect, just the right shape and the right numbers.</p></div><div class="zero"><span class="bt">More from Lecture 3 · decorating graphs and other plot types</span><h4>Decorations</h4><div class="tbl"><table><thead><tr><th>You write</th><th>Does</th></tr></thead><tbody><tr><td><span class="mono">title('v(t)'), xlabel('t (s)'), ylabel('v (V)')</span></td><td>titles and axis labels</td></tr><tr><td><span class="mono">grid on</span></td><td>background grid</td></tr><tr><td><span class="mono">legend('sin','cos')</span></td><td>labels the curves in the order they were plotted</td></tr><tr><td><span class="mono">axis([0 10 -2 2])</span></td><td>sets [xmin xmax ymin ymax]</td></tr><tr><td><span class="mono">text(2,1,'peak')</span></td><td>writes text at the point (2, 1)</td></tr><tr><td><span class="mono">gtext('peak')</span></td><td>you click where the text goes</td></tr><tr><td><span class="mono">hold on</span></td><td>keep the old curve when plotting the next one (<code>hold off</code> to stop)</td></tr><tr><td><span class="mono">figure</span></td><td>open a new window</td></tr><tr><td><span class="mono">title(['f = ' num2str(f) ' Hz'])</span></td><td>put a number inside a title</td></tr></tbody></table></div><h4>Other plot types</h4><div class="tbl"><table><thead><tr><th>Function</th><th>Use it for</th></tr></thead><tbody><tr><td><span class="mono">bar(y)</span>, <span class="mono">bar3(y)</span></td><td>bars / 3-D bars (one group per row of a matrix)</td></tr><tr><td><span class="mono">pie(x)</span></td><td>shares of a total</td></tr><tr><td><span class="mono">hist(x,n)</span></td><td>how often values fall in n bins</td></tr><tr><td><span class="mono">stem(x,y)</span></td><td>separate samples (lines with circles)</td></tr><tr><td><span class="mono">stairs(x,y)</span></td><td>steps (digital signals)</td></tr><tr><td><span class="mono">polar(theta,r)</span></td><td>angle–radius plots</td></tr><tr><td><span class="mono">semilogx</span>, <span class="mono">semilogy</span>, <span class="mono">loglog</span></td><td>log scale on x / y / both (frequency sweeps)</td></tr><tr><td><span class="mono">plotyy(x,y1,x,y2)</span></td><td>two y-axes, left and right (two quantities with different units)</td></tr><tr><td><span class="mono">plot3(x,y,z)</span></td><td>3-D line</td></tr><tr><td><span class="mono">mesh(X,Y,Z)</span>, <span class="mono">surf(X,Y,Z)</span></td><td>3-D surface from a meshgrid</td></tr></tbody></table></div><p><b>Plot of a matrix</b>: <code>plot(x,Y)</code> draws one curve per column of Y (when Y has as many rows as x has elements).</p></div><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li>x and y of different lengths: "Vectors must be the same length".</li><li><code>y = x^2</code> on a vector: use <code>x.^2</code> (and <code>./</code> for division).</li><li>Two <code>plot</code> calls without <code>hold on</code>: only the last curve stays.</li><li>Legend names in the wrong order: they follow the order the curves were drawn.</li><li>On paper: forgetting axis labels, units and the key values (peak, zero crossing, maximum point).</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span>What does <code>plot(x,y,'r--o')</code> draw?</summary><div class="ytq">A red dashed line with a circle at every point.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span>Where is <code>subplot(2,3,5)</code>?</summary><div class="ytq">Row 2, middle column (numbers run left to right: 1 2 3 on top, 4 5 6 below).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span><code>t = 0:0.01:1; y = t^2;</code> What is wrong?</summary><div class="ytq"><code>t^2</code> is matrix power on a row vector: error. Write <code>y = t.^2;</code>.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span>You want impedance against frequency from 10 Hz to 1 MHz. Which plot function?</summary><div class="ytq"><code>semilogx(f,Z)</code>: log scale on the frequency axis.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span>Voltage (V) and current (mA) against time on one graph with two scales?</summary><div class="ytq"><code>plotyy(t,v,t,i)</code>: left axis for v, right axis for i.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 6</span><code>x = [1 2 3]; Y = [1 4; 2 5; 3 6]; plot(x,Y)</code>: how many curves?</summary><div class="ytq">Two: one per column of Y (1 2 3 and 4 5 6).</div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="n7">
 <div class="q"><div class="src"><span class="chip">Sheet 3 Q1</span><span class="chip">Solved in Lecture 3</span></div>
 <figure class="orig"><figcaption>As it appears in the sheet (Sheet 3 Q1)</figcaption><img src="guide-img/n_s3q1.jpg" alt="As it appears in the sheet (Sheet 3 Q1)" loading="lazy"></figure>
 <h3>3.1 · Basic plots: sin and cos</h3>
@@ -1181,9 +1047,10 @@ xlabel('f (Hz)'), ylabel('|Z| (\Omega)'), legend('R_G=50','R_G=200','R_G=1000')<
 <div class="navrow"><a href="#l2">← Lecture 2</a><a href="#l4">Lecture 4 →</a></div>
 </section>
 
-<section class="sec" id="l4" data-scope="mid">
+<section class="sec" id="l4">
 <p class="eyebrow">Lecture 4 · User-Defined Functions</p>
 <h2>Lecture 4: writing your own functions</h2>
+<h3 class="part">Part A · Learn</h3>
 <div class="learn"><b>In this lecture</b><ul><li>What a function file is and why there are two files</li><li>The first line of a function</li><li>The exam layout: mainQ2.m calls funQ2.m</li></ul></div>
 <div class="zero"><span class="bt">From zero · what a function is</span>
 <p>You already use functions: <code>sqrt(9)</code> takes 9 and gives back 3. A <b>user-defined function</b> is one you write yourself, in its <b>own file</b>, so the main program can use it as many times as it wants.</p>
@@ -1192,7 +1059,24 @@ xlabel('f (Hz)'), ylabel('|Z| (\Omega)'), legend('R_G=50','R_G=200','R_G=1000')<
 <li><b>The main program</b> (e.g. <code>mainQ2.m</code>): gives it numbers and uses the answer.</li></ul>
 <h4>The first line of a function file</h4><div class="tbl"><table><thead><tr><th>Part of  function [P1,P2,P3]=plossfun(I1,I2,R1,R2,R3)</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="mono">function</span></td><td><span class="mono">the keyword that says "this file is a function"</span></td></tr><tr><td><span class="mono">[P1,P2,P3]</span></td><td><span class="mono">the outputs it gives back (one output needs no brackets)</span></td></tr><tr><td><span class="mono">=</span></td><td><span class="mono"></span></td></tr><tr><td><span class="mono">plossfun</span></td><td><span class="mono">the name; the file must be saved as plossfun.m</span></td></tr><tr><td><span class="mono">(I1,I2,R1,R2,R3)</span></td><td><span class="mono">the inputs it receives</span></td></tr></tbody></table></div>
 <p>Inside, you must give every output a value. The function's variables are private: the main program only sees what is returned.</p>
-<p><b>Calling it</b> from the main program: <code>[a,b,c] = plossfun(2,1,2,2,4)</code>. The values go in by position: 2 → I1, 1 → I2, …</p></div><article class="card" id="n10">
+<p><b>Calling it</b> from the main program: <code>[a,b,c] = plossfun(2,1,2,2,4)</code>. The values go in by position: 2 → I1, 1 → I2, …</p></div><div class="zero"><span class="bt">More from Lecture 4 · the rules of function files</span><h4>A complete example (two files)</h4><pre class="code">%% geo.m  (function file: name = file name)
+function [A,C] = geo(r)
+A = pi*r.^2;        % area
+C = 2*pi*r;         % circumference
+end
+
+%% main.m  (script that uses it)
+clear all; clc
+[a,c] = geo(2)      % a = 12.5664, c = 12.5664
+r = [1 2 3];
+areas = geo(r)      % one output asked: only A comes back -> 3.1416 12.5664 28.2743</pre><h4>The rules</h4><ul class="tight"><li>The first line starts with <code>function</code>. The file name must equal the function name (<code>geo.m</code>).</li><li><b>No outputs</b>: <code>function show(x)</code>. <b>One output</b>: <code>function y = f(x)</code>. <b>Several</b>: <code>function [a,b] = f(x,y)</code>.</li><li>Inputs and outputs travel <b>by position</b>, not by name. The caller may use any variable names.</li><li>Variables inside a function are <b>private</b>. The main program sees only the outputs; the function sees only its inputs.</li><li>Ask for fewer outputs and you get the first ones: <code>a = geo(2)</code> returns only A.</li><li>Use <code>.*</code> <code>./</code> <code>.^</code> inside so the function also works when you pass a vector.</li><li><b>Subfunctions</b>: extra functions written lower down in the same file. Only the main function in that file can call them.</li><li>MATLAB must be able to find the file: keep it in the <b>Current Folder</b>, or add its folder with <code>addpath</code> / Set Path.</li></ul><div class="tbl"><table><thead><tr><th>Script M-file</th><th>Function M-file</th></tr></thead><tbody><tr><td>No <code>function</code> line</td><td>Starts with <code>function</code></td></tr><tr><td>Uses and changes the workspace variables</td><td>Has its own private variables</td></tr><tr><td>Run it by name or with Run</td><td>Call it with inputs: <code>f(2)</code></td></tr><tr><td>No inputs or outputs</td><td>Inputs in ( ), outputs in [ ]</td></tr></tbody></table></div></div><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li>File saved under a different name from the function: MATLAB cannot find it.</li><li>Pressing Run on the function file itself: "Not enough input arguments" (it was given no inputs).</li><li>An output never gets a value inside the function: "Output argument not assigned".</li><li>Using <code>input()</code> inside the function when the question says the values are passed in.</li><li>Writing <code>clear all</code> inside a function: it wipes the inputs you just received.</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span><code>function y = sq(x)</code> with body <code>y = x.^2;</code>. What does <code>sq([1 2 3])</code> return?</summary><div class="ytq">1 4 9.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span>What must the file be called for <code>function [P1,P2] = plossfun(I1,I2,R)</code>?</summary><div class="ytq"><code>plossfun.m</code>.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span>The main program calls <code>[x,y] = plossfun(2,1,4)</code>. Inside, which value does I2 get?</summary><div class="ytq">1 (second position).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span>A function creates <code>temp = 5</code> internally. Can the main program print temp?</summary><div class="ytq">No. Function variables are private; only the outputs come back.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span>Script or function: which shares the Command Window variables?</summary><div class="ytq">The script.</div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="n10">
 <div class="q"><div class="src"><span class="chip">Sheet 4&5 Q1</span></div>
 <figure class="orig"><figcaption>As it appears in the sheet (Sheet 4&5 Q1)</figcaption><img src="guide-img/n_s45q1.jpg" alt="As it appears in the sheet (Sheet 4&5 Q1)" loading="lazy"></figure>
 <h3>4.1 · The simplest function: y = x²</h3>
@@ -1380,9 +1264,10 @@ Rab_star  =  8.3333</pre></div>
 <div class="navrow"><a href="#l3">← Lecture 3</a><a href="#l5">Lecture 5 →</a></div>
 </section>
 
-<section class="sec" id="l5" data-scope="mid">
+<section class="sec" id="l5">
 <p class="eyebrow">Lecture 5 · User-Controlled Input and Output</p>
 <h2>Lecture 5: asking the user and printing results</h2>
+<h3 class="part">Part A · Learn</h3>
 <div class="learn"><b>In this lecture</b><ul><li>input: ask the user for a value</li><li>disp and fprintf: print text, numbers and tables</li></ul><p class="muted">Almost every exam question ends with "use disp and fprintf", so learn the fprintf pattern well.</p></div>
 <div class="zero"><span class="bt">From zero · input, disp, fprintf</span>
 <h4>input: the program stops and waits</h4>
@@ -1403,7 +1288,16 @@ fprintf('%4.0f %7.2f\n',feet,inches)   % WRONG pairing: numbers taken as 1 2 3 1
    1    2.00
    3   12.00
   24   36.00</pre>
-<p><b>Complex numbers</b>: one %f prints only the real part. Print both parts: <code>fprintf('I = %f %+fj\n', real(I), imag(I))</code> (the + makes the sign always show).</p></div><article class="card" id="n12">
+<p><b>Complex numbers</b>: one %f prints only the real part. Print both parts: <code>fprintf('I = %f %+fj\n', real(I), imag(I))</code> (the + makes the sign always show).</p></div><div class="zero"><span class="bt">More from Lecture 5 · num2str, input options, ginput, debugging</span><h4>Joining text and numbers for disp</h4><pre class="code">P = 2.5;
+disp(['P = ' num2str(P) ' W'])     % P = 2.5 W
+disp(['Pmax = ' num2str(pi,4)])     % Pmax = 3.142  (4 significant digits)</pre><p>Square brackets join pieces of text. Every number must be turned into text with <code>num2str</code> first.</p><h4>More input options</h4><ul class="tight"><li><code>x = input('Enter x = ');</code> the user can type a number, a vector <code>[1 2 3]</code> or a formula.</li><li><code>s = input('Name: ','s');</code> reads text.</li><li><code>[x,y] = ginput(3)</code> waits for 3 mouse clicks on the figure and returns their coordinates.</li></ul><h4>More format codes</h4><div class="tbl"><table><thead><tr><th>You write</th><th>Prints</th></tr></thead><tbody><tr><td><span class="mono">fprintf('%5.1f|\n',3.14159)</span></td><td><span class="mono">&nbsp;&nbsp;3.1|</span> (width 5, right-aligned)</td></tr><tr><td><span class="mono">fprintf('%-6.1f|\n',3.14159)</span></td><td><span class="mono">3.1&nbsp;&nbsp;&nbsp;|</span> (minus = left-aligned)</td></tr><tr><td><span class="mono">fprintf('%+.2f\n',2)</span></td><td><span class="mono">+2.00</span> (always show the sign)</td></tr><tr><td><span class="mono">fprintf('%6.2f%%\n',12.5)</span></td><td><span class="mono">&nbsp;12.50%</span> (<code>%%</code> prints a % sign)</td></tr><tr><td><span class="mono">fprintf('a\tb\n')</span></td><td>a, a tab, b</td></tr><tr><td><span class="mono">fprintf('%g\n',0.5)</span></td><td>0.5 (short form, no trailing zeros)</td></tr></tbody></table></div><h4>Debugging</h4><ul class="tight"><li><b>Syntax error</b>: MATLAB refuses to run (missing bracket, missing <code>end</code>). The red message gives the line.</li><li><b>Run-time error</b>: the line runs but fails (wrong sizes, undefined variable).</li><li><b>Logic error</b>: it runs but the answer is wrong. Remove semicolons to see the middle values, or set a <b>breakpoint</b> (click beside the line number) and step line by line.</li></ul></div><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li>Forgetting <code>\n</code>: the next print continues on the same line.</li><li><code>disp(['P = ' P])</code> without <code>num2str</code>: the number is shown as a strange character.</li><li>Printing a table without the transpose: <code>fprintf(fmt, Table')</code> prints one row per line, <code>Table</code> does not.</li><li>Using <code>%d</code> for a non-integer: MATLAB switches to exponential format.</li><li>A single quote inside text must be doubled: <code>'it''s'</code>.</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span><code>fprintf('%d and %d\n',[1 2 3 4])</code> prints?</summary><div class="ytq">Two lines: "1 and 2" then "3 and 4" (the format repeats).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span><code>A = [1 2; 3 4]; fprintf('%d %d\n',A)</code> prints?</summary><div class="ytq">"1 3" then "2 4": fprintf takes A column by column. Use <code>A'</code> to print "1 2" then "3 4".</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span><code>disp(['I = ' num2str(2.5) ' A'])</code> prints?</summary><div class="ytq">I = 2.5 A</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span><code>fprintf('V = %7.3f V\n',12.3456)</code> prints?</summary><div class="ytq">V = &nbsp;12.346 V (width 7, 3 decimals, rounded).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span>Read a person's name from the keyboard.</summary><div class="ytq"><code>name = input('Name: ','s');</code></div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="n12">
 <div class="q"><div class="src"><span class="chip">Sheet 4&5 Q6</span><span class="chip">Solved in Lecture 5</span></div>
 <figure class="orig"><figcaption>As it appears in the sheet (Sheet 4&5 Q6)</figcaption><img src="guide-img/n_s45q6.jpg" alt="As it appears in the sheet (Sheet 4&5 Q6)" loading="lazy"></figure>
 <h3>5.1 · Power flow between two buses (function + fprintf)</h3>
@@ -1444,12 +1338,14 @@ disp(['The values are: ' num2str(x)])</pre><pre class="code">  1.00
   2.00
   3.00
 There are 5.000000 ampere in the conductor
-The values are: 1  2  3</pre></div></details><div class="navrow"><a href="#l4">← Lecture 4</a><a href="#l6">Lecture 6 →</a></div>
+The values are: 1  2  3</pre></div></details>
+<div class="navrow"><a href="#l4">← Lecture 4</a><a href="#l6">Lecture 6 →</a></div>
 </section>
 
-<section class="sec" id="l6" data-scope="mid">
+<section class="sec" id="l6">
 <p class="eyebrow">Lecture 6 · Logical Functions and Selection Structures</p>
 <h2>Lecture 6: making decisions (if, switch, logic gates)</h2>
+<h3 class="part">Part A · Learn</h3>
 <div class="learn"><b>In this lecture</b><ul><li>True / false as 1 / 0</li><li>find: where a condition is true</li><li>if / elseif / else and switch</li><li>The doctor's "wrong input → warn → try again → stop" pattern</li><li>Logic gates and truth tables</li></ul></div>
 <div class="zero"><span class="bt">From zero · true, false and if</span>
 <p>A comparison is a question with a yes/no answer. MATLAB writes <b>yes as 1</b> and <b>no as 0</b>.</p><div class="tbl"><table><thead><tr><th>You write</th><th>Answer</th></tr></thead><tbody><tr><td><span class="mono">5 &gt; 3</span></td><td><span class="mono">1</span></td></tr><tr><td><span class="mono">5 == 3</span></td><td><span class="mono">0 (== asks "equal?"; a single = stores)</span></td></tr><tr><td><span class="mono">5 ~= 3</span></td><td><span class="mono">1 (~= means "not equal")</span></td></tr><tr><td><span class="mono">[1 8 3] &gt; 2</span></td><td><span class="mono">0 1 1 (one answer per element)</span></td></tr><tr><td><span class="mono">find([1 8 3] &gt; 2)</span></td><td><span class="mono">2 3 (the positions of the 1s)</span></td></tr><tr><td><span class="mono">(5&gt;3) &amp; (2&gt;4)</span></td><td><span class="mono">0 (AND: both must be true)</span></td></tr><tr><td><span class="mono">(5&gt;3) | (2&gt;4)</span></td><td><span class="mono">1 (OR: at least one true)</span></td></tr><tr><td><span class="mono">~(5&gt;3)</span></td><td><span class="mono">0 (NOT flips it)</span></td></tr></tbody></table></div>
@@ -1472,7 +1368,22 @@ if a~=1 &amp;&amp; a~=0                       % wrong value?
       return                           % stop the whole program
    end
 end</pre>
-<p><b>Logic gates are just these operators</b> on 0/1 values: AND <code>a&amp;b</code>, OR <code>a|b</code>, NOT <code>~a</code>, XOR <code>xor(a,b)</code>. A truth table is all the input combinations written as columns, with the formula applied to whole columns at once.</p></div><article class="card" id="n13">
+<p><b>Logic gates are just these operators</b> on 0/1 values: AND <code>a&amp;b</code>, OR <code>a|b</code>, NOT <code>~a</code>, XOR <code>xor(a,b)</code>. A truth table is all the input combinations written as columns, with the formula applied to whole columns at once.</p></div><div class="zero"><span class="bt">More from Lecture 6 · switch, menu, logical indexing, flowcharts</span><h4>switch: choose by exact value</h4><pre class="code">switch grade
+    case 'A'
+        disp('Excellent')
+    case {'B','C'}          % several values share one case
+        disp('Good')
+    otherwise                % like else
+        disp('Try again')
+end</pre><p>Use <code>if</code> for ranges (<code>P &lt; 10</code>) and <code>switch</code> for exact values (1, 2, 3 or 'A', 'B').</p><h4>menu: buttons instead of typing</h4><p><code>k = menu('Choose','Lead','Lag','UPF')</code> shows three buttons and returns 1, 2 or 3. Follow it with <code>switch k</code>.</p><h4>Using conditions on whole vectors</h4><div class="tbl"><table><thead><tr><th>With x = [4 -2 7 0]</th><th>Result</th></tr></thead><tbody><tr><td><span class="mono">x &gt; 0</span></td><td>1 0 1 0</td></tr><tr><td><span class="mono">x(x &gt; 0)</span></td><td>4 7 (keeps only the elements where the condition is 1)</td></tr><tr><td><span class="mono">find(x &gt; 0)</span></td><td>1 3 (their positions)</td></tr><tr><td><span class="mono">sum(x &gt; 0)</span></td><td>2 (how many)</td></tr><tr><td><span class="mono">any(x &lt; 0)</span></td><td>1 (is at least one true?)</td></tr><tr><td><span class="mono">all(x &gt; 0)</span></td><td>0 (are all true?)</td></tr><tr><td><span class="mono">[r,c] = find(A &gt; 5)</span></td><td>row and column of every match in a matrix</td></tr></tbody></table></div><h4>&amp; vs &amp;&amp;</h4><p><code>&amp;</code> <code>|</code> work element by element on vectors. <code>&amp;&amp;</code> <code>||</code> take single values and stop early; use them inside <code>if</code> and <code>while</code>. <code>xor(a,b)</code> is 1 when exactly one is true.</p><h4>Flowchart shapes</h4><div class="tbl"><table><thead><tr><th>Shape</th><th>Means</th></tr></thead><tbody><tr><td>Oval</td><td>Start / End</td></tr><tr><td>Parallelogram</td><td>Input / Output (input, disp, fprintf)</td></tr><tr><td>Rectangle</td><td>Calculation (a = b + c)</td></tr><tr><td>Diamond</td><td>Decision (if / while condition), with Yes and No arrows</td></tr></tbody></table></div></div><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li><code>if a = 1</code>: a single <code>=</code> stores. Compare with <code>==</code>.</li><li><code>if 0 &lt; x &lt; 5</code> is read as <code>(0&lt;x)&lt;5</code>, which is always true. Write <code>x&gt;0 &amp;&amp; x&lt;5</code>.</li><li><code>if</code> on a vector is true only if <b>every</b> element is true.</li><li>Missing <code>end</code> for an <code>if</code> or <code>switch</code>.</li><li>Comparing text with <code>==</code>: use <code>strcmp(s,'yes')</code>.</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span><code>3 &lt; 2 &lt; 1</code> gives?</summary><div class="ytq">1. First 3&lt;2 → 0, then 0&lt;1 → 1. That is why ranges need &amp;&amp;.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span>x = [5 12 8 20]. Give <code>x(x&gt;=10)</code> and <code>find(x&gt;=10)</code>.</summary><div class="ytq">12 20 and 2 4.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span>Write the condition "P is between 10 and 50, inclusive".</summary><div class="ytq"><code>P&gt;=10 &amp;&amp; P&lt;=50</code></div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span><code>xor(1,1)</code>, <code>xor(1,0)</code>, <code>~xor(0,0)</code>?</summary><div class="ytq">0, 1, 1.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span>Does <code>if [1 0 1], disp('yes'), end</code> print anything?</summary><div class="ytq">No. Not all elements are true.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 6</span>Which flowchart shape holds <code>fprintf</code>?</summary><div class="ytq">The parallelogram (input/output).</div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="n13">
 <div class="q"><div class="src"><span class="chip">Sheet 6 Q1</span></div>
 <figure class="orig"><figcaption>As it appears in the sheet (Sheet 6 Q1)</figcaption><img src="guide-img/n_s6q1.jpg" alt="As it appears in the sheet (Sheet 6 Q1)" loading="lazy"></figure>
 <h3>6.1 · find with conditions</h3>
@@ -1678,9 +1589,10 @@ The cost is $7.63</pre></div>
 <div class="navrow"><a href="#l5">← Lecture 5</a><a href="#l7">Lecture 7 →</a></div>
 </section>
 
-<section class="sec" id="l7" data-scope="mid">
+<section class="sec" id="l7">
 <p class="eyebrow">Lecture 7 · Repetition Structures</p>
 <h2>Lecture 7: repeating with for and while</h2>
+<h3 class="part">Part A · Learn</h3>
 <div class="learn"><b>In this lecture</b><ul><li>for: repeat a known number of times</li><li>while: repeat until something changes</li><li>Counters, running sums, factorial</li><li>Tracing a loop by hand in a table (exam question type)</li></ul></div>
 <div class="zero"><span class="bt">From zero · how a loop runs</span>
 <p>A loop repeats the lines between its first line and <code>end</code>.</p>
@@ -1694,7 +1606,26 @@ end                  % after n = 3 the check fails -> stop</pre>
 <h4>The tracing table: how to "execute" a loop on paper</h4>
 <p>Make one column per variable and one row per pass. Example: count the scores above 90 in [76 45 98 97]:</p><div class="tbl"><table><thead><tr><th>k</th><th>scores(k)</th><th>&gt; 90?</th><th>count</th></tr></thead><tbody><tr><td><span class="mono">start</span></td><td><span class="mono">—</span></td><td><span class="mono">—</span></td><td><span class="mono">0</span></td></tr><tr><td><span class="mono">1</span></td><td><span class="mono">76</span></td><td><span class="mono">no</span></td><td><span class="mono">0</span></td></tr><tr><td><span class="mono">2</span></td><td><span class="mono">45</span></td><td><span class="mono">no</span></td><td><span class="mono">0</span></td></tr><tr><td><span class="mono">3</span></td><td><span class="mono">98</span></td><td><span class="mono">yes</span></td><td><span class="mono">1</span></td></tr><tr><td><span class="mono">4</span></td><td><span class="mono">97</span></td><td><span class="mono">yes</span></td><td><span class="mono">2</span></td></tr></tbody></table></div>
 <p><b>Three patterns cover most questions:</b> a counter (<code>count=0; … count=count+1;</code>), a running sum (<code>s=0; … s=s+x(k);</code>) and a running product (<code>fac=1; … fac=fac*m;</code>). Always set the start value <b>before</b> the loop.</p>
-<p><code>break</code> leaves the loop at once. <code>continue</code> skips the rest of this pass and goes to the next one.</p></div><article class="card" id="n16">
+<p><code>break</code> leaves the loop at once. <code>continue</code> skips the rest of this pass and goes to the next one.</p></div><div class="zero"><span class="bt">More from Lecture 7 · loop shapes you must recognise</span><h4>for: the list can be anything</h4><div class="tbl"><table><thead><tr><th>You write</th><th>k takes</th></tr></thead><tbody><tr><td><span class="mono">for k = 1:5</span></td><td>1 2 3 4 5</td></tr><tr><td><span class="mono">for k = 10:-2:0</span></td><td>10 8 6 4 2 0</td></tr><tr><td><span class="mono">for k = 0:0.5:2</span></td><td>0 0.5 1 1.5 2 (5 passes)</td></tr><tr><td><span class="mono">for v = [3 7 1]</span></td><td>3, then 7, then 1</td></tr></tbody></table></div><p>A counter used as an index must be a whole number ≥ 1. With steps like 0:0.5:2, keep a separate index: <code>n = n + 1; P(n) = ...</code>.</p><h4>while: repeat until a condition fails</h4><pre class="code">n = 1;
+while n &lt; 50       % checked before every pass
+    n = n*3;       % 3, 9, 27, 81
+end                % stops when n = 81</pre><p>Something inside the loop must change the condition, or the loop never ends (press Ctrl+C to stop it).</p><h4>Nested loops: a table of results</h4><pre class="code">for r = 1:3            % rows
+    for c = 1:4        % columns
+        T(r,c) = r*c;  % runs 3×4 = 12 times
+    end
+end</pre><h4>break and continue</h4><pre class="code">for k = 1:10
+    if rem(k,2) == 0, continue, end   % skip even k
+    if k &gt; 7, break, end              % leave the loop completely
+    disp(k)                           % prints 1 3 5 7
+end</pre><h4>Loop or matrix?</h4><p>Both <code>for k=1:5, y(k)=k^2; end</code> and <code>y=(1:5).^2</code> give 1 4 9 16 25. The matrix form is shorter and faster. Use a loop when each step needs the previous one, or when you must stop early.</p></div><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li>Forgetting the start value: <code>s = 0</code> before a sum, <code>fac = 1</code> before a product, <code>count = 0</code> before a counter.</li><li>Counting the passes wrongly: <code>0:20</code> is 21 values, not 20.</li><li>Using index 0 or a fraction: <code>y(0)</code> or <code>y(0.5)</code> is an error.</li><li>A <code>while</code> whose condition never changes inside the loop: infinite loop.</li><li>Changing the <code>for</code> counter inside the loop: MATLAB ignores it on the next pass.</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span><code>s = 0; for k = 1:2:7, s = s + k; end</code>. What is s?</summary><div class="ytq">16 (1 + 3 + 5 + 7).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span>How many times does <code>for k = 0:0.25:1</code> run?</summary><div class="ytq">5 (0, 0.25, 0.5, 0.75, 1).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span><code>n = 2; while n &lt; 30, n = n*2; end</code>. Final n?</summary><div class="ytq">32 (4, 8, 16, 32).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span><code>for k = 1:10, if k == 4, break, end, end</code>. What is k after the loop?</summary><div class="ytq">4.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span><code>c = 0; for i = 1:3, for j = 1:4, c = c + 1; end, end</code>. Final c?</summary><div class="ytq">12.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 6</span><code>f = 1; for m = 1:5, f = f*m; end</code>. What is f?</summary><div class="ytq">120 (5!).</div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="n16">
 <div class="q"><div class="src"><span class="chip">Sheet 7 Q1</span></div>
 <figure class="orig"><figcaption>As it appears in the sheet (Sheet 7 Q1)</figcaption><img src="guide-img/n_s7q1.jpg" alt="As it appears in the sheet (Sheet 7 Q1)" loading="lazy"></figure>
 <h3>7.1 · Read a for-loop flowchart: degrees to radians</h3>
@@ -1943,13 +1874,144 @@ fprintf('I_R1 = 0 at E2 = %.1f V\n',E2)      % 10.0 V</pre></div><div class="box
       <li>MATLAB is case-sensitive: <code>While</code> (capital W, on a slide) is an error.</li>
       <li>Check "integer": <code>round(a)~=a</code> or <code>rem(a,1)~=0</code>.</li>
     </ul></div>
-<div class="navrow"><a href="#l6">← Lecture 6</a><a href="#fin-matlab">Final MATLAB Extras →</a></div>
+<div class="navrow"><a href="#l6">← Lecture 6</a><a href="#l8">Lecture 8 →</a></div>
 </section>
 
+<section class="sec" id="l8">
+  <p class="eyebrow">Lecture 8 · Numerical Techniques</p>
+  <h2>Lecture 8: interpolation &amp; curve fitting</h2>
+<h3 class="part">Part A · Learn</h3>
+  <div class="learn"><b>What you will know after this lecture:</b><ul>
+    <li>The difference between <b>interpolation</b> (<code>interp1</code> — hits every measured point) and <b>curve fitting</b> (<code>polyfit</code> + <code>polyval</code> — draws one smooth polynomial through noisy data).</li>
+    <li>How to evaluate linear vs cubic spline interpolation at a new point or vector.</li>
+    <li>How to fit 1st-, 2nd-, and 3rd-order polynomials and plot them against measured points.</li>
+  </ul></div>
 
-<section class="sec" id="fin-matlab" data-scope="final">
-  <p class="eyebrow">Final exam MATLAB extras · Past Finals 2021–2024</p>
-  <h2>High-repeat Final Exam MATLAB questions (beyond the Midterm)</h2>
+  <div class="zero"><span class="bt">From zero: the two ways to estimate between measured points</span>
+    <div class="grid2">
+      <div class="box def"><span class="bt">1. Interpolation · interp1</span>
+        <p>Connects the measured points directly and reads a value in between. <b>Passes exactly through every measured point.</b></p>
+        <pre class="code">y_new = interp1(x, y, x_new)            % linear (default)
+y_sp  = interp1(x, y, x_new, 'spline')  % smooth cubic spline
+y_nr  = interp1(x, y, x_new, 'nearest') % nearest neighbour
+y_pc  = interp1(x, y, x_new, 'pchip')   % shape-preserving cubic</pre>
+      </div>
+      <div class="box def"><span class="bt">2. Curve Fitting · polyfit + polyval</span>
+        <p>Finds <b>one polynomial of degree n</b> (minimizing least-squares error). Does <em>not</em> have to pass through every point.</p>
+        <pre class="code">p = polyfit(x, y, n)     % coeffs [a_n ... a_1 a_0]
+y_fit = polyval(p, xnew) % evaluates p at xnew</pre>
+        <p>Degree <code>n = 1</code> → straight line <code>a₁x + a₀</code>.<br>Degree <code>n = 2</code> → parabola <code>a₂x² + a₁x + a₀</code>.<br>Degree <code>n = 3</code> → cubic <code>a₃x³ + a₂x² + a₁x + a₀</code>.</p>
+      </div>
+    </div>
+    <p class="muted"><b>Interactive Basic Fitting Tool (Lecture 8.3):</b> In any Figure Window go to <b>Tools → Basic Fitting</b> to tick linear / quadratic / cubic / spline fits, <em>Show equations</em>, and <em>Plot residuals</em> without writing code.</p>
+  </div>
+
+  <div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li><code>interp1</code> outside the data range returns <code>NaN</code> (no value), not an extrapolated number.</li><li>The x data for <code>interp1</code> must be distinct values (no repeats).</li><li><code>polyfit</code> returns the <b>highest power first</b>: p = [a<sub>2</sub> a<sub>1</sub> a<sub>0</sub>] for degree 2.</li><li>Evaluate the polynomial with <code>polyval(p,x)</code>, not <code>p(x)</code> (that is indexing).</li><li>A degree-n fit needs at least n + 1 points.</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span><code>interp1([0 2 4],[0 4 8],3)</code>?</summary><div class="ytq">6 (halfway between 4 and 8).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span><code>interp1([1 2],[10 20],5)</code>?</summary><div class="ytq">NaN (5 is outside 1–2).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span><code>p = polyfit([0 1 2],[1 3 5],1)</code> and <code>polyval(p,10)</code>?</summary><div class="ytq">p = 2 1 (the line y = 2x + 1); polyval gives 21.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span>How many numbers does <code>polyfit(x,y,3)</code> return?</summary><div class="ytq">Four: a<sub>3</sub> a<sub>2</sub> a<sub>1</sub> a<sub>0</sub>.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span>Which method always passes through every measured point?</summary><div class="ytq">Interpolation (<code>interp1</code>). Curve fitting gives the best smooth curve, which may miss the points.</div></details>
+<h3 class="part">Part B · Practice: solved sheet &amp; exam questions</h3>
+<article class="card" id="c81">
+    <div class="q">
+      <div class="src"><span class="chip">Lecture 8 slides</span></div>
+      <h3>8.1 · Linear, spline, and polynomial fits on the Lecture 8 dataset</h3>
+      <p>Given <code>x = 0:5</code> and <code>y = [15, 10, 9, 6, 2, 0]</code>: (a) find <code>y</code> at <code>x = 3.5</code> using linear and cubic spline interpolation; (b) fit 1st-, 2nd-, and 3rd-order polynomials and plot them cleanly.</p>
+      <p class="find">the code, outputs, and comparison plot</p>
+    </div>
+    <div class="paper">
+      <span class="mn">8.1</span>
+<pre class="hand">clear all, clc
+x = 0:5;
+y = [15, 10, 9, 6, 2, 0];
+
+%% (a) Interpolation at x = 3.5 and on a smooth grid
+y_lin = interp1(x, y, 3.5)              <span class="c">% default is 'linear' → 4</span>
+y_spl = interp1(x, y, 3.5, 'spline')    <span class="c">% cubic spline → 3.9417</span>
+new_x = 0:0.2:5;
+new_y_spl = interp1(x, y, new_x, 'spline');
+
+%% (b) Polynomial curve fitting (n = 1, 2, 3)
+p1 = polyfit(x, y, 1)                   <span class="c">% [-2.9143  14.2857]</span>
+p2 = polyfit(x, y, 2)                   <span class="c">% [ 0.0536  -3.1821  14.4643]</span>
+p3 = polyfit(x, y, 3)                   <span class="c">% [-0.0648   0.5398  -4.0701  14.6587]</span>
+y1 = polyval(p1, new_x);
+y3 = polyval(p3, new_x);
+
+plot(x, y, 'o', new_x, new_y_spl, '-', new_x, y1, '--', new_x, y3, ':')
+legend('Measured', 'Spline', '1st order fit', '3rd order fit'), grid on</pre>
+      <div class="screen"><span class="sh">Command Window output</span><pre>y_lin =
+     4
+y_spl =
+    3.9417
+p1 =
+   -2.9143   14.2857
+p2 =
+    0.0536   -3.1821   14.4643
+p3 =
+   -0.0648    0.5397   -4.0701   14.6587</pre></div>
+      <div class="plot sm" id="pl-l8-lec"></div><p class="swipe">Swipe sideways →</p>
+    </div>
+    <div class="lbl"><span class="bt">Line by line</span><ol><li>At <code>x = 3.5</code> (halfway between <code>x=3, y=6</code> and <code>x=4, y=2</code>), linear interpolation is simply the midpoint <code>(6+2)/2 = 4</code>!</li><li><code>polyfit</code> returns coefficients from highest power down to constant: <code>p1 = [-2.9143, 14.2857]</code> means <code>y = -2.9143x + 14.2857</code>.</li><li>Use <code>polyval(p, new_x)</code> instead of retyping the formula by hand — it avoids rounding errors and works for any degree.</li></ol></div>
+    <div class="answer">At x = 3.5: linear = 4.0000, spline = 3.9417, 1st-order fit = 4.0857.</div>
+  </article>
+
+  <article class="card" id="c82">
+    <div class="q">
+      <div class="src"><span class="chip hot">Mid 2020 Q3</span><span class="chip">Lecture 8 Exam</span></div>
+      <figure class="orig"><figcaption>As it appears in Exam 27-12-2020 Q3</figcaption><img src="guide-img/l8_mid20_q3.jpg" alt="Exam 2020 Q3 interpolation and curve fitting question" loading="lazy"></figure>
+      <h3>8.2 · Full exam question: interp1, spline, polyfit &amp; polyval</h3>
+      <p>Create <code>x = 10:10:100</code> and <code>y = [23 45 60 82 111 140 167 198 200 220]</code>. Compute linear and cubic spline interpolation at <code>x = 15</code>, plot both on Figure 1, then fit 1st- and 3rd-order polynomials evaluated on <code>10:5:100</code> and plot on Figure 2.</p>
+      <p class="find">the complete M-file, interpolated values, and both plots</p>
+    </div>
+    <div class="paper">
+      <span class="mn">8.2</span>
+<pre class="hand">clear all, clc
+%% Data input
+x = 10:10:100;
+y = [23, 45, 60, 82, 111, 140, 167, 198, 200, 220];
+
+%% Parts (a), (b), (c): Interpolation at x = 15
+xab = 15;
+Fa = interp1(x, y, xab, 'linear')       <span class="c">% midpoint of 23 and 45 → 34</span>
+Fb = interp1(x, y, xab, 'spline')       <span class="c">% 35.9547</span>
+plot(x, y, '--o', xab, Fa, 'x', xab, Fb, '*')
+legend('original data', 'linear interp', 'spline interp'), grid on
+
+%% Parts (d), (e), (f): 1st and 3rd order curve fitting
+d = polyfit(x, y, 1)                    <span class="c">% [ 2.3224  -3.1333]</span>
+e = polyfit(x, y, 3)                    <span class="c">% [-0.0003   0.0525  0.0503  20.2667]</span>
+xde = 10:5:100;
+yd = polyval(d, xde);
+ye = polyval(e, xde);
+figure
+plot(x, y, 'o', xde, yd, '--', xde, ye, ':')
+legend('original data', '1st order fit', '3rd order fit'), grid on</pre>
+      <div class="screen"><span class="sh">Command Window output</span><pre>Fa =
+    34
+Fb =
+   35.9547
+d =
+    2.3224   -3.1333</pre></div>
+      <div class="plot sm" id="pl-l8-exam"></div><p class="swipe">Swipe sideways →</p>
+    </div>
+    <div class="lbl"><span class="bt">Line by line</span><ol><li><code>'--o'</code> plots circles connected by a dashed line; <code>'o'</code> alone (in part f) plots circles with <em>no</em> connecting line.</li><li>Always call <code>figure</code> before the second <code>plot</code> so Figure 2 does not overwrite Figure 1!</li><li>Linear interpolation at <code>x = 15</code> is directly halfway between <code>(10, 23)</code> and <code>(20, 45)</code> → <code>(23+45)/2 = 34</code>.</li></ol></div>
+    <div class="answer"><code>Fa = 34</code>, <code>Fb = 35.9547</code>, 1st-order line <code>y = 2.3224x − 3.1333</code>.</div>
+  </article>
+
+  <div class="box mem"><span class="bt">Memorise (Lecture 8)</span><div class="tbl memt"><table><thead><tr><th>Command</th><th>What it does</th><th>Key detail</th></tr></thead><tbody>
+    <tr><td><span class="mono">interp1(x,y,xq)</span></td><td>Linear interpolation (default)</td><td>Hits every data point</td></tr>
+    <tr><td><span class="mono">interp1(x,y,xq,'spline')</span></td><td>Cubic spline interpolation</td><td>Smooth curve through all points</td></tr>
+    <tr><td><span class="mono">p = polyfit(x,y,n)</span></td><td>Degree-n least-squares polynomial</td><td>Returns <code>n+1</code> coeffs (highest power first)</td></tr>
+    <tr><td><span class="mono">yfit = polyval(p,xq)</span></td><td>Evaluate polynomial <code>p</code> at <code>xq</code></td><td>Always pair with <code>polyfit</code></td></tr>
+  </tbody></table></div></div>
+<div class="navrow"><a href="#l7">← Lecture 7</a><a href="#fin-matlab">Final MATLAB problems →</a></div>
+</section>
+
+<section class="sec" id="fin-matlab">
+  <p class="eyebrow">Final exam MATLAB problems · Past Finals 2021–2024</p>
+  <h2>High-repeat Final Exam MATLAB questions </h2>
   <p class="lede">Most MATLAB questions in the Final are the same as Lectures 1–7 above (circuits, feeder, truth tables, flowcharts). These 4 cards cover the <b>new MATLAB twists</b> that Dr. Abdullah repeatedly asks in Finals.</p>
 
   <article class="card" id="f1">
@@ -2133,136 +2195,10 @@ loc =
     <div class="lbl"><span class="bt">Line by line</span><ol><li>How to compute the index <code>k</code> on paper without a calculator: <code>k = (x − (-9)) / 0.2 + 1 = 5·(x + 9) + 1</code>. For <code>x = 3</code>: <code>5·12 + 1 = 61</code>; each +3 adds <code>15</code> steps → <code>61, 76, 91, 106</code>!</li><li>Note: <code>log(x)</code> is natural log (<code>ln</code>) in MATLAB, and for negative entries it returns complex numbers (<code>ln|x| + iπ</code>).</li><li>In 2022/23 Q1a the step was <code>3</code> (<code>x = -9:3:12</code> → 8 numbers: <code>-9,-6,-3,0,3,6,9,12</code>), easy to write out by hand.</li></ol></div>
     <div class="answer"><code>val = [3 6 9 12]</code> at locations <code>loc = [61 76 91 106]</code> (index formula: <code>5*(x+9)+1</code>).</div>
   </article>
-  <div class="navrow"><a href="#l7">← Lecture 7</a><a href="#l8">Lecture 8 →</a></div>
+<div class="navrow"><a href="#l8">← Lecture 8</a><a href="#sim1">Simulink 1 →</a></div>
 </section>
 
-
-<section class="sec" id="l8" data-scope="final">
-  <p class="eyebrow">Lecture 8 · Numerical Techniques</p>
-  <h2>Lecture 8: interpolation &amp; curve fitting</h2>
-  <div class="learn"><b>What you will know after this lecture:</b><ul>
-    <li>The difference between <b>interpolation</b> (<code>interp1</code> — hits every measured point) and <b>curve fitting</b> (<code>polyfit</code> + <code>polyval</code> — draws one smooth polynomial through noisy data).</li>
-    <li>How to evaluate linear vs cubic spline interpolation at a new point or vector.</li>
-    <li>How to fit 1st-, 2nd-, and 3rd-order polynomials and plot them against measured points.</li>
-  </ul></div>
-
-  <div class="zero"><span class="bt">From zero: the two ways to estimate between measured points</span>
-    <div class="grid2">
-      <div class="box def"><span class="bt">1. Interpolation · interp1</span>
-        <p>Connects the measured points directly and reads a value in between. <b>Passes exactly through every measured point.</b></p>
-        <pre class="code">y_new = interp1(x, y, x_new)            % linear (default)
-y_sp  = interp1(x, y, x_new, 'spline')  % smooth cubic spline
-y_nr  = interp1(x, y, x_new, 'nearest') % nearest neighbour
-y_pc  = interp1(x, y, x_new, 'pchip')   % shape-preserving cubic</pre>
-      </div>
-      <div class="box def"><span class="bt">2. Curve Fitting · polyfit + polyval</span>
-        <p>Finds <b>one polynomial of degree n</b> (minimizing least-squares error). Does <em>not</em> have to pass through every point.</p>
-        <pre class="code">p = polyfit(x, y, n)     % coeffs [a_n ... a_1 a_0]
-y_fit = polyval(p, xnew) % evaluates p at xnew</pre>
-        <p>Degree <code>n = 1</code> → straight line <code>a₁x + a₀</code>.<br>Degree <code>n = 2</code> → parabola <code>a₂x² + a₁x + a₀</code>.<br>Degree <code>n = 3</code> → cubic <code>a₃x³ + a₂x² + a₁x + a₀</code>.</p>
-      </div>
-    </div>
-    <p class="muted"><b>Interactive Basic Fitting Tool (Lecture 8.3):</b> In any Figure Window go to <b>Tools → Basic Fitting</b> to tick linear / quadratic / cubic / spline fits, <em>Show equations</em>, and <em>Plot residuals</em> without writing code.</p>
-  </div>
-
-  <article class="card" id="c81">
-    <div class="q">
-      <div class="src"><span class="chip">Lecture 8 slides</span></div>
-      <h3>8.1 · Linear, spline, and polynomial fits on the Lecture 8 dataset</h3>
-      <p>Given <code>x = 0:5</code> and <code>y = [15, 10, 9, 6, 2, 0]</code>: (a) find <code>y</code> at <code>x = 3.5</code> using linear and cubic spline interpolation; (b) fit 1st-, 2nd-, and 3rd-order polynomials and plot them cleanly.</p>
-      <p class="find">the code, outputs, and comparison plot</p>
-    </div>
-    <div class="paper">
-      <span class="mn">8.1</span>
-<pre class="hand">clear all, clc
-x = 0:5;
-y = [15, 10, 9, 6, 2, 0];
-
-%% (a) Interpolation at x = 3.5 and on a smooth grid
-y_lin = interp1(x, y, 3.5)              <span class="c">% default is 'linear' → 4</span>
-y_spl = interp1(x, y, 3.5, 'spline')    <span class="c">% cubic spline → 3.9417</span>
-new_x = 0:0.2:5;
-new_y_spl = interp1(x, y, new_x, 'spline');
-
-%% (b) Polynomial curve fitting (n = 1, 2, 3)
-p1 = polyfit(x, y, 1)                   <span class="c">% [-2.9143  14.2857]</span>
-p2 = polyfit(x, y, 2)                   <span class="c">% [ 0.0536  -3.1821  14.4643]</span>
-p3 = polyfit(x, y, 3)                   <span class="c">% [-0.0648   0.5398  -4.0701  14.6587]</span>
-y1 = polyval(p1, new_x);
-y3 = polyval(p3, new_x);
-
-plot(x, y, 'o', new_x, new_y_spl, '-', new_x, y1, '--', new_x, y3, ':')
-legend('Measured', 'Spline', '1st order fit', '3rd order fit'), grid on</pre>
-      <div class="screen"><span class="sh">Command Window output</span><pre>y_lin =
-     4
-y_spl =
-    3.9417
-p1 =
-   -2.9143   14.2857
-p2 =
-    0.0536   -3.1821   14.4643
-p3 =
-   -0.0648    0.5397   -4.0701   14.6587</pre></div>
-      <div class="plot sm" id="pl-l8-lec"></div><p class="swipe">Swipe sideways →</p>
-    </div>
-    <div class="lbl"><span class="bt">Line by line</span><ol><li>At <code>x = 3.5</code> (halfway between <code>x=3, y=6</code> and <code>x=4, y=2</code>), linear interpolation is simply the midpoint <code>(6+2)/2 = 4</code>!</li><li><code>polyfit</code> returns coefficients from highest power down to constant: <code>p1 = [-2.9143, 14.2857]</code> means <code>y = -2.9143x + 14.2857</code>.</li><li>Use <code>polyval(p, new_x)</code> instead of retyping the formula by hand — it avoids rounding errors and works for any degree.</li></ol></div>
-    <div class="answer">At x = 3.5: linear = 4.0000, spline = 3.9417, 1st-order fit = 4.0857.</div>
-  </article>
-
-  <article class="card" id="c82">
-    <div class="q">
-      <div class="src"><span class="chip hot">Mid 2020 Q3</span><span class="chip">Lecture 8 Exam</span></div>
-      <figure class="orig"><figcaption>As it appears in Exam 27-12-2020 Q3</figcaption><img src="guide-img/l8_mid20_q3.jpg" alt="Exam 2020 Q3 interpolation and curve fitting question" loading="lazy"></figure>
-      <h3>8.2 · Full exam question: interp1, spline, polyfit &amp; polyval</h3>
-      <p>Create <code>x = 10:10:100</code> and <code>y = [23 45 60 82 111 140 167 198 200 220]</code>. Compute linear and cubic spline interpolation at <code>x = 15</code>, plot both on Figure 1, then fit 1st- and 3rd-order polynomials evaluated on <code>10:5:100</code> and plot on Figure 2.</p>
-      <p class="find">the complete M-file, interpolated values, and both plots</p>
-    </div>
-    <div class="paper">
-      <span class="mn">8.2</span>
-<pre class="hand">clear all, clc
-%% Data input
-x = 10:10:100;
-y = [23, 45, 60, 82, 111, 140, 167, 198, 200, 220];
-
-%% Parts (a), (b), (c): Interpolation at x = 15
-xab = 15;
-Fa = interp1(x, y, xab, 'linear')       <span class="c">% midpoint of 23 and 45 → 34</span>
-Fb = interp1(x, y, xab, 'spline')       <span class="c">% 35.9547</span>
-plot(x, y, '--o', xab, Fa, 'x', xab, Fb, '*')
-legend('original data', 'linear interp', 'spline interp'), grid on
-
-%% Parts (d), (e), (f): 1st and 3rd order curve fitting
-d = polyfit(x, y, 1)                    <span class="c">% [ 2.3224  -3.1333]</span>
-e = polyfit(x, y, 3)                    <span class="c">% [-0.0003   0.0525  0.0503  20.2667]</span>
-xde = 10:5:100;
-yd = polyval(d, xde);
-ye = polyval(e, xde);
-figure
-plot(x, y, 'o', xde, yd, '--', xde, ye, ':')
-legend('original data', '1st order fit', '3rd order fit'), grid on</pre>
-      <div class="screen"><span class="sh">Command Window output</span><pre>Fa =
-    34
-Fb =
-   35.9547
-d =
-    2.3224   -3.1333</pre></div>
-      <div class="plot sm" id="pl-l8-exam"></div><p class="swipe">Swipe sideways →</p>
-    </div>
-    <div class="lbl"><span class="bt">Line by line</span><ol><li><code>'--o'</code> plots circles connected by a dashed line; <code>'o'</code> alone (in part f) plots circles with <em>no</em> connecting line.</li><li>Always call <code>figure</code> before the second <code>plot</code> so Figure 2 does not overwrite Figure 1!</li><li>Linear interpolation at <code>x = 15</code> is directly halfway between <code>(10, 23)</code> and <code>(20, 45)</code> → <code>(23+45)/2 = 34</code>.</li></ol></div>
-    <div class="answer"><code>Fa = 34</code>, <code>Fb = 35.9547</code>, 1st-order line <code>y = 2.3224x − 3.1333</code>.</div>
-  </article>
-
-  <div class="box mem"><span class="bt">Memorise (Lecture 8)</span><div class="tbl memt"><table><thead><tr><th>Command</th><th>What it does</th><th>Key detail</th></tr></thead><tbody>
-    <tr><td><span class="mono">interp1(x,y,xq)</span></td><td>Linear interpolation (default)</td><td>Hits every data point</td></tr>
-    <tr><td><span class="mono">interp1(x,y,xq,'spline')</span></td><td>Cubic spline interpolation</td><td>Smooth curve through all points</td></tr>
-    <tr><td><span class="mono">p = polyfit(x,y,n)</span></td><td>Degree-n least-squares polynomial</td><td>Returns <code>n+1</code> coeffs (highest power first)</td></tr>
-    <tr><td><span class="mono">yfit = polyval(p,xq)</span></td><td>Evaluate polynomial <code>p</code> at <code>xq</code></td><td>Always pair with <code>polyfit</code></td></tr>
-  </tbody></table></div></div>
-  <div class="navrow"><a href="#fin-matlab">← Final MATLAB Extras</a><a href="#sim1">Part II: Simulink 1 →</a></div>
-</section>
-
-
-<section class="sec" id="sim1" data-scope="final">
+<section class="sec" id="sim1">
   <p class="eyebrow">Part II · Simulink 1 · Basics &amp; Reference Sheet</p>
   <h2>Simulink 1: from zero, the 30-block exam sheet &amp; routing</h2>
   <div class="box err"><span class="bt">Official Final Exam Rule (2023 &amp; 2024 Finals)</span>
@@ -2322,11 +2258,10 @@ d =
       <tr><td><code>Logical Operator</code></td><td>Logic &amp; Bit Ops</td><td>Performs Boolean logic (<code>AND</code>, <code>OR</code>, <code>NAND</code>, <code>NOR</code>, <code>XOR</code>, <code>NOT</code>) on inputs.</td><td>Operator, Number of input ports</td></tr>
     </tbody>
   </table></div>
-  <div class="navrow"><a href="#l8">← Lecture 8</a><a href="#sim2">Simulink 2: Logic, Loops &amp; Scripts →</a></div>
+<div class="navrow"><a href="#fin-matlab">← Final MATLAB problems</a><a href="#sim2">Simulink 2 →</a></div>
 </section>
 
-
-<section class="sec" id="sim2" data-scope="final">
+<section class="sec" id="sim2">
   <p class="eyebrow">Part II · Simulink 2 · Decisions, Logic, Loops &amp; Scripts</p>
   <h2>Simulink 2: If-Else, Logic Gates, Fcn, Loops &amp; MATLAB Scripts</h2>
   <p class="lede">Everything from Chapters 10–17 of <code>All Sheets.pdf</code> distilled into the exact patterns Dr. Abdullah tests.</p>
@@ -2387,11 +2322,10 @@ add_line('matlabmodel', 'Sine/1', 'Scope/1')                        % 4. wire ou
 result = sim('matlabmodel');                                        % 5. run simulation
 open_system('matlabmodel/Scope')                                    %    view Scope</pre>
   </div>
-  <div class="navrow"><a href="#sim1">← Simulink 1</a><a href="#sim3">Simulink 3: Calculus &amp; ODEs →</a></div>
+<div class="navrow"><a href="#sim1">← Simulink 1</a><a href="#sim3">Simulink 3 →</a></div>
 </section>
 
-
-<section class="sec" id="sim3" data-scope="final">
+<section class="sec" id="sim3">
   <p class="eyebrow">Part II · Simulink 3 · Calculus, Equations &amp; ODEs</p>
   <h2>Simulink 3: building equations &amp; differential equations on paper</h2>
 
@@ -2459,11 +2393,17 @@ Constant:    Value = 10   → fed to '−' port of Subtract</pre>
     <div class="lbl"><span class="bt">Block by block</span><ol><li>Always label the wire entering <code>1/s</code> as <code>dy/dt</code> and the wire leaving <code>1/s</code> as <code>y(t)</code> — examiners look for these labels!</li><li>The feedback Gain block is flipped (Ctrl+I in Simulink) so its arrow points right-to-left back into the Sum's minus port.</li></ol></div>
     <div class="answer"><code>Sine(4, ω=2) → Sum(+,-) → Integrator(1/s) → Scope</code>, with feedback <code>y → Gain(10) → Sum(−)</code>.</div>
   </article>
-  <div class="navrow"><a href="#sim2">← Simulink 2</a><a href="#sim4">Simulink 4: All Solved Exercises &amp; Finals →</a></div>
+<h3 class="grp">Simulink: common mistakes and self-check</h3><div class="box err"><span class="bt">Common mistakes that lose marks</span><ul class="tight"><li>Sine Wave frequency in Hz: Simulink wants <b>rad/s</b> (2πf). 50 Hz → 314.16.</li><li>Switch ports mixed up: top = passes when true, <b>middle = control</b>, bottom = passes when false.</li><li>Forgetting the initial condition inside each Integrator in an ODE.</li><li>Fcn written with A, B, C instead of <code>u(1)</code>, <code>u(2)</code>, <code>u(3)</code>, or without a Mux in front.</li><li>To Workspace left on "Timeseries": set Save format to <b>Array</b> so the M-file can index columns.</li><li>Positive feedback (<code>++</code>) where the question needs negative feedback (<code>+-</code>).</li></ul></div><h3>Self-check (answer first, then open)</h3>
+<details class="yt"><summary><span class="yt-label">Check 1</span>Which block turns y′ into y?</summary><div class="ytq">The Integrator (1/s).</div></details>
+<details class="yt"><summary><span class="yt-label">Check 2</span>A 2nd-order ODE needs how many Integrators?</summary><div class="ytq">Two: y″ → y′ → y.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 3</span>Write the Fcn expression for F = A′B + AB′.</summary><div class="ytq"><code>(~u(1)&amp;u(2)) | (u(1)&amp;~u(2))</code> after a Mux of A, B.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 4</span>Show 3 signals on 3 separate graphs in one Scope.</summary><div class="ytq">Scope settings: Number of input ports = 3, layout of 3 rows.</div></details>
+<details class="yt"><summary><span class="yt-label">Check 5</span>How do you send a signal across the model without a wire?</summary><div class="ytq">A Goto block with tag [A] and a From block with the same tag [A].</div></details>
+<details class="yt"><summary><span class="yt-label">Check 6</span>A Sine Wave of 60 Hz: what frequency do you type?</summary><div class="ytq">2*pi*60 = 376.99 rad/s.</div></details>
+<div class="navrow"><a href="#sim2">← Simulink 2</a><a href="#sim4">Simulink 4 →</a></div>
 </section>
 
-
-<section class="sec" id="sim4" data-scope="final">
+<section class="sec" id="sim4">
   <p class="eyebrow">Part II · Simulink 4 · All Solved Sheet Exercises &amp; Past Finals</p>
   <h2>Simulink 4: Exercises 1–9 &amp; Past Final exam cards (complete solutions)</h2>
   <p class="lede">Every single exercise from <code>All Sheets.pdf</code> (pages 123–135) plus every Simulink question from Finals 2020–2024. The <b>MUST DO</b> cards at the bottom (S.8 – S.13) make up almost 100% of past Simulink final marks!</p>
@@ -2856,10 +2796,10 @@ then Add → Abs (or Complex to Magnitude-Angle) → Gain(1/sqrt(2)) → Display
       <li><b>Bring the clean printed block sheet:</b> One double-sided A4 printed copy of Fig. VII — zero handwriting on it!</li>
     </ul>
   </div>
-  <div class="navrow"><a href="#sim3">← Simulink 3</a><a href="#quick">Final check (Quick-Fire) →</a></div>
+<div class="navrow"><a href="#sim3">← Simulink 3</a><a href="#quick">Quick-fire theory →</a></div>
 </section>
 
-<section class="sec" id="quick" data-scope="both">
+<section class="sec" id="quick">
   <p class="eyebrow">Final check</p>
   <h2>Theory quick-fire (the 1-mark side questions)</h2>
   <div class="grid2">
@@ -2884,31 +2824,43 @@ then Add → Abs (or Complex to Magnitude-Angle) → Gain(1/sqrt(2)) → Display
     <div class="box def"><span class="bt">Sine Wave &amp; Transfer Fcn syntax</span><p>Simulink <code>Sine Wave</code> frequency is in <b>rad/s</b> (<code>2πf</code>). <code>Transfer Fcn</code> vectors list coefficients in descending powers of <code>s</code> (include trailing <code>0</code>s, e.g. <code>70s → [70 0]</code>).</p></div>
     <div class="box def"><span class="bt">Building models by MATLAB script</span><p><code>new_system</code> → <code>open_system</code> → <code>add_block</code> → <code>add_line</code> → <code>sim</code> → <code>open_system('model/Scope')</code>.</p></div>
   </div>
+<div class="navrow"><a href="#sim4">← Simulink 4</a><a href="#cheat">Cheat sheet →</a></div>
 </section>
-<section class="sec" id="audit" data-scope="both">
-  <p class="eyebrow">Final check</p>
-  <h2>Verification audit: mistakes found in your material</h2>
-  <p>MATLAB and Octave aren't installed on this computer, so I recomputed every number in this guide by reproducing MATLAB's behaviour in Python/numpy: matrix statistics, mesh and nodal solutions, 3-phase sweeps, harmonic currents and powers, series sums, factorials, the flowchart trace, PV maximum power points, the feeder results, relay times and two-bus powers. Everything in the answer cards matches. The doctor's model answers check out except for the items below.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>#</th><th>Where</th><th>Problem</th><th>Correct version</th></tr></thead>
+
+<section class="sec" id="cheat">
+  <p class="eyebrow">Reference</p>
+  <h2>Cheat sheet: every symbol and command</h2>
+<div class="tbl"><table>
+    <thead><tr><th>Write</th><th>Meaning</th><th>Example → result</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Mid 2020 Q2 model answer</td><td><code>[a,b]=find(I1==0)</code> compares a computed current with exactly 0. Recomputing gives I1 = 2.2×10⁻¹⁶ at E2 = 10 V, not 0, so the program can wrongly print "none of the values…"</td><td><code>b=find(abs(I1)&lt;1e-6); if isempty(b) …</code> (card 2.3)</td></tr>
-      <tr><td>2</td><td>Lecture 7, Sheet 7 Q10 output</td><td>Pmax values are right but the printed operating points are wrong: "V = 0.00 &amp; I = 1.20", "V = 5.00 &amp; I = 3.70", "V = 10.00 &amp; I = 6.40". The fprintf prints <code>V1(1), I1(1)</code> instead of <code>V_op(k), I_op(k)</code></td><td>33 W at 33 V, 1.0 A; 115.6 W at 34 V, 3.4 A; 200.6 W at 34 V, 5.9 A (card 7.7)</td></tr>
-      <tr><td>3</td><td>Lecture 3, Sheet 3 Q8 solution</td><td>Code uses <code>25*sin(2*t-pi/2)</code>, but the question says 20 sin(2ωt − π/2). The comment also says "32 mA", while the question has no unit</td><td><code>i=32+50*sin(t)+20*sin(2*t-pi/2)</code></td></tr>
-      <tr><td>4</td><td>Lecture 4/5, Sheet 4 Q3 (fun4Q3c)</td><td><code>for n=0:1:20</code> adds 21 terms, not 20; <code>output=0</code> has no semicolon, so it prints a stray "output = 0"</td><td><code>output=0; for n=0:19</code></td></tr>
-      <tr><td>5</td><td>Lecture 7, while-loop slide</td><td><code>While(a&lt;10)</code> with a capital W is an error (MATLAB is case-sensitive)</td><td><code>while a&lt;10</code></td></tr>
-      <tr><td>6</td><td>Mid 2020 Q4 model answer</td><td>Format <code>'%2.8f% \n'</code> has a stray <code>%</code>. The loop ends at k = 1001 in floating point (|1/1000| is not &gt; 0.001), not exactly at 1000</td><td><code>'%2.8f \n'</code></td></tr>
-      <tr><td>7</td><td>Sheet 1 Q19 solution page vs Lecture 2</td><td>The sheet's code uses <code>I=S/(3*220)</code> (÷660); the lecture uses <code>S/(sqrt(3)*380)</code> (÷658.2). CB rating 4115 A vs 4126 A</td><td>Use the lecture's √3·380 version</td></tr>
-      <tr><td>8</td><td>Lecture 6, OR-gate / decoder code</td><td>Copy-paste prompts: <code>c=input('The value of variable a=')</code> asks for "a" while reading c. Messages say "ended" where the sheet says "breaked"</td><td>Match each prompt to its variable</td></tr>
-      <tr><td>9</td><td>Lecture 1, rounding table</td><td>The function is written "fx(x)"; it is <code>fix(x)</code></td><td><code>fix(8.6)</code> → 8</td></tr>
-      <tr><td>10</td><td>Lecture 5, fprintf slide</td><td>Text says "the value of cows" (left over from the textbook); the variable is <code>ampere</code></td><td>wording only</td></tr>
-      <tr><td>11</td><td>Mid 16-11-2025 Q2</td><td>"Demand factor" is computed from the simultaneous and individual maxima, which is the diversity / coincidence factor</td><td>Write the formula you use (card 2.8 note)</td></tr>
-      <tr><td>12</td><td>All Sheets.pdf Ex 9 Q3 &amp; Final 21/22 Q8</td><td>Prints "vab and vab" twice (should be 6 distinct line voltages), "Sope-1", and "beak value"</td><td>Use the 6 line voltages <code>vab, vac, vbc, vba, vca, vcb</code> (card S.11)</td></tr>
-      <tr><td>13</td><td>All Sheets.pdf Ch 17 p.86</td><td><code>add_block(..., 'Position', [200 315 135 50]</code> is missing its closing <code>)</code> and has inverted rect coords (<code>right &lt; left</code>)</td><td>Use valid <code>[left top right bottom]</code> with closing <code>)</code> (Simulink 2)</td></tr>
-      <tr><td>14</td><td>Final 2023/24 Q8</td><td>Does not explicitly state whether <code>i1 = 10+j20</code> and <code>i2 = 30∠−45°</code> are peak or RMS phasors</td><td>State assumption: peak → divide by √2 (<code>22.09 A</code>); RMS → <code>|i_tot| = 31.24 A</code> (card S.14)</td></tr>
+      <tr><td><code>;</code></td><td>End of statement, hides the output</td><td><code>x=5;</code> prints nothing</td></tr>
+      <tr><td><code>%</code>, <code>%%</code></td><td>Comment; <code>%%</code> starts a code section</td><td><code>%% Q1_a</code></td></tr>
+      <tr><td><code>clear all</code>, <code>clc</code></td><td>Delete all variables; clear the Command Window</td><td>first two lines of every answer</td></tr>
+      <tr><td><code>a:s:b</code></td><td>Row from a to b in steps of s</td><td><code>0:0.5:2</code> → 0 0.5 1 1.5 2</td></tr>
+      <tr><td><code>linspace(a,b,n)</code></td><td>n evenly spaced points</td><td><code>linspace(300,3000,20)</code></td></tr>
+      <tr><td><code>A(r,c)</code>, <code>A(:,c)</code>, <code>A(r,:)</code>, <code>A(k)</code>, <code>A(:)</code></td><td>Element; column; row; k-th element counting down columns; everything as one column</td><td><code>M(8)</code> of a 3×5 M is row 2, column 3</td></tr>
+      <tr><td><code>'</code> and <code>.'</code></td><td>Conjugate transpose; plain transpose</td><td><code>(1+2i)'</code> → 1 − 2i</td></tr>
+      <tr><td><code>*</code> vs <code>.*</code>, <code>^</code> vs <code>.^</code>, <code>/</code> vs <code>./</code></td><td>Matrix operation vs element-by-element</td><td><code>[1 2].*[3 4]</code> → 3 8</td></tr>
+      <tr><td><code>inv(A)*B</code>, <code>A^-1*B</code>, <code>A\B</code></td><td>Solve the system A·X = B</td><td>mesh / nodal currents</td></tr>
+      <tr><td><code>size</code>, <code>length</code></td><td>[rows, cols]; the larger dimension</td><td><code>length(ones(3,5))</code> → 5</td></tr>
+      <tr><td><code>max</code>, <code>min</code></td><td>Largest / smallest of each column; <code>[v,k]=max(x)</code> also gives the position</td><td>see card 1.3</td></tr>
+      <tr><td><code>mean</code>, <code>median</code>, <code>mode</code></td><td>Average, middle value, most frequent (smallest if none repeat), each column</td><td>see card 1.3</td></tr>
+      <tr><td><code>sum</code>, <code>prod</code>, <code>cumsum</code>, <code>cumprod</code></td><td>Totals / running totals, each column</td><td><code>cumsum([1 5 3])</code> → 1 6 9</td></tr>
+      <tr><td><code>sort</code>, <code>sortrows(x,n)</code></td><td>Sort each column; sort whole rows by column n</td><td><code>sort(x,'descend')</code></td></tr>
+      <tr><td><code>rand</code>, <code>randn</code></td><td>Uniform 0–1; normal (mean 0, variance 1)</td><td><code>0.8+0.4*rand(1,3)</code> → between 0.8 and 1.2</td></tr>
+      <tr><td><code>abs</code>, <code>angle</code>, <code>conj</code>, <code>real</code>, <code>imag</code></td><td>Magnitude, angle (rad), conjugate, parts of a complex number</td><td>see card 1.4</td></tr>
+      <tr><td><code>sind</code>, <code>cosd</code>, <code>atand</code>, <code>acosd</code></td><td>Trig in degrees</td><td><code>120*(cosd(60)+j*sind(60))</code> = 120∠60°</td></tr>
+      <tr><td><code>round</code>, <code>fix</code>, <code>floor</code>, <code>ceil</code>, <code>rem</code></td><td>Nearest; toward 0; down; up; remainder</td><td><code>fix(-8.6)</code> → −8, <code>floor(-8.6)</code> → −9</td></tr>
+      <tr><td><code>find(cond)</code></td><td>Positions where the condition is true</td><td><code>find([8 11 9]&gt;=10)</code> → 2</td></tr>
+      <tr><td><code>&amp; | ~</code>, <code>&amp;&amp; ||</code>, <code>xor</code></td><td>AND, OR, NOT (element-wise); scalar short-circuit versions; exclusive OR</td><td><code>~xor(a,b)</code> = XNOR</td></tr>
+      <tr><td><code>== ~= &lt; &lt;= &gt; &gt;=</code></td><td>Comparisons, give 1 (true) or 0 (false)</td><td><code>5&lt;1</code> → 0</td></tr>
+      <tr><td><code>input('txt')</code>, <code>input('txt','s')</code></td><td>Ask for a number / matrix; ask for text</td><td><code>R=input('Enter R = ');</code></td></tr>
+      <tr><td><code>disp(x)</code>, <code>num2str</code></td><td>Show a value or text; number → text</td><td><code>disp(['P = ' num2str(P)])</code></td></tr>
+      <tr><td><code>fprintf('%8.2f\n',x)</code></td><td>Formatted print: width 8, 2 decimals, new line</td><td>see Lecture 5</td></tr>
+      <tr><td><code>return</code>, <code>break</code>, <code>continue</code></td><td>Stop the program; leave the loop; skip to the next pass</td><td>input checking</td></tr>
+      <tr><td><code>j</code> or <code>i</code></td><td>√−1 (don't use them as loop counters in AC problems)</td><td><code>zL = j*2*pi*f*L</code></td></tr>
     </tbody></table></div>
-  <div class="box tip"><span class="bt">What I could not verify</span><ul class="tight"><li>I couldn't run the MATLAB code itself (no MATLAB here). The numbers were recomputed independently, and the code follows the doctor's own working solutions line by line.</li><li>Plots involving <code>rand</code> (houses, voltage fluctuation) change on every run; only their method is given.</li><li>The faded limits in Nov 2025 Q5 (10 W and 50 W) are read from a low-contrast scan.</li></ul></div>
-  <div class="navrow"><a href="#sim4">← Simulink 4</a><a href="#now">Back to the plan ↑</a></div>
+<div class="navrow"><a href="#quick">← Quick-fire theory</a></div>
 </section>
 
 </main>
@@ -2938,58 +2890,6 @@ then Add → Abs (or Complex to Magnitude-Angle) → Gain(1/sqrt(2)) → Display
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   tt.addEventListener('click',function(){window.scrollTo(0,0)});
 
-  // Option A Mode Switcher: all | final | must
-  var MKEY='ele222-mode', modeBtns=document.querySelectorAll('.pill[data-mode]'), countEl=document.getElementById('modeCount');
-  function setMode(m){
-    modeBtns.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-mode')===m))});
-    var visCards=0;
-    document.querySelectorAll('main section.sec').forEach(function(sec){
-      var sc=sec.getAttribute('data-scope')||'both';
-      if(m==='all'){
-        sec.classList.remove('mode-hidden');
-        sec.querySelectorAll('article.card').forEach(function(c){c.classList.remove('mode-hidden');visCards++});
-      } else if(m==='final'){
-        var showSec=(sc!=='mid');
-        sec.classList.toggle('mode-hidden', !showSec);
-        if(showSec){sec.querySelectorAll('article.card').forEach(function(c){c.classList.remove('mode-hidden');visCards++})}
-      } else if(m==='must'){
-        var cards=sec.querySelectorAll('article.card');
-        if(cards.length===0){
-          // Keep hero & exams visible, hide pure reference-only mid sections
-          sec.classList.toggle('mode-hidden', sec.id==='big' || sec.id==='files' || sec.id==='audit');
-        } else {
-          var anyMust=false;
-          cards.forEach(function(c){
-            var isMust=!!c.querySelector('.chip.must');
-            c.classList.toggle('mode-hidden', !isMust);
-            if(isMust){anyMust=true;visCards++}
-          });
-          sec.classList.toggle('mode-hidden', !anyMust);
-        }
-      }
-    });
-    // Sync TOC drawer visibility with current mode
-    if(list){
-      list.querySelectorAll('li a').forEach(function(a){
-        var id=(a.getAttribute('href')||'').slice(1);
-        var tgt=document.getElementById(id);
-        a.parentElement.classList.toggle('mode-hidden', !!(tgt && tgt.classList.contains('mode-hidden')));
-      });
-    }
-    if(countEl) countEl.textContent = visCards + ' cards shown';
-    onScroll();
-  }
-  modeBtns.forEach(function(b){
-    b.addEventListener('click',function(){
-      var m=b.getAttribute('data-mode');
-      setMode(m);
-      try{localStorage.setItem(MKEY,m)}catch(e){}
-    });
-  });
-  var savedMode='all';
-  try{savedMode=localStorage.getItem(MKEY)||'all'}catch(e){}
-  if(['all','final','must'].indexOf(savedMode)<0) savedMode='all';
-  setMode(savedMode);
 
 })();
 /* ---------- to-scale sketch plots on graph paper ---------- */
