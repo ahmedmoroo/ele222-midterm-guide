@@ -742,7 +742,7 @@ disp('    f        VAN (complex)            Pgen')
 fprintf('%6.0f  %10.4f %+10.4fj  %10.4f\n',Table')</pre>
       <div class="screen"><span class="sh">Output: write this on paper under your code (rows)</span><pre>    f        VAN (complex)            Pgen
     25     49.5956   +86.9257j   3518.8673
-    26     49.5818   +86.9409j   ...
+    26     49.5818   +86.9408j   ...
    100     49.1396   +88.1723j   2629.8413
    250     49.8308   +89.4774j   1089.0448</pre></div>
       <p class="note">loop version (Final 2022 part b): put the part-a lines inside <code>for k=1:length(f) ... IbB(k)=I(2)-I(1); end</code></p>
@@ -1975,7 +1975,7 @@ new_y_spl = interp1(x, y, new_x, 'spline');
 %% (b) Polynomial curve fitting (n = 1, 2, 3)
 p1 = polyfit(x, y, 1)                   <span class="c">% [-2.9143  14.2857]</span>
 p2 = polyfit(x, y, 2)                   <span class="c">% [ 0.0536  -3.1821  14.4643]</span>
-p3 = polyfit(x, y, 3)                   <span class="c">% [-0.0648   0.5398  -4.0701  14.6587]</span>
+p3 = polyfit(x, y, 3)                   <span class="c">% [-0.0648   0.5397  -4.0701  14.6587]</span>
 y1 = polyval(p1, new_x);
 y3 = polyval(p3, new_x);
 
