@@ -182,6 +182,9 @@ h3.grp{margin-top:2em;padding-top:.6em;border-top:2px solid var(--line);color:va
 .lbl{margin:0;padding:12px 18px;background:var(--def-bg);border-top:1px solid var(--line)}
 .lbl .bt{display:block;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--def);margin-bottom:4px}
 .lbl ol{margin:0;padding-left:1.3em}.lbl li{margin:3px 0}
+.how{margin:0;padding:12px 18px;background:var(--tip-bg);border-top:1px solid var(--line)}
+.how .bt{display:block;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tip);margin-bottom:4px}
+.how ol{margin:0;padding-left:1.3em}.how li{margin:4px 0}
 .zero{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin:12px 0 18px;background:var(--surface)}
 .zero>.bt{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .zero h4{margin:1em 0 .3em}
@@ -192,6 +195,7 @@ main,.top-in{max-width:1560px}
 .card>.q{grid-column:1;grid-row:1/span 6;align-self:start;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;border-right:1px solid var(--line);padding-bottom:16px}
 .card>:not(.q){grid-column:2;min-width:0}
 .card>.paper:first-of-type{border-top:0}
+.card>.how{border-top:0}
 }
 </style>
 </head>
@@ -222,7 +226,7 @@ main,.top-in{max-width:1560px}
       <li><b>Part A · Learn</b>: the idea from zero, with small examples and the exact MATLAB output.</li>
       <li><b>Common mistakes</b>: the errors that lose marks.</li>
       <li><b>Self-check</b>: answer in your head, then open to check.</li>
-      <li><b>Part B · Practice</b>: solved sheet and exam questions. The picture is the original question, the lined paper is what you write, the dark box is the Command Window output, and "Line by line" explains it.</li>
+      <li><b>Part B · Practice</b>: solved sheet and exam questions. Read the question, then the green <b>"How to think about it"</b> plan, and try writing the answer yourself before you look. The picture is the original question, the lined paper is what you write, the dark box is the Command Window output, and "Line by line" explains it.</li>
     </ol></div>
   <h3>The route</h3>
   <ol class="tight">
@@ -286,6 +290,7 @@ main,.top-in{max-width:1560px}
 <h3>1.1 · Type expressions and read the answers</h3>
 <p>Warm-up: what does MATLAB show for each line?</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Each line is one calculation. Work it out like a calculator: brackets, then <code>^</code>, then <code>* /</code>, then <code>+ -</code>.</li><li>No semicolon at the end means MATLAB prints the name, then the value.</li><li>Whole numbers print plainly (7); anything with decimals prints with 4 decimals (2.5000).</li></ol></div>
 <div class="paper"><span class="mn">1.1</span>
 <pre class="hand">a=5+2            <span class="c">% 7</span>
 b=5*2            <span class="c">% 10</span>
@@ -310,6 +315,7 @@ K=[1,2,3;1,2,3]  <span class="c">% two rows: 1 2 3 / 1 2 3</span></pre>
 <p>Make the vector x = −9, −6, …, 12 and apply the basic math functions to it; also square roots of −3 and simple trig.</p>
 <p class="find">x/2, rem(x,2), eˣ, ln x, log10 x, sign x, √−3, trig values</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Build the vector first with <code>start:step:stop</code>, then apply each function to the whole vector at once.</li><li>Every function answers element by element, so the result has the same length as x.</li><li>Watch the special cases: logs of negatives give complex numbers, <code>log(0)</code> gives −Inf, and <code>nthroot</code> refuses even roots of negatives.</li></ol></div>
 <div class="paper"><span class="mn">1.2</span>
 <pre class="hand">%% Q8
 x=-2:1:2           <span class="c">% -2 -1 0 1 2   (start : step : end)</span>
@@ -348,6 +354,7 @@ asin(0.5)          <span class="c">% 0.5236 -> radians (30 degrees); asind(0.5) 
       <dl class="given"><dt>Given</dt><dd>x = [4 90 85 75; 2 55 65 75; 3 78 82 79; 1 84 92 93]. Use variables Fa…Fo, no input/disp/fprintf.</dd></dl>
       <p class="find">max per column + its row; max per row + its column; overall max; mean / median per column and row; mode; overall mean; sort up / down; sortrows; sortrows by column 3</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Type the matrix once, row by row.</li><li>Remember the one rule: every function works <b>down each column</b>. For rows, transpose first with <code>x'</code>.</li><li>For "where is the max", use the two-output form <code>[value,position] = max(...)</code>.</li><li>For "everything", apply the function twice: <code>max(max(x))</code>, <code>mean(mean(x))</code>.</li><li>Leave out the semicolons so each Fa…Fo prints, then copy each printed result as your output.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">clear all
@@ -417,6 +424,7 @@ Fn =                     Fo =
       <dl class="given"><dt>Given</dt><dd>A = 1 + i, B = 2 − 3i, C = 8 + 2i; D has real parts 2, 4, 6 and imaginary parts −3, 8, −16</dd></dl>
       <p class="find">|A|, |B|, |C|, |D|; angles; conj(D); conj(D) with the transpose operator; √(A·A*) compared with |A|</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Type each complex number with <code>i</code> (or <code>j</code>). For D, build it from its real and imaginary lists.</li><li>Magnitude = <code>abs</code>, direction = <code>angle</code> (radians; × 180/π for degrees).</li><li>Conjugate = flip the sign of the imaginary part: <code>conj(D)</code>, or <code>D'</code>, which also turns the row into a column.</li><li>Check: √(A·conj(A)) must equal |A|.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">clear all
@@ -523,6 +531,7 @@ mm =  4.8333</pre></div></details>
 <p>Use a = [12 17 3 6], b = [5 8 3; 1 2 3; 2 4 6], c = [22; 17; 4].</p>
 <p class="find">x1 … x8</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Read each x1…x8 as an instruction: "take these elements" or "glue these matrices".</li><li>Picking: <code>a(1:3)</code> = elements 1 to 3; <code>b(2,:)</code> = row 2; <code>b(:,3)</code> = column 3.</li><li>Gluing: side by side needs equal row counts, on top needs equal column counts.</li><li>A single number inside brackets counts down column 1, then column 2, and so on.</li></ol></div>
 <div class="paper"><span class="mn">2.1</span>
 <pre class="hand">a=[12 17 3 6];  b=[5 8 3;1 2 3;2 4 6];  c=[22;17;4];
 x1=a(1,2)              <span class="c">% 17</span>
@@ -548,6 +557,7 @@ x8=b(:)                <span class="c">% b as one column</span></pre><div class=
 <p>Areas of rectangles with lengths 1, 3, 5 cm and widths 2, 4, 6, 8 cm (12 answers).</p>
 <p class="find">a 4 × 3 table of areas</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Two lists (lengths and widths) and every combination is needed: that is a job for <code>meshgrid</code>.</li><li><code>meshgrid</code> turns the two lists into two equal-size tables.</li><li>Multiply the tables element by element with <code>.*</code>: each position is one rectangle.</li></ol></div>
 <div class="paper"><span class="mn">2.2</span>
 <pre class="hand">L=[1 3 5];  W=[2 4 6 8];
 [LL,WW]=meshgrid(L,W);   <span class="c">% every pair of L and W</span>
@@ -569,6 +579,7 @@ Area=LL.*WW</pre><div class="screen"><span class="sh">Output: write this on pape
       <dl class="given"><dt>Circuit</dt><dd>Left mesh: E1 = 6 V, R1 = 2 Ω; middle branch: R2 = 2 Ω with E2; right mesh: R3 = 4 Ω, E3 = 2 V</dd><dt>Sweep</dt><dd>E2 = 0 : 0.5 : 20 V</dd></dl>
       <p class="find">E2 for I<sub>R1</sub> = 0, table of E2, I1, I2, PlossR1–R3, sketch of PlossR1(E2), matrix or loop (which is better?)</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li><b>Draw</b> two clockwise mesh currents I1 (left) and I2 (right). R2 is shared, so it carries I1 − I2.</li><li><b>Write</b> the two mesh equations and put them in matrix form: Z (resistances) times I equals E (sources).</li><li><b>Repeat</b> for every E2 from 0 to 20 with a <code>for</code> loop: build E for this E2, solve <code>I = inv(Z)*E</code>, store I1 and I2 at position k.</li><li><b>Losses</b> go in a separate function file <code>plossfun.m</code>: P = I²R for each resistor.</li><li><b>Finish</b>: find where I1 ≈ 0, print the table with <code>fprintf</code>, and plot PlossR1 against E2.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
       <p>Mesh equations (clockwise I1 left, I2 right; signs as in the doctor's model answer):</p>
@@ -631,6 +642,7 @@ end</pre>
 <p>Find the current in R3 = 4 kΩ with nodal analysis. 10 V has + on top; I2 = 3 mA points down; I4 = 2 mA points up.</p>
 <p class="find">V1, V2, I<sub>R3</sub></p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Pick the bottom wire as 0 V and name the two other nodes V1 and V2.</li><li>Turn the 10 V source with its series resistor into a current source: E/R.</li><li>Build Y: diagonal = sum of 1/R touching each node, off-diagonal = minus 1/R between the nodes. Build I from the current sources.</li><li>Solve <code>V = inv(Y)*I</code>, then the R3 current = (V1 − V2)/R3.</li></ol></div>
 <div class="paper"><span class="mn">2.4</span>
 <p>Node 1 (top-left junction) and node 2 (top-right), bottom wire = 0 V:</p><div class="calc"><span>Node 1:</span><span>(1/5k + 1/3k + 1/4k)·V1 − (1/4k)·V2 = 10/5k − 3m</span><span>Node 2:</span><span>−(1/4k)·V1 + (1/4k + 1/2k)·V2 = 2m</span></div><pre class="hand">clear all, clc
 R1=5e3; R2=3e3; R3=4e3; R4=2e3;  E=10; I2=3e-3; I4=2e-3;
@@ -656,6 +668,7 @@ IR3 =
       <dl class="given"><dt>Circuit</dt><dd>Current source I1 = 1∠40° A into node 1; R1 = 3 Ω node 1–ground; X<sub>C</sub> = 2 Ω between node 1 and node 2; X<sub>L</sub> = 4 Ω node 2–ground (V across it); R2 = 6 Ω from node 2 to source E2 = 12∠0° V</dd></dl>
       <p class="find">V (node 2 voltage) in rectangular and polar form</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Same recipe as 2.4, with complex numbers: Z<sub>C</sub> = −j2, Z<sub>L</sub> = +j4.</li><li>Turn the 12 V source with its 6 Ω into a current source into node 2: E2/R2.</li><li>Build Y (admittances, 1/Z) and I (the source currents), then solve <code>V = inv(Y)*I</code>.</li><li>V across the inductor is V(2). Give it as rectangular and as polar (abs, angle × 180/π).</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
       <p>Replace E2 in series with R2 by a current source E2/R2 into node 2.</p>
@@ -687,6 +700,7 @@ V = 4.8502 +3.1827j = 5.8012 V at 33.27 deg</pre></div>
       <dl class="given"><dt>Sources</dt><dd>Van = 120∠60°, Vbn = 120∠−60°, Vcn = 120∠180° V</dd><dt>Each line</dt><dd>2 Ω + 1.6 mH</dd><dt>Each load phase (star)</dt><dd>10 Ω + 10 mH</dd></dl>
       <p class="find">IbB, VAN (complex), and for every f: ZaA, ZAN, IbB, VAN, Pload, Ploss, Pgen</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Write the three sources as complex numbers: magnitude × (cosd + j·sind) of the angle.</li><li>Each line and each load phase is an impedance R + j2πfL.</li><li>Two meshes: out on line a and back on b, then out on b and back on c. Build Z and the source-difference vector, then solve.</li><li>IbB is shared by both meshes: I(2) − I(1). VAN = load impedance × line a current.</li><li>For the sweep, repeat for every frequency (loop or a column of frequencies), store the results, then print the table and plot with <code>subplot</code>.</li></ol></div>
     <div class="paper">
       <span class="mn">a</span>
 <pre class="hand">clear all, clc
@@ -750,6 +764,7 @@ subplot(2,2,4), area(f,Pgen), title('P_{gen} (W)'), xlabel('f (Hz)')</pre>
 <p>Hourly kW and kVAr of a feeder at 380 V line voltage.</p>
 <p class="find">a–l</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Type the 24 hourly P and Q values and convert kW / kVAr to W / VAr (× 1000).</li><li>Make S = P + jQ. Its size <code>abs(S)</code> is the loading, and pf = cos(atan(Q/P)).</li><li>Line current I = |S| / (√3 × 380). The circuit-breaker rating comes from the maximum current.</li><li>Answer each lettered part with one function: <code>max</code>, <code>mean</code>, <code>sortrows</code>, <code>find</code>…</li></ol></div>
 <div class="paper"><span class="mn">2.7</span>
 <pre class="hand">clear all, clc
 hr=1:24;
@@ -796,6 +811,7 @@ rows = 24   cols = 6   len = 24</pre></div>
       <dl class="given"><dt>Given</dt><dd>P = [5 4.5 6.2] kW, P<sub>sim</sub> = 12 kW, pf (lagging) = [0.9 0.92 0.88]</dd></dl>
       <p class="find">a–j as listed in the exam</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Put the three houses in vectors: P and pf.</li><li>Element by element: S = P./pf, θ = acos(pf), Q = S.*sin(θ).</li><li>The demand factor compares the simultaneous maximum (12 kW) with the sum of the individual maxima.</li><li>Random fluctuation: multiply by <code>0.8+0.4*rand(...)</code>. Sorting: <code>sortrows(M,3)</code> sorts by the pf column.</li><li>Plots: <code>bar</code> of P with a dashed 12 kW line, then the 24-hour curves.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">clear all, clc
@@ -887,6 +903,7 @@ House 3 has min pf = 0.88</pre></div>
 <p>x from 0 to 2π in steps of 0.1π.</p>
 <p class="find">a–g</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Every plot needs x first: 0 to 2π in steps of 0.1π.</li><li>Compute y from x (sin, cos).</li><li>Each part is one <code>plot</code> line plus decorations: style string, <code>title</code>, <code>legend</code>, <code>axis</code>. Use <code>figure</code> so each part gets its own window.</li></ol></div>
 <div class="paper"><span class="mn">3.1</span>
 <pre class="hand">%% a, b
 x=0:0.1*pi:2*pi;
@@ -915,6 +932,7 @@ figure, plot(x,a)      <span class="c">% x-axis = the angle 0 ... 2pi</span></pr
 <p>va = 100 sin ωt + 30 sin 3ωt for ωt = 0 : 0.001π : 2π, then six variations with subplot.</p>
 <p class="find">the plots and your observation</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Make ωt from 0 to 2π in small steps.</li><li>Each harmonic is a sine with 3·t (or 5·t…) inside. Add the harmonics to the fundamental.</li><li>Put each variation in its own <code>subplot(3,2,k)</code>.</li><li>Observation: odd harmonics keep the two halves of the wave mirror images; even harmonics or a dc term break that symmetry.</li></ol></div>
 <div class="paper"><span class="mn">3.2</span>
 <pre class="hand">clear all, clc
 t=0:0.001*pi:2*pi;
@@ -946,6 +964,7 @@ subplot(3,2,6), plot(t,vf), title('3rd subtracted')</pre><div class="plot" id="p
       <dl class="given"><dt>Voltage</dt><dd>v = 100 sin ωt + 30 sin(3ωt + π/3) + 10 sin(5ωt − π/6) V, f = 1 kHz</dd><dt>Loads</dt><dd>(a) R = 40 Ω, (b) L = 7.96 mH, (c) C = 25 µF; ωt = 0 : 0.05π : 4π</dd></dl>
       <p class="find">i<sub>R</sub>, i<sub>L</sub>, i<sub>C</sub>; P at h = 1, 3, 5; bar3</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Write the voltage as three harmonics h = 1, 3, 5, each with its own amplitude and phase.</li><li>For each element, find the current one harmonic at a time: R gives V/R in phase; L gives V/(h·X<sub>L</sub>) lagging 90°; C gives V/(X<sub>C</sub>/h) leading 90°.</li><li>Add the three harmonic currents to get the total current for each element.</li><li>Plot with <code>subplot(3,1,k)</code>, v and i in different styles. Then power per harmonic P = V<sub>h</sub>²/(2R) and draw it with <code>bar3</code>.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
       <p>Each harmonic h sees its own impedance:</p>
@@ -986,6 +1005,7 @@ figure, bar3(P), title('Active power at h = 1, 3, 5')</pre>
       <dl class="given"><dt>Given</dt><dd>Horizontal distance A–B = 9 m; vertical spacing = 6 m (a–b, b–c, d–e)</dd></dl>
       <p class="find">the figure, drawn by MATLAB</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Turn the drawing into coordinates: group A at x = 0 (heights 12, 6, 0), group B at x = 9 (heights 12, 6).</li><li>Read the distances with <code>input</code>, so the coordinates use the entered values.</li><li>Plot the conductors as markers (circle + plus = ⊕).</li><li>Add labels and dimensions with <code>text</code>, and use <code>axis equal</code>.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">clear all, clc
@@ -1015,6 +1035,7 @@ title('Single-phase overhead line: groups A and B')</pre>
 <p>R<sub>G</sub> = 50 Ω, R<sub>coil</sub> = 5 Ω, L = 2.2 mH, C = 0.044 µF, source 16 sin ωt.</p>
 <p class="find">ω<sub>s</sub>, f<sub>s</sub>, Z, I, V<sub>L</sub>, V<sub>C</sub>, Q, Q<sub>s</sub>, plot of |Z| against f</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>At resonance the reactances cancel: ω<sub>s</sub> = 1/√(LC), f<sub>s</sub> = ω<sub>s</sub>/2π, and Z is only the total resistance.</li><li>Then I = V/Z, V<sub>L</sub> = I·X<sub>L</sub>, V<sub>C</sub> = I·X<sub>C</sub>, and Q from the formulas.</li><li>For the plot, make a frequency vector with <code>linspace</code>, compute |Z| for every f (use <code>./</code>), and draw it with <code>semilogx</code>.</li></ol></div>
 <div class="paper"><span class="mn">3.5</span>
 <div class="calc"><span>ω<sub>s</sub></span><span>= 1/√(LC) = 1/√(2.2×10⁻³ · 0.044×10⁻⁶) = 101 639 rad/s</span><span>f<sub>s</sub></span><span>= ω<sub>s</sub>/2π = 16 176 Hz</span><span>Z<sub>s</sub></span><span>= R<sub>G</sub> + R<sub>coil</sub> = 55 Ω (X<sub>L</sub> = X<sub>C</sub> cancel)</span><span>I</span><span>= (16/√2) / 55 = 0.2057 A</span><span>V<sub>L</sub> = V<sub>C</sub></span><span>= I·X<sub>L</sub> = 0.2057 × 223.6 = 46.0 V</span><span>Q<sub>L</sub> = Q<sub>C</sub></span><span>= I²·X<sub>L</sub> = 9.46 VAR</span><span>Q<sub>s</sub></span><span>= Q<sub>L</sub> / P = 9.46 / (0.2057² × 55) = <span class="boxed">4.07</span></span></div><pre class="hand">clear all, clc
 RG=50; Rc=5; L=2.2e-3; C=0.044e-6;  E=16/sqrt(2);   <span class="c">% rms</span>
@@ -1083,6 +1104,7 @@ areas = geo(r)      % one output asked: only A comes back -> 3.1416 12.5664 28.2
 <p>Write fun4a.m for y = x² and test it from main4a.m with x = 10 and x = 1:10.</p>
 <p class="find">the two files and their output</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Two files: the function (<code>fun4a.m</code>) and the main program that calls it.</li><li>Function: one input x, one output y, one line y = x.^2 (dot, so vectors work too).</li><li>Main: call it with 10, then with 1:10, and print the results.</li></ol></div>
 <div class="paper"><span class="mn">4.1</span>
 <pre class="hand"><span class="c">%% fun4a.m</span>
 function y=fun4a(x)
@@ -1111,6 +1133,7 @@ y2 =
       <dl class="given"><dt>Files</dt><dd>main M-file mainQ2.m, function M-file funQ2.m</dd></dl>
       <p class="find">the two files, y1, the effect of the number of terms</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Two files: the function holds the series formula, the main program calls it.</li><li>Write at least 4 terms with alternating signs: x − x³/3! + x⁵/5! − x⁷/7!. Use <code>.^</code> and <code>./</code> so x can be a vector.</li><li>Main: call it with x = π (one number), then with the vector 0:0.1π:2π.</li><li>Compare with the built-in <code>sin</code>: more terms = more accurate, especially far from 0.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand"><span class="c">%% funQ2.m</span>
@@ -1158,6 +1181,7 @@ end</pre>
       <dl class="given"><dt>Messages</dt><dd>Pmax &lt; 10 → "Low power circuit"; 10 ≤ Pmax ≤ 50 → "Moderate power circuit"; Pmax &gt; 50 → "High power circuit - check safety!" (the scan is faded here; these are the readable limits)</dd></dl>
       <p class="find">the function file and its output</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>The function has no inputs or outputs: it asks the user for R and Vmax itself, with <code>input</code>.</li><li>Make V = 0:1:Vmax, then I = V/R and P = V.*I.</li><li>Find Pmax with <code>max</code>, then choose the message with <code>if / elseif / else</code>.</li><li>Plot P against V.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">function powerCircuit()
@@ -1197,6 +1221,7 @@ Moderate power circuit</pre></div>
       <dl class="given"><dt>Given</dt><dd>I_fault = 20 points from 300 to 3000 A; TMS = 0.3, 0.2, 0.1; I<sub>p</sub> = 200 A</dd></dl>
       <p class="find">function, plot, tables</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>One function computes t from the formula. Use <code>./</code> and <code>.^</code> because the fault current is a vector.</li><li>Make the fault-current vector (20 points from 300 to 3000 A).</li><li>Call the same function three times with TMS = 0.3, 0.2, 0.1.</li><li>Plot the three curves in different styles, then print a 4-column table for each relay.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand"><span class="c">%% calc_relay_time.m</span>
@@ -1232,6 +1257,7 @@ TC=[I_fault' 0.1*ones(n,1) 200*ones(n,1) tC']</pre>
 <p>Δ network: R1 between A–B, R2 between B–C, R3 between C–A.</p>
 <p class="find">deltay.m, mainDeltay.m, R<sub>AB</sub> for both networks</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>The function takes the three Δ resistors and returns the three star resistors.</li><li>Each star resistor = (product of the two Δ resistors touching that corner) ÷ (sum of all three).</li><li>Check: R<sub>AB</sub> in the Δ is R1 in parallel with (R2 + R3); in the star it is R<sub>A</sub> + R<sub>B</sub>. Both must match.</li></ol></div>
 <div class="paper"><span class="mn">4.5</span>
 <div class="calc"><span>R<sub>A</sub></span><span>= R1·R3 / (R1+R2+R3)</span><span>R<sub>B</sub></span><span>= R1·R2 / (R1+R2+R3)</span><span>R<sub>C</sub></span><span>= R2·R3 / (R1+R2+R3)</span><span>R<sub>AB</sub> (Δ)</span><span>= R1 ∥ (R2 + R3)</span><span>R<sub>AB</sub> (Y)</span><span>= R<sub>A</sub> + R<sub>B</sub> (C left open)</span></div><pre class="hand"><span class="c">%% deltay.m</span>
 function [RA,RB,RC]=deltay(R1,R2,R3)
@@ -1304,6 +1330,7 @@ disp(['Pmax = ' num2str(pi,4)])     % Pmax = 3.142  (4 significant digits)</pre>
 <p>Write fun4Q6.m for P<sub>ij</sub> and Q<sub>ij</sub>, then call it from main4Q6.m for the four cases.</p>
 <p class="find">P12 and Q12 for cases a–d</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>The function takes the bus voltages, angles and line impedance, and returns P and Q.</li><li>Convert every angle to radians before cos and sin.</li><li>Split Z into |Z| and θ with <code>abs</code> and <code>angle</code>, then apply the formulas.</li><li>In the main program, call the function once per case and print P and Q with <code>fprintf</code>.</li></ol></div>
 <div class="paper"><span class="mn">5.1</span>
 <pre class="hand"><span class="c">%% fun4Q6.m</span>
 function [P,Q]=fun4Q6(V1,d1,V2,d2,Z12,Th12)
@@ -1390,6 +1417,7 @@ end</pre><p>Use <code>if</code> for ranges (<code>P &lt; 10</code>) and <code>sw
 <p>Shown for matrix x; y and z work the same way.</p>
 <p class="find">positions, row/column numbers and values that meet each condition</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>A condition like <code>x &gt; 10</code> gives a table of 1s and 0s.</li><li><code>find(condition)</code> gives the positions of the 1s; <code>[r,c] = find(...)</code> gives rows and columns.</li><li><code>x(condition)</code> gives the values themselves. Join two conditions with <code>&amp;</code> (both) or <code>|</code> (either).</li></ol></div>
 <div class="paper"><span class="mn">6.1</span>
 <pre class="hand">x=[1 10 42 6;5 8 78 23;56 45 9 13;23 22 8 9];
 %% a, b, c   greater than 10
@@ -1418,6 +1446,7 @@ n  =   9</pre></div>
       <p>Same checking rules as card 6.3, output displayed as "AND gate output A.B=1". Change one line for OR, XOR, NAND… and stack 3 inputs for the 3×8 decoder.</p>
       <p class="find">the program</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Read a with <code>input</code>, check it is 0 or 1, warn and re-read once, and stop with <code>return</code> if it is still wrong. Do the same for b.</li><li>Compute the gate in one line: AND = <code>a==1 &amp; b==1</code> (or <code>a&amp;b</code>).</li><li>Print the result in the required sentence. For another gate, change only that one line.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">clear all, clc
@@ -1458,6 +1487,7 @@ fprintf('A.B=%1.0f\n',F)</pre>
       <p>Ask the user for x, y, z (each 1 or 0). A wrong value gives the warning "Not allowed value, please re-enter a correct value (1 or 0)" and one more try. A second wrong value ends the program with "Not allowed value the program should be breaked". Print F for the inputs and the complete truth table.</p>
       <p class="find">the program and the truth table</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Input checking first: for x, y and z, read → check 0 or 1 → warn and re-read once → still wrong → <code>return</code>.</li><li>Translate the formula: xy → <code>x&amp;y</code>, y′ → <code>~y</code>, + → <code>|</code>. Compute F for the entered values.</li><li>Truth table: write the 8 input combinations as three columns X, Y, Z, and apply the same formula to the whole columns.</li><li>Print the table with <code>fprintf</code> and a transpose, so each row prints on one line.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
       <p>Simplify first (shows you understand; the program uses the original form):</p>
@@ -1517,6 +1547,7 @@ x=1  y=0  z=1   -->   F=1
 <p>Read a, b, c with the same checks as 6.2, print D0…D7, then print the full truth table.</p>
 <p class="find">the program</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Read a, b, c with the same checking as 6.2.</li><li>Each output D0…D7 is 1 for exactly one input pattern: write a 0 as <code>~</code> and a 1 as is (D5 = a &amp; ~b &amp; c).</li><li>Print D0…D7, then the full truth table with all 8 input rows.</li></ol></div>
 <div class="paper"><span class="mn">6.4</span>
 <pre class="hand"><span class="c">%% read a, b, c with the checking block from 6.2</span>
 %% Decoder outputs calculations
@@ -1548,6 +1579,7 @@ Truth table of 3x8 decoder
 <p>Cost = volume × factor × $2.89 per gallon (1 litre = 0.264 gallon).</p>
 <p class="find">the program with switch (b); the menu version (Q12)</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Follow the flowchart: input volume, input units, decision on units, compute cost, output.</li><li>Read the units as text: <code>input(..., 's')</code>.</li><li>The decision becomes <code>switch</code> with one <code>case</code> per unit, plus <code>otherwise</code> for a wrong entry.</li><li>Menu version: <code>menu</code> returns 1 or 2, so the cases become numbers.</li></ol></div>
 <div class="paper"><span class="mn">6.5</span>
 <pre class="hand">clear all, clc
 rate=2.89;                                <span class="c">% $ per gallon</span>
@@ -1632,6 +1664,7 @@ end</pre><h4>Loop or matrix?</h4><p>Both <code>for k=1:5, y(k)=k^2; end</code> a
 <p>Write the for loop for the flowchart and say what it does.</p>
 <p class="find">the program and its objective</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Map each flowchart shape to code: the loop diamond becomes the <code>for</code> line, the rectangles become the lines inside it.</li><li>Inside: convert degrees to radians, one value per pass.</li><li>After the loop: the output parallelogram becomes the table you print.</li></ol></div>
 <div class="paper"><span class="mn">7.1</span>
 <pre class="hand">clear all, clc
 for k=1:36
@@ -1657,6 +1690,7 @@ fprintf('%8.0f %10.4f\n',table')</pre><div class="screen"><span class="sh">Outpu
 <p>x = 345, 23, 17, 34, 85, 334. One program for a–e.</p>
 <p class="find">a–e</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>One loop over the 6 values covers all parts: <code>for k = 1:length(x)</code>.</li><li>A counter starts at 0 and adds 1 when a condition is true; a running sum starts at 0 and adds x(k).</li><li>Alternating signs come from <code>(-1)^(k+1)</code>.</li><li>Check each answer against the matrix way: <code>find</code>, <code>sum</code>.</li></ol></div>
 <div class="paper"><span class="mn">7.2</span>
 <pre class="hand">clear all, clc
 x=[345 23 17 34 85 334];
@@ -1698,6 +1732,7 @@ alt = 1.0000 -0.5000  0.3333 -0.2500 ... -0.1000</pre></div>
       <p>The user enters one value or a vector. Every value must be a positive integer, otherwise warn and re-enter; a second wrong entry ends the program. Print each factorial as shown in the exam.</p>
       <p class="find">the program, the output for x = [5 4 3 20], the flowchart</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Read x (one value or a vector) and check every value is a positive whole number. Warn and re-read once; stop with <code>return</code> if it is still wrong.</li><li>Outer loop: go through the entered values one by one.</li><li>Inner loop: fac = 1, then multiply by 1, 2, …, x(k). Reset fac for every value.</li><li>Print each result with <code>fprintf</code> in the exam format. Then draw the same steps as a flowchart.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">clear all, clc
@@ -1753,6 +1788,7 @@ Factorial of variable x
       <p>Flowchart: y(1) = 1, y(2) = −1/2; total(1) = y(1), total(2) = total(1) + y(2); k = 3; while |total(k) − total(k−1)| &gt; 0.001: y(k) = (−1)<sup>k+1</sup>/k, total(k) = total(k−1) + y(k), k = k + 1. Print the last element, the sum and ln 2; plot.</p>
       <p class="find">the values at each k, what the flowchart does, a matrix-form program</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Write down the start values: y(1), y(2), total(1), total(2), k = 3.</li><li>Make a table with one column per variable and one row per pass. For each k compute y(k), then total(k), then the check.</li><li>Stop when the difference is no longer &gt; 0.001. Say what it does: the alternating series 1 − ½ + ⅓ − … → ln 2.</li><li>Matrix version: all k at once, then <code>cumsum</code> gives every total.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
       <div class="tbl" style="font-family:var(--f-hand);font-size:1rem;background:transparent"><table>
@@ -1784,6 +1820,7 @@ plot(k,total), title('Using matrix'), grid on</pre>
 <p>Implement the left flowchart as a function and say what it does.</p>
 <p class="find">the function and its purpose</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>The flowchart starts with "function", so the answer is a function file.</li><li>Map each shape: the check that x is a single number → <code>if length(x)&gt;1</code>; the loop → <code>while</code>.</li><li>Trace it with x = 5 to see what it computes (the factorial), and say that as the purpose.</li></ol></div>
 <div class="paper"><span class="mn">7.5</span>
 <pre class="hand">function output=fact2(x)
 if length(x)&gt;1                        <span class="c">% x is not a scalar</span>
@@ -1809,6 +1846,7 @@ end</pre><div class="tbl"><table><thead><tr><th>pass</th><th>k</th><th>a</th><th
 <p>Sum 1 − 2 + 3 − 4 + … ; stop if two adjacent sums differ by less than 0.001, or after 50 iterations. Plot the sum.</p>
 <p class="find">the program, the result, the plot</p>
 </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Two stopping rules: at most 50 passes (the <code>while</code> condition) and convergence (a <code>break</code>).</li><li>Each pass adds the next term (+1, −2, +3, …) and stores the running sum.</li><li>After the loop, plot the stored sums. This series never converges, so the 50-pass limit is what stops it.</li></ol></div>
 <div class="paper"><span class="mn">7.6</span>
 <pre class="hand">clear all, clc
 total(1)=1;  n=1;
@@ -1835,6 +1873,7 @@ fprintf('After %d iterations the sum = %d\n',n,total(n))</pre><div class="screen
       <p>Read the I-V table for each irradiation, compute P = V·I, and find the maximum power and its operating point with an outer while loop (irradiations) and an inner for loop (points).</p>
       <p class="find">P<sub>max</sub>, V and I at MPP for 200, 600, 1000 W/m²</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Put the three I-V tables in matrices: one row per irradiation.</li><li>Outer loop: irradiation k = 1, 2, 3. Inner loop: every point on that curve.</li><li>Keep the best so far: when P = V·I beats the stored maximum, remember P, V and I.</li><li>Print Pmax, V and I at the maximum power point for each irradiation.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">V=[V1;V2;V3];  I=[I1;I2;I3];      <span class="c">% each row = one irradiation (21 points)</span>
@@ -1920,6 +1959,7 @@ y_fit = polyval(p, xnew) % evaluates p at xnew</pre>
       <p>Given <code>x = 0:5</code> and <code>y = [15, 10, 9, 6, 2, 0]</code>: (a) find <code>y</code> at <code>x = 3.5</code> using linear and cubic spline interpolation; (b) fit 1st-, 2nd-, and 3rd-order polynomials and plot them cleanly.</p>
       <p class="find">the code, outputs, and comparison plot</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Interpolation (reading between points): <code>interp1(x,y,3.5)</code>, then add <code>'spline'</code> for the smooth version.</li><li>Curve fitting: <code>p = polyfit(x,y,n)</code> for n = 1, 2, 3.</li><li>Evaluate each fit on a fine x with <code>polyval</code>, then plot the data points and the fits together.</li></ol></div>
     <div class="paper">
       <span class="mn">8.1</span>
 <pre class="hand">clear all, clc
@@ -1965,6 +2005,7 @@ p3 =
       <p>Create <code>x = 10:10:100</code> and <code>y = [23 45 60 82 111 140 167 198 200 220]</code>. Compute linear and cubic spline interpolation at <code>x = 15</code>, plot both on Figure 1, then fit 1st- and 3rd-order polynomials evaluated on <code>10:5:100</code> and plot on Figure 2.</p>
       <p class="find">the complete M-file, interpolated values, and both plots</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Type x and y.</li><li>Part 1: linear and spline <code>interp1</code> at x = 15; plot both on Figure 1.</li><li>Part 2: <code>polyfit</code> of degree 1 and 3, evaluated on 10:5:100 with <code>polyval</code>.</li><li>Call <code>figure</code> before the second plot so Figure 1 is not overwritten.</li></ol></div>
     <div class="paper">
       <span class="mn">8.2</span>
 <pre class="hand">clear all, clc
@@ -2022,6 +2063,7 @@ d =
       <p>Two vectors <code>v</code> and <code>i</code> over time <code>t</code> are entered (from a user-defined function using <code>switch-case</code>, or via <code>input</code>). Identify the phase angle θ, Power Factor, and whether the circuit is <b>UPF, Leading, or Lagging</b> — <em>without</em> using θ directly! Also (2023 Q1c–d): measure an unknown frequency for a pure or distorted wave.</p>
       <p class="find">the user function, the main detector program, and the frequency add-on</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>You may not read θ from the input, so measure it: find when v peaks and when i peaks.</li><li>Time shift dt = t(peak of v) − t(peak of i). Convert it to degrees: θ = dt/T × 360.</li><li>Decide with <code>if</code>: θ ≈ 0 → UPF; i peaks first → leading; i peaks later → lagging. pf = cos θ.</li><li>Unknown frequency: the time between two rising zero crossings is one period T, and f = 1/T.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">%% File 1: Q1b_VI_values_with_time.m  (user-defined function)
@@ -2089,6 +2131,7 @@ fprintf('Distorted wave fundamental f = %.2f Hz\n', f_dist)</pre>
       <p>Same 2-loop circuit as card 2.3 (<code>R₁=2 Ω, R₂=2 Ω, R₃=4 Ω, E₂=4 V</code>), but now <b>both E₁ and E₃ vary from 0 to 20 V in steps of 0.2 V</b> (or 0.1 V in 2022). Using nested <code>for</code> loops, find every pair <code>(E₁, E₃)</code> that gives <b>zero current in R₂</b> (i.e. <code>I₁ = I₂</code>), and compute the three resistor losses in a separate function <code>plossfun.m</code>.</p>
       <p class="find">mainploss.m and plossfun.m</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Same circuit as 2.3: build Z once. Now two sources change, so use two nested <code>for</code> loops (E1 outer, E3 inner).</li><li>For each pair, build E, solve <code>I = inv(Z)*E</code>, and compute the R2 current I1 − I2.</li><li>If |I1 − I2| &lt; 1e-6, print the pair and call <code>plossfun</code> for the losses.</li><li>If no pair matched, print the "none of the possible values" message once at the end.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">%% File 1: plossfun.m
@@ -2136,6 +2179,7 @@ E1= 6.0 V, E3= 0.0 V -> I1=I2= 1.00 A, PR1= 2.00, PR2=0, PR3= 4.00</pre></div>
       <p>Draw input voltage <code>vᵢ</code>, output voltage <code>vₒ</code>, and load current <code>i_L</code> for 4 cycles using <code>subplot</code>. Practical diode conducts only when <code>vᵢ &gt; 0.7 V</code> (then <code>vₒ = vᵢ − 0.7</code>); otherwise <code>vₒ = 0</code>. <b>Solve using <code>find</code>, loops not allowed.</b></p>
       <p class="find">the M-file and the 3-subplot waveform</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Make t for 4 cycles and vi = Vm·sin(ωt).</li><li>Start with vo = 0 everywhere: <code>zeros(size(t))</code>.</li><li>Find where the diode conducts with <code>k = find(vi &gt; 0.7)</code>, then set vo(k) = vi(k) − 0.7. No loops.</li><li>Load current = vo/R. Plot vi, vo and i<sub>L</sub> with <code>subplot(3,1,k)</code>.</li></ol></div>
     <div class="paper">
       <span class="mn">F.3</span>
 <pre class="hand">clear all, clc
@@ -2165,6 +2209,7 @@ subplot(3,1,3), plot(t,iL), grid on, title('Load current i_L'), xlabel('t (s)'),
       <p>Create <code>x = -9:0.2:12</code>. Compute (a) <code>x/2</code>, (b) remainder of <code>x/2</code>, (c) <code>eˣ</code>, (d) <code>ln(x)</code>, (e) <code>log₁₀(x)</code>, (f) <code>sign(x)</code>, (g) using a <code>for</code> loop find the <b>positive multiples of 3</b> and their locations in <code>x</code>, and (i) write the Command Window output of (g).</p>
       <p class="find">the M-file and the exact Command Window output of part (g)</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Build x and apply each function to the whole vector, as in card 1.2.</li><li>For (g): loop over every position k; if x(k) &gt; 0 and <code>rem(x(k),3) == 0</code>, print x(k) and k.</li><li>To write the output by hand, find each position with k = 5·(x + 9) + 1.</li></ol></div>
     <div class="paper">
       <span class="mn">F.4</span>
 <pre class="hand">clear all, clc
@@ -2345,6 +2390,7 @@ open_system('matlabmodel/Scope')                                    %    view Sc
       <p>Feed a <code>Sine Wave</code> directly to port 1 of a <code>Scope</code>, through a <code>Derivative (du/dt)</code> block to port 2, and through an <code>Integrator (1/s)</code> block to port 3.</p>
       <p class="find">the block diagram and expected waveforms</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>One source: a Sine Wave.</li><li>Split its wire into three branches: straight, through Derivative (du/dt), through Integrator (1/s).</li><li>Feed the three into a 3-port Scope. Expect sin t, cos t and 1 − cos t.</li></ol></div>
     <div class="paper">
       <span class="mn">Ch12</span>
       <div class="simdiag"><svg viewBox="0 0 620 195" role="img" aria-label="Sine wave with Derivative and Integrator"><defs><marker id="sa1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="24" y="72" width="92" height="44" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="70.0" y="98.0" text-anchor="middle" class="sb-t">Sine Wave</text><text x="70.0" y="130.0" text-anchor="middle" class="sb-sub">A=1, w=1</text><path d="M116 94 L165 94" fill="none" stroke="var(--ink)" stroke-width="1.7"/><circle cx="165" cy="94" r="3.2" fill="var(--ink)"/><path d="M165 94 L165 32 L485 32" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa1)"/><text x="320" y="24" text-anchor="middle" class="sb-sig">sin(t)</text><path d="M165 94 L240 94" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa1)"/><rect x="240" y="72" width="96" height="44" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="288.0" y="98.0" text-anchor="middle" class="sb-t">du / dt</text><text x="288.0" y="130.0" text-anchor="middle" class="sb-sub">Derivative</text><path d="M336 94 L485 94" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa1)"/><text x="410" y="86" text-anchor="middle" class="sb-sig">cos(t)</text><path d="M165 94 L165 152 L240 152" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa1)"/><rect x="240" y="130" width="96" height="44" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="288.0" y="156.0" text-anchor="middle" class="sb-t">1 / s</text><text x="288.0" y="188.0" text-anchor="middle" class="sb-sub">Integrator</text><path d="M336 152 L485 152" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa1)"/><text x="410" y="144" text-anchor="middle" class="sb-sig">1 - cos(t)</text><rect x="485" y="22" width="68" height="140" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="494" y="30" width="50" height="118" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="519.0" y="176.0" text-anchor="middle" class="sb-sub">Scope (3 ports)</text></svg></div>
@@ -2362,6 +2408,7 @@ Port 1: sin(t)     | Port 2: d/dt[sin(t)] = cos(t)     | Port 3: ∫sin(t)dt = 1
       <p>Build a Simulink model to plot <code>y(t) = 2sin(t) + 5sin(2t) − 10</code>.</p>
       <p class="find">block diagram and block parameters</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Each term of the equation becomes one block: two Sine Waves (amplitude 2 at 1 rad/s, amplitude 5 at 2 rad/s) and a Constant 10.</li><li>Combine them in a Sum block with signs ++−.</li><li>Send the result to a Scope.</li></ol></div>
     <div class="paper">
       <span class="mn">Ch18</span>
       <div class="simdiag"><svg viewBox="0 0 640 200" role="img" aria-label="Simulink model for y(t) = 2sin(t) + 5sin(2t) - 10"><defs><marker id="sa2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="20" y="22" width="102" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="71.0" y="47.0" text-anchor="middle" class="sb-t">Sine Wave 1</text><text x="71.0" y="78.0" text-anchor="middle" class="sb-sub">A=2, w=1</text><rect x="20" y="84" width="102" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="71.0" y="109.0" text-anchor="middle" class="sb-t">Sine Wave 2</text><text x="71.0" y="140.0" text-anchor="middle" class="sb-sub">A=5, w=2</text><rect x="20" y="144" width="102" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="71.0" y="167.0" text-anchor="middle" class="sb-t">10</text><text x="71.0" y="196.0" text-anchor="middle" class="sb-sub">Constant</text><rect x="195" y="48" width="56" height="52" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="223.0" y="71.0" text-anchor="middle" class="sb-t">+</text><text x="223.0" y="85.0" text-anchor="middle" class="sb-t">+</text><text x="223.0" y="114.0" text-anchor="middle" class="sb-sub">Add</text><path d="M122 43 L158 43 L158 63 L195 63" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa2)"/><path d="M122 105 L158 105 L158 86 L195 86" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa2)"/><rect x="330" y="74" width="58" height="52" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="359.0" y="97.0" text-anchor="middle" class="sb-t">+</text><text x="359.0" y="111.0" text-anchor="middle" class="sb-t">−</text><text x="359.0" y="140.0" text-anchor="middle" class="sb-sub">Subtract</text><path d="M251 74 L290 74 L290 89 L330 89" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa2)"/><text x="288" y="66" text-anchor="middle" class="sb-sig">2sin(t)+5sin(2t)</text><path d="M122 163 L290 163 L290 112 L330 112" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa2)"/><path d="M388 100 L505 100" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa2)"/><text x="446" y="92" text-anchor="middle" class="sb-sig">y(t)</text><rect x="505" y="70" width="64" height="58" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="514" y="78" width="46" height="36" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="537.0" y="142.0" text-anchor="middle" class="sb-sub">Scope</text></svg></div>
@@ -2381,6 +2428,7 @@ Constant:    Value = 10   → fed to '−' port of Subtract</pre>
       <p>Solve the 1st-order ODE <code>dy/dt = 4sin(2t) − 10y</code> in Simulink and display <code>y(t)</code>.</p>
       <p class="find">the feedback block diagram</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Rewrite the equation with the derivative alone on the left: dy/dt = 4 sin 2t − 10y.</li><li>The wire into an Integrator is dy/dt; the wire out of it is y.</li><li>Build the right-hand side: a Sine Wave (amplitude 4, 2 rad/s) minus a Gain of 10 fed back from y, joined in a Sum (+ −).</li><li>Feed the Sum into the Integrator, and y into the Scope.</li></ol></div>
     <div class="paper">
       <span class="mn">Ch19</span>
       <div class="simdiag"><svg viewBox="0 0 640 185" role="img" aria-label="Simulink model for first-order ODE dy/dt = 4sin(2t) - 10y"><defs><marker id="sa3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="20" y="44" width="106" height="44" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="73.0" y="70.0" text-anchor="middle" class="sb-t">Sine Wave</text><text x="73.0" y="102.0" text-anchor="middle" class="sb-sub">A=4, w=2</text><circle cx="198" cy="66" r="20" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="190" y="70" text-anchor="middle" class="sb-t" style="font-size:13px">+</text><text x="198" y="81" text-anchor="middle" class="sb-t" style="font-size:13px">−</text><text x="198" y="100" text-anchor="middle" class="sb-sub">Sum (+,−)</text><path d="M126 66 L178 66" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa3)"/><text x="152" y="56" text-anchor="middle" class="sb-sig">4sin2t</text><path d="M218 66 L296 66" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa3)"/><text x="256" y="56" text-anchor="middle" class="sb-sig">dy/dt</text><rect x="296" y="44" width="72" height="44" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="332.0" y="70.0" text-anchor="middle" class="sb-t">1 / s</text><text x="332.0" y="102.0" text-anchor="middle" class="sb-sub">Integrator</text><path d="M368 66 L510 66" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa3)"/><text x="445" y="56" text-anchor="middle" class="sb-sig">y(t)</text><rect x="510" y="40" width="64" height="52" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="519" y="48" width="46" height="30" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="542.0" y="106.0" text-anchor="middle" class="sb-sub">Scope</text><circle cx="422" cy="66" r="3.2" fill="var(--ink)"/><path d="M422 66 L422 140 L356 140" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa3)"/><polygon points="356,118 284,140.0 356,162" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="330.1" y="144.0" text-anchor="middle" class="sb-t">10</text><text x="320.0" y="176.0" text-anchor="middle" class="sb-sub">Gain (flipped)</text><path d="M284 140 L198 140 L198 86" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa3)"/><text x="240" y="132" text-anchor="middle" class="sb-sig">10y</text></svg></div>
@@ -2418,6 +2466,7 @@ Constant:    Value = 10   → fed to '−' port of Subtract</pre>
       <p>Build an If-Else decision in Simulink: if <code>rain ~= 0</code> (i.e. 1), output <code>50</code>; else (<code>rain == 0</code>), output <code>100</code>.</p>
       <p class="find">the Switch wiring, criteria parameter, and both outputs</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>The decision becomes a Switch block: top input = value when true (50), middle = the condition (rain), bottom = value when false (100).</li><li>Set the criterion to <code>u2 ~= 0</code>.</li><li>Show the output on a Scope or Display for rain = 1 and rain = 0.</li></ol></div>
     <div class="paper">
       <span class="mn">Ex 1</span>
       <div class="simdiag"><svg viewBox="0 0 600 195" role="img" aria-label="If-Else using Switch block"><defs><marker id="sa4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa4" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="28" y="18" width="100" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="78.0" y="41.0" text-anchor="middle" class="sb-t">50</text><text x="78.0" y="70.0" text-anchor="middle" class="sb-sub">True Case (u1)</text><rect x="28" y="76" width="100" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="78.0" y="99.0" text-anchor="middle" class="sb-t">1  or  0</text><text x="78.0" y="128.0" text-anchor="middle" class="sb-sub">rain (u2)</text><rect x="28" y="134" width="100" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="78.0" y="157.0" text-anchor="middle" class="sb-t">100</text><text x="78.0" y="186.0" text-anchor="middle" class="sb-sub">False Case (u3)</text><rect x="240" y="26" width="98" height="136" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="289.0" y="84.0" text-anchor="middle" class="sb-t">Switch</text><text x="289.0" y="98.0" text-anchor="middle" class="sb-t"></text><text x="289.0" y="112.0" text-anchor="middle" class="sb-t">u2 ~= 0</text><text x="289.0" y="176.0" text-anchor="middle" class="sb-sub">Threshold: 1</text><path d="M128 37 L240 46" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa4)"/><text x="184" y="34" text-anchor="middle" class="sb-sig">port 1 (True)</text><path d="M128 95 L240 95" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa4)"/><text x="184" y="88" text-anchor="middle" class="sb-sig">port 2 (Ctrl)</text><path d="M128 153 L240 144" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa4)"/><text x="184" y="142" text-anchor="middle" class="sb-sig">port 3 (False)</text><path d="M338 95 L446 95" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa4)"/><text x="392" y="86" text-anchor="middle" class="sb-sig">50 or 100</text><rect x="446" y="74" width="108" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="500.0" y="99.0" text-anchor="middle" class="sb-t">50 / 100</text><text x="500.0" y="130.0" text-anchor="middle" class="sb-sub">Display</text></svg></div>
@@ -2440,6 +2489,7 @@ Port 3 (bot, False):  Constant = 100</pre>
       <p>Apply the circuit (<code>Sine Wave → Gain(2)</code>, <code>Constant(90) → Sign</code>, <code>Step → Sqrt</code> into a 3-port <code>Scope</code>), state each output, then convert the middle processing blocks into a <b>Subsystem</b>.</p>
       <p class="find">the 3 outputs and the Subsystem diagram</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Build the three branches: source → processing block → Scope port.</li><li>Work out each output: 2 sin t, Sign(90) = 1, and √(step) = 0 then 1.</li><li>Select the middle (processing) blocks only and make a Subsystem; the sources and the Scope stay outside.</li></ol></div>
     <div class="paper">
       <span class="mn">Ex 2</span>
       <div class="simdiag"><svg viewBox="0 0 620 175" role="img" aria-label="Exercise 2 converted to Subsystem"><defs><marker id="sa5" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa5" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="22" y="16" width="86" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="65.0" y="38.0" text-anchor="middle" class="sb-t">Sine Wave</text><rect x="22" y="68" width="86" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="65.0" y="90.0" text-anchor="middle" class="sb-t">90</text><text x="65.0" y="118.0" text-anchor="middle" class="sb-sub">Constant1</text><rect x="22" y="120" width="86" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="65.0" y="142.0" text-anchor="middle" class="sb-t">Step</text><rect x="208" y="22" width="176" height="128" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="296.0" y="76.0" text-anchor="middle" class="sb-t">Subsystem</text><text x="296.0" y="90.0" text-anchor="middle" class="sb-t">(Gain 2 · Sign · Sqrt)</text><text x="296.0" y="104.0" text-anchor="middle" class="sb-t">In1..3 → Out1..3</text><text x="296.0" y="164.0" text-anchor="middle" class="sb-sub">Ctrl+G / Create Subsystem</text><path d="M108 34 L208 48" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa5)"/><text x="158" y="32" text-anchor="middle" class="sb-sig">In1</text><path d="M108 86 L208 86" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa5)"/><text x="158" y="79" text-anchor="middle" class="sb-sig">In2</text><path d="M108 138 L208 124" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa5)"/><text x="158" y="124" text-anchor="middle" class="sb-sig">In3</text><path d="M384 48 L492 48" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa5)"/><text x="438" y="40" text-anchor="middle" class="sb-sig">2sin(t)</text><path d="M384 86 L492 86" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa5)"/><text x="438" y="79" text-anchor="middle" class="sb-sig">+1</text><path d="M384 124 L492 124" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa5)"/><text x="438" y="117" text-anchor="middle" class="sb-sig">0→1</text><rect x="492" y="24" width="68" height="124" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="501" y="32" width="50" height="102" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="526.0" y="162.0" text-anchor="middle" class="sb-sub">Scope (3 ports)</text></svg></div>
@@ -2464,6 +2514,7 @@ Simulink replaces them with one Subsystem block having In1..In3 &amp; Out1..Out3
       <p>Apply <code>Fcn</code> with expression <code>10*u(1)</code> to a default <code>Sine Wave</code> (Amplitude = 1, Frequency = 1 rad/s) and describe the Scope output.</p>
       <p class="find">block setup and resulting waveform</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Sine Wave → Fcn → Scope.</li><li>In the Fcn, the input wire is <code>u(1)</code>, so <code>10*u(1)</code> multiplies it by 10.</li><li>Expect a sine with amplitude 10 at the same frequency.</li></ol></div>
     <div class="paper">
       <span class="mn">Ex 3</span>
 <pre class="hand">Sine Wave (A=1, w=1 rad/s)  ──▶  Fcn [ 10*u(1) ]  ──▶  Scope1
@@ -2486,6 +2537,7 @@ y(t) = 10 * sin(t)
       <p>Add a <code>Sine Wave</code> and a <code>Step</code> signal, show all three on a 3-port <code>Scope</code>, then add <code>To Workspace</code> blocks (<code>A1</code> for Sine, <code>A2</code> for Sum) and a <code>Display</code> on Step.</p>
       <p class="find">explanation of each signal and how To Workspace is used in MATLAB</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Sine Wave and Step → Sum. Show all three signals on a 3-port Scope.</li><li>Add To Workspace blocks (A1 for the sine, A2 for the sum) with Save format = Array.</li><li>Explain: after the run, MATLAB has A1, A2 and tout, so <code>plot(tout,A2)</code> works in an M-file.</li></ol></div>
     <div class="paper">
       <span class="mn">Ex 4</span>
 <pre class="hand">%% What appears on the 3-port Scope:
@@ -2512,6 +2564,7 @@ In MATLAB Command Window / M-file after running simulation:
       <p>Apply (a) <code>Mux</code> + <code>Demux</code> and (b) <code>Mux</code> + <code>Selector</code>, then compare their outputs.</p>
       <p class="find">the difference between Demux and Selector</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Mux packs several wires into one vector.</li><li>(a) Demux splits the vector back into all the wires.</li><li>(b) Selector picks only the elements you list (e.g. [1 3]).</li><li>Compare: Demux gives everything, Selector only the chosen ones.</li></ol></div>
     <div class="paper">
       <span class="mn">Ex 5</span>
       <div class="tbl"><table>
@@ -2535,6 +2588,7 @@ In MATLAB Command Window / M-file after running simulation:
       <p>Apply <code>Goto</code> and <code>From</code> in the circuit (same math as Ex 2, with <code>Sine Wave</code> routed wirelessly via tag <code>[A]</code>).</p>
       <p class="find">how Goto/From work and why they are used</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Same model as Exercise 2, but the sine wire is replaced by a Goto [A] block.</li><li>Every From [A] block outputs that same signal, with no wire between them.</li><li>Purpose: tidy diagrams with no long crossing wires, especially feedback loops.</li></ol></div>
     <div class="paper">
       <span class="mn">Ex 6</span>
 <pre class="hand">Sine Wave ──▶ Goto [A]     ...     From [A] ──▶ Gain(2) ──▶ Scope port 1
@@ -2558,6 +2612,7 @@ In MATLAB Command Window / M-file after running simulation:
       <p>Build the feedback control system with <code>Step</code>, <code>Sum (+,−)</code>, <code>Transfer Fcn</code> (PI controller), <code>Saturation</code>, 4th-order plant <code>Transfer Fcn1</code>, feedback filter <code>Transfer Fcn2</code>, and <code>Mux → Scope1</code>.</p>
       <p class="find">exact Transfer Fcn parameters to enter in Simulink</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Follow the loop from left to right: Step → Sum (+ −) → controller → Saturation → plant → output, with a feedback filter back to the Sum.</li><li>Each Transfer Fcn needs numerator and denominator coefficient vectors, highest power of s first (70s → [70 0]).</li><li>Mux the Step and the output into one Scope to compare them.</li></ol></div>
     <div class="paper">
       <span class="mn">Ex 7</span>
 <pre class="hand">%% Exact Block Parameters (descending powers of s!):
@@ -2586,6 +2641,7 @@ In MATLAB Command Window / M-file after running simulation:
       <p>Implement <b>y'' + μ(y² − 1)y' + y = 0</b> in Simulink. <em>Final 2022/23 Q3c additions:</em> display <b>y'', y', and y</b> on one Scope, store <b>y</b> to Workspace, and use <b>From &amp; Goto</b> for the feedback signal!</p>
       <p class="find">the rearranged equation, complete exam diagram, and assumed parameters</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Isolate the highest derivative: y″ = −μ(y² − 1)y′ − y.</li><li>Chain two Integrators: y″ → y′ → y. Set the initial condition y(0) = 2, so the model does not stay at zero.</li><li>Build the right-hand side from y and y′ with Product, Gain and Sum, and feed it back into the first Integrator.</li><li>Extras the exam asks for: y″, y′ and y on a 3-port Scope; y to To Workspace; Goto [Y] / From [Y] for the feedback.</li></ol></div>
     <div class="paper">
       <span class="mn">S.8</span>
 <pre class="hand">%% Step 1: Isolate highest derivative y''
@@ -2612,6 +2668,7 @@ y'' = −μ(y² − 1)y' − y</pre>
       <p>Create <code>v₁ = V₁max sin(t)</code> and <code>v₂ = V₂max sin(3t)</code> and plot them together on Scope 1. Plot <code>v₁</code>, <code>v₂</code>, and <code>v₁ + v₂</code> together on Scope 2 to show odd-harmonic waveform distortion. Also show how <code>To Workspace</code> saves the result.</p>
       <p class="find">the Simulink diagram and block parameters</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Two Sine Wave blocks: v1 at 1 rad/s and v2 at 3 rad/s.</li><li>Scope 1: Mux v1 and v2 together.</li><li>Scope 2: add them in a Sum, then Mux v1, v2 and v1 + v2.</li><li>Add a To Workspace block to save the sum for MATLAB.</li></ol></div>
     <div class="paper">
       <span class="mn">S.9</span>
       <div class="simdiag"><svg viewBox="0 0 660 225" role="img" aria-label="Odd harmonics v1, v2 and v1+v2 in Simulink"><defs><marker id="sa9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa9" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="16" y="30" width="116" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="74.0" y="55.0" text-anchor="middle" class="sb-t">Sine Wave 1</text><text x="74.0" y="86.0" text-anchor="middle" class="sb-sub">A=100, w=1 rad/s</text><rect x="16" y="132" width="116" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="74.0" y="157.0" text-anchor="middle" class="sb-t">Sine Wave 2</text><text x="74.0" y="188.0" text-anchor="middle" class="sb-sub">A=100, w=3 rad/s</text><path d="M132 51 L184 51" fill="none" stroke="var(--ink)" stroke-width="1.7"/><circle cx="184" cy="51" r="3.2" fill="var(--ink)"/><path d="M184 51 L184 28 L396 28" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><text x="290" y="21" text-anchor="middle" class="sb-sig">v1</text><path d="M184 51 L184 96 L254 96" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><path d="M132 153 L184 153" fill="none" stroke="var(--ink)" stroke-width="1.7"/><circle cx="184" cy="153" r="3.2" fill="var(--ink)"/><path d="M184 153 L214 153 L214 52 L396 52" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><text x="330" y="46" text-anchor="middle" class="sb-sig">v2</text><path d="M184 153 L184 120 L254 120" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><rect x="396" y="18" width="8" height="46" fill="var(--ink)"/><text x="400" y="78" text-anchor="middle" class="sb-sub">Mux1</text><path d="M404 41 L478 41" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><rect x="478" y="16" width="68" height="50" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="487" y="24" width="50" height="28" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="512.0" y="80.0" text-anchor="middle" class="sb-sub">Scope 1 (v1,v2)</text><rect x="254" y="84" width="56" height="48" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="282.0" y="105.0" text-anchor="middle" class="sb-t">+</text><text x="282.0" y="119.0" text-anchor="middle" class="sb-t">+</text><text x="282.0" y="146.0" text-anchor="middle" class="sb-sub">Add</text><path d="M310 108 L396 148" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><text x="352" y="116" text-anchor="middle" class="sb-sig">v1+v2</text><circle cx="348" cy="28" r="3.2" fill="var(--ink)"/><path d="M348 28 L348 126 L396 126" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#sa9)"/><path d="M184 153 L184 186 L370 186 L370 137 L396 137" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><rect x="396" y="118" width="8" height="42" fill="var(--ink)"/><text x="400" y="174" text-anchor="middle" class="sb-sub">Mux2</text><path d="M404 139 L478 139" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><circle cx="444" cy="139" r="3.2" fill="var(--ink)"/><rect x="478" y="112" width="68" height="52" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="487" y="120" width="50" height="30" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="512.0" y="178.0" text-anchor="middle" class="sb-sub">Scope 2 (all 3)</text><path d="M444 139 L444 194 L552 194" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa9)"/><rect x="552" y="174" width="96" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="600.0" y="196.0" text-anchor="middle" class="sb-t">v_data</text><text x="600.0" y="224.0" text-anchor="middle" class="sb-sub">To Workspace</text></svg></div>
@@ -2636,6 +2693,7 @@ y'' = −μ(y² − 1)y' − y</pre>
       <p><b>Asked in 3 out of 4 Finals!</b> (a) Implement the 5-NAND circuit (which equals XOR: <code>F = A'B + AB'</code>) in Simulink and show <b>A, B, and C/F on 3 subplots of one Scope</b>. (b) Repeat using a <b><code>Fcn</code> block (NO logic gates)</b>, export to Workspace as <code>"TruthTable"</code>, and write the M-file to plot it!</p>
       <p class="find">both Simulink diagrams (Gates &amp; Fcn), timing diagram of C/F, and M-file plot</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Simplify the circuit first: the 5 NANDs make XOR, F = A′B + AB′ (1 when A ≠ B).</li><li>(a) Two Pulse Generators for A and B → 5 Logical Operator blocks set to NAND → a Scope with 3 ports (A, B, F).</li><li>Timing diagram: draw A and B, then F is high wherever A and B differ.</li><li>(b) No gates: Mux A, B → Fcn <code>(~u(1)&amp;u(2))|(u(1)&amp;~u(2))</code> → To Workspace "TruthTable" (Array). Then plot each column against tout in an M-file.</li></ol></div>
     <div class="paper">
       <span class="mn">1</span>
 <pre class="hand">%% Boolean simplification of the 5-NAND circuit:
@@ -2670,6 +2728,7 @@ subplot(3,1,3), stairs(tout, TruthTable(:,3)), ylim([-0.2 1.2]), ylabel('F'), xl
       <p>Balanced 3-phase source (a-b-c sequence, <code>V_peak = 100 V</code>), resistive load <code>R = 200 Ω</code>. Display: (1) <code>van, vbn, vcn</code> on <b>Scope-1</b>; (2) all 6 line voltages + output <code>vo</code> on <b>Scope-2</b>; (3) load current <code>iD</code> on <b>Scope-3</b>; (4) diode currents <code>iD1..iD6</code> and phase current <code>ia</code>. <em>Diodes are NOT required — build using basic Simulink principles!</em></p>
       <p class="find">the Simulink architecture and block parameter notes</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Make the three phase voltages with three Sine Waves of amplitude 100, 120° apart.</li><li>Make the six line voltages by subtracting phases (vab = van − vbn, and so on).</li><li>Key idea: the bridge output is the largest line voltage at each instant, so vo = MinMax (max) of the six.</li><li>Load current = vo/R (a Gain of 1/200). Each diode current = load current while its line voltage is the largest.</li></ol></div>
     <div class="paper">
       <span class="mn">S.11</span>
       <div class="simdiag"><svg viewBox="0 0 700 290" role="img" aria-label="Three-phase full-bridge rectifier in Simulink without diode blocks"><defs><marker id="sa13" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa13" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="12" y="16" width="102" height="34" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="63.0" y="37.0" text-anchor="middle" class="sb-t">Sine van</text><text x="63.0" y="64.0" text-anchor="middle" class="sb-sub">100, φ=0</text><rect x="12" y="72" width="102" height="34" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="63.0" y="93.0" text-anchor="middle" class="sb-t">Sine vbn</text><text x="63.0" y="120.0" text-anchor="middle" class="sb-sub">100, −2π/3</text><rect x="12" y="128" width="102" height="34" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="63.0" y="149.0" text-anchor="middle" class="sb-t">Sine vcn</text><text x="63.0" y="176.0" text-anchor="middle" class="sb-sub">100, −4π/3</text><path d="M114 33 L154 33" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><path d="M114 89 L154 89" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><path d="M114 145 L154 145" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><rect x="154" y="22" width="8" height="134" fill="var(--ink)"/><text x="158" y="170" text-anchor="middle" class="sb-sub">Mux1</text><path d="M162 42 L208 42" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><rect x="208" y="18" width="76" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="217" y="26" width="58" height="24" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="246.0" y="78.0" text-anchor="middle" class="sb-sub">Scope-1 (van..cn)</text><path d="M162 114 L208 114" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><rect x="208" y="82" width="136" height="68" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="276.0" y="106.0" text-anchor="middle" class="sb-t">6× Subtract</text><text x="276.0" y="120.0" text-anchor="middle" class="sb-t">vab, vac, vbc,</text><text x="276.0" y="134.0" text-anchor="middle" class="sb-t">vba, vca, vcb</text><text x="276.0" y="164.0" text-anchor="middle" class="sb-sub">Line-to-line</text><path d="M344 116 L390 116" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><rect x="390" y="94" width="84" height="44" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="432.0" y="113.0" text-anchor="middle" class="sb-t">MinMax</text><text x="432.0" y="127.0" text-anchor="middle" class="sb-t">(max)</text><text x="432.0" y="152.0" text-anchor="middle" class="sb-sub">vo = max(vLL)</text><circle cx="366" cy="116" r="3.2" fill="var(--ink)"/><path d="M366 116 L366 48 L586 48" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#sa13)"/><text x="476" y="42" text-anchor="middle" class="sb-sig">6 line voltages</text><path d="M474 116 L510 116" fill="none" stroke="var(--ink)" stroke-width="1.7"/><circle cx="510" cy="116" r="3.2" fill="var(--ink)"/><path d="M510 116 L510 30 L586 30" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><text x="548" y="24" text-anchor="middle" class="sb-sig">vo</text><rect x="586" y="14" width="92" height="52" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="595" y="22" width="74" height="30" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="632.0" y="80.0" text-anchor="middle" class="sb-sub">Scope-2 (vLL, vo)</text><path d="M510 116 L510 136 L532 136" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><polygon points="532,116 586,136.0 532,156" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="551.4" y="140.0" text-anchor="middle" class="sb-t">1/200</text><text x="559.0" y="170.0" text-anchor="middle" class="sb-sub">1/R</text><path d="M586 136 L608 136" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><rect x="608" y="112" width="72" height="48" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="617" y="120" width="54" height="26" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="644.0" y="174.0" text-anchor="middle" class="sb-sub">Scope-3 (iD)</text><path d="M586 136 L596 136 L596 198 L382 198" fill="none" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#saa13)"/><text x="490" y="191" text-anchor="middle" class="sb-sig">iD</text><rect x="168" y="182" width="214" height="62" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="275.0" y="203.0" text-anchor="middle" class="sb-t">6× Switch (u2 >= 1)</text><text x="275.0" y="217.0" text-anchor="middle" class="sb-t">Compare each vLL == vo</text><text x="275.0" y="231.0" text-anchor="middle" class="sb-t">→ iD1 .. iD6 (pass iD or 0)</text><text x="275.0" y="258.0" text-anchor="middle" class="sb-sub">e.g. D1 ON when vo==vab OR vac</text><path d="M168 212 L108 212" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><text x="138" y="204" text-anchor="middle" class="sb-sig">iD1..iD6</text><rect x="18" y="188" width="90" height="48" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="27" y="196" width="72" height="26" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="63.0" y="250.0" text-anchor="middle" class="sb-sub">Scope-4 (iD1..6)</text><path d="M382 224 L452 224" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><text x="416" y="216" text-anchor="middle" class="sb-sig">iD1, iD4</text><rect x="452" y="206" width="78" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="491.0" y="229.0" text-anchor="middle" class="sb-t">iD1 − iD4</text><text x="491.0" y="258.0" text-anchor="middle" class="sb-sub">Subtract</text><path d="M530 225 L608 225" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa13)"/><text x="568" y="217" text-anchor="middle" class="sb-sig">ia</text><rect x="608" y="202" width="72" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="617" y="210" width="54" height="24" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="644.0" y="262.0" text-anchor="middle" class="sb-sub">Scope-5 (ia)</text></svg></div>
@@ -2705,6 +2764,7 @@ the LARGEST of the 6 line-to-line voltages across the load:
       <p><b>Asked TWO Finals in a row (2023 &amp; 2024)!</b> Represent the SCR thyristor by a controlled <code>Switch</code>. Build a Simulink <b>Gate Control circuit</b> that accepts a firing angle <code>α ∈ [0°, 180°]</code> (as a Constant) and controls the Switch to pass <code>vₛ</code> during <code>α ≤ ωt ≤ 180°</code> and <code>0</code> otherwise, displaying <code>vₛ</code> and <code>vₒ</code> on a 2-subplot Scope.</p>
       <p class="find">the Simulink Gate Control + Switch diagram, parameters, and waveform</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>The SCR is a Switch block: it passes vs when the gate condition is true, else 0.</li><li>Make the angle ωt in degrees from a Clock, and wrap it to 0–360° every cycle with <code>rem</code>.</li><li>Gate condition: (angle ≥ α) AND (angle ≤ 180°). α comes from a Constant block.</li><li>Feed vs and vo to a 2-port Scope and sketch: vo follows vs from α to 180°, otherwise 0.</li></ol></div>
     <div class="paper">
       <span class="mn">S.12</span>
       <div class="simdiag"><svg viewBox="0 0 700 260" role="img" aria-label="Half-wave controlled SCR rectifier gate control circuit in Simulink"><defs><marker id="sa14" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa14" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="16" y="24" width="114" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="73.0" y="49.0" text-anchor="middle" class="sb-t">Sine Wave (vs)</text><text x="73.0" y="80.0" text-anchor="middle" class="sb-sub">Vm*sin(wt), w=2πf</text><path d="M130 45 L434 45" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><text x="280" y="37" text-anchor="middle" class="sb-sig">vs → Switch port 1 (ON)</text><circle cx="158" cy="45" r="3.2" fill="var(--ink)"/><path d="M158 45 L158 12 L566 12 L566 46 L596 46" fill="none" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#saa14)"/><text x="374" y="10" text-anchor="middle" class="sb-sig">vs → Scope ch 1</text><rect x="16" y="110" width="68" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="50.0" y="133.0" text-anchor="middle" class="sb-t">Clock</text><text x="50.0" y="162.0" text-anchor="middle" class="sb-sub">t (sec)</text><path d="M84 129 L112 129" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><polygon points="112,110 174,129.0 112,148" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="134.3" y="133.0" text-anchor="middle" class="sb-t">360·f</text><text x="143.0" y="162.0" text-anchor="middle" class="sb-sub">deg</text><path d="M174 129 L206 129" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><rect x="206" y="106" width="98" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="255.0" y="126.0" text-anchor="middle" class="sb-t">Math Fcn</text><text x="255.0" y="140.0" text-anchor="middle" class="sb-t">rem(u, 360)</text><text x="255.0" y="166.0" text-anchor="middle" class="sb-sub">wt mod 360°</text><rect x="16" y="184" width="114" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="73.0" y="207.0" text-anchor="middle" class="sb-t">alpha (0..180)</text><text x="73.0" y="236.0" text-anchor="middle" class="sb-sub">Constant (deg)</text><path d="M304 129 L336 129" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><path d="M130 203 L318 203 L318 144 L336 144" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><rect x="336" y="102" width="92" height="64" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><text x="382.0" y="124.0" text-anchor="middle" class="sb-t">Fcn (Gate)</text><text x="382.0" y="138.0" text-anchor="middle" class="sb-t">(u(1)>=u(2))</text><text x="382.0" y="152.0" text-anchor="middle" class="sb-t">& (u(1)<=180)</text><text x="382.0" y="180.0" text-anchor="middle" class="sb-sub">Gate pulse (0/1)</text><path d="M428 134 L452 134 L452 82 L470 82" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><text x="448" y="122" text-anchor="middle" class="sb-sig">iG</text><rect x="354" y="184" width="68" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="388.0" y="206.0" text-anchor="middle" class="sb-t">0</text><text x="388.0" y="234.0" text-anchor="middle" class="sb-sub">Constant</text><path d="M422 202 L458 202 L458 106 L470 106" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><text x="440" y="195" text-anchor="middle" class="sb-sig">OFF</text><path d="M434 45 L452 45 L452 58 L470 58" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><rect x="470" y="44" width="80" height="76" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="510.0" y="72.0" text-anchor="middle" class="sb-t">Switch</text><text x="510.0" y="86.0" text-anchor="middle" class="sb-t">(SCR)</text><text x="510.0" y="100.0" text-anchor="middle" class="sb-t">u2 >= 1</text><text x="510.0" y="134.0" text-anchor="middle" class="sb-sub">Controlled Sw</text><path d="M550 82 L596 82" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa14)"/><text x="573" y="74" text-anchor="middle" class="sb-sig">vo</text><rect x="596" y="30" width="82" height="76" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><rect x="605" y="38" width="64" height="54" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><text x="637.0" y="120.0" text-anchor="middle" class="sb-sub">Scope (vs, vo)</text></svg></div>
@@ -2734,6 +2794,7 @@ the LARGEST of the 6 line-to-line voltages across the load:
       <p>Given the feedback Simulink model and its Scope output: (a) define each block and its function; (b) identify the input source settings from the output; (c) what happens if the subtractor becomes an adder; (d) redraw modified to show BOTH input and output on the Scope.</p>
       <p class="find">answers (a)–(c) and the redrawn diagram (d)</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Name each block and say its job in one sentence: Step = input, Sum = error, PID = controller, Transfer Fcn = plant, Scope = display.</li><li>Read the Step settings off the graph: step time, initial value, final value.</li><li>If the subtractor becomes an adder, the feedback is positive: the error grows and the system becomes unstable.</li><li>Redraw with a Mux (or a 2-port Scope) so the Step input and the output show together.</li></ol></div>
     <div class="paper">
       <span class="mn">a–c</span>
 <pre class="hand">%% (a) Blocks used and their functions:
@@ -2766,6 +2827,7 @@ instead of shrinking → the system becomes UNSTABLE (output grows unboundedly
       <p>Implement a Simulink model to add the two complex vector currents <code>i₁ = 10 + j20</code> and <code>i₂ = 30∠−45°</code> and display the RMS value of the total current.</p>
       <p class="find">the Simulink diagram, block parameters, and numerical result</p>
     </div>
+<div class="how"><span class="bt">How to think about it</span><ol><li>Enter each current in a Constant block as a complex number: <code>10+20i</code> and <code>30*exp(-1i*45*pi/180)</code>.</li><li>Add them with a Sum block.</li><li>Abs gives the magnitude. For RMS from a peak value, multiply by 1/√2 (Gain). Show it on a Display.</li></ol></div>
     <div class="paper">
       <span class="mn">S.14</span>
       <div class="simdiag"><svg viewBox="0 0 690 210" role="img" aria-label="Adding complex currents i1 and i2 in Simulink and finding RMS"><defs><marker id="sa16" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--ink)"/></marker><marker id="saa16" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5 z" fill="var(--accent)"/></marker></defs><rect x="14" y="22" width="116" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="72.0" y="45.0" text-anchor="middle" class="sb-t">10 + 20i</text><text x="72.0" y="74.0" text-anchor="middle" class="sb-sub">Constant (i1)</text><rect x="14" y="88" width="116" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="72.0" y="111.0" text-anchor="middle" class="sb-t">30</text><text x="72.0" y="140.0" text-anchor="middle" class="sb-sub">Mag |i2|</text><rect x="14" y="146" width="116" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="72.0" y="169.0" text-anchor="middle" class="sb-t">-45*pi/180</text><text x="72.0" y="198.0" text-anchor="middle" class="sb-sub">Angle (rad)</text><rect x="176" y="102" width="118" height="54" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="235.0" y="126.0" text-anchor="middle" class="sb-t">Mag-Angle</text><text x="235.0" y="140.0" text-anchor="middle" class="sb-t">to Complex</text><text x="235.0" y="170.0" text-anchor="middle" class="sb-sub">i2 = 21.21−j21.21</text><path d="M130 107 L176 118" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa16)"/><path d="M130 165 L176 142" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa16)"/><rect x="336" y="56" width="58" height="54" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="365.0" y="80.0" text-anchor="middle" class="sb-t">+</text><text x="365.0" y="94.0" text-anchor="middle" class="sb-t">+</text><text x="365.0" y="124.0" text-anchor="middle" class="sb-sub">Add</text><path d="M130 41 L304 41 L304 71 L336 71" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa16)"/><path d="M294 129 L316 129 L316 95 L336 95" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa16)"/><path d="M394 83 L434 83" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa16)"/><text x="414" y="75" text-anchor="middle" class="sb-sig">i_tot</text><rect x="434" y="62" width="62" height="42" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="465.0" y="87.0" text-anchor="middle" class="sb-t">|u|</text><text x="465.0" y="118.0" text-anchor="middle" class="sb-sub">Abs</text><path d="M496 83 L528 83" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa16)"/><polygon points="528,61 594,83.0 528,105" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="551.8" y="87.0" text-anchor="middle" class="sb-t">1/√2</text><text x="561.0" y="119.0" text-anchor="middle" class="sb-sub">Peak→RMS</text><path d="M594 83 L618 83" fill="none" stroke="var(--ink)" stroke-width="1.7" marker-end="url(#sa16)"/><rect x="618" y="64" width="62" height="38" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/><text x="649.0" y="87.0" text-anchor="middle" class="sb-t">22.09</text><text x="649.0" y="116.0" text-anchor="middle" class="sb-sub">Display</text></svg></div>
