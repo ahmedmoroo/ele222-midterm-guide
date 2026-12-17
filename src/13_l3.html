@@ -107,11 +107,16 @@ text(4, 1, [num2str(D) ' m'])           % prints 9 m on the graph</pre></div>
     <h3>Table and plots of v1 and v2 (odd harmonics, two y-axes)</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 1 Q7 + Sheet 3 Q1, Q5</span> Final 2021 Q1 · Final 2022 Q1 · also Simulink in <a href="#q-sim-harm">Simulink 3</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Q1</span>Create a MATLAB M-file to print a table of time and voltages v1 and v2, where time t = 0 : 4π with a step of 0.005, v1 = v1max sin(t) and v2 = v2max <mark>sin(3t)</mark>. The maximum voltage of both waves is 100 V. Plot in figure1 the curves t-v1 and t-v2. In figure2, plot t-v1, t-v2 and t-(v1+v2). Then draw figure2 in your answer sheet (not to scale). (Use matrix representation)</blockquote>
       <blockquote class="exam"><span class="yr">Final 2022 · Q1</span>t = 0 : 4π with a step of 0.01π, v1 = 100 sin(t + 90) and v2 = 50 + 50 sin(2t). Plot in figure1 t-v1 and t-v2 <mark>with two y-axis scaling and grid on</mark>; title "Voltages v1 &amp; v2 versus time", x-label "time", y-label "voltage". In figure2 plot t-v1, t-v2 and t-(v1+v2): <mark>v1 dotted blue, v2 dashed red, v1+v2 solid with star points</mark>. Draw figure2 on your answer sheet.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "v1 = … sin(ωt) + … sin(3ωt) + …", "odd harmonics", "two y-axes", "table using fprintf" → a time vector, the sum, <code>plotyy</code>/<code>yyaxis</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>"Matrix representation" means no loop: make t as a vector, and v1, v2 come out as vectors too. The "table" is a matrix with t, v1, v2 as its three columns.</p>
     </li>
@@ -178,7 +183,7 @@ subplot(3,1,2), plot(t,vb), grid on, title('fundamental + 3rd + 5th')
 subplot(3,1,3), plot(t,vc), grid on, title('3rd shifted by 90 degrees')</pre>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-rlc">
@@ -186,11 +191,16 @@ subplot(3,1,3), plot(t,vc), grid on, title('3rd shifted by 90 degrees')</pre>
     <h3>Series RLC resonance + semilog plot</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 3 Q11 (a–f), word for word</span> Final 2021 Q3</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_21_rlc.jpg" alt="Series circuit: 16 sin wt source, RG = 50 ohm, coil Rcoil = 5 ohm and L = 2.2 mH, C = 0.044 uF" style="margin-top:4px;width:420px">
       <blockquote class="exam"><span class="yr">Final 2021 · Q3</span>At the resonance frequency the inductive reactance cancels the capacitive reactance and the impedance is the total resistance only. Write a MATLAB M-file to: (a) find the resonant frequency in rad/s and Hz; (b) the total impedance at resonance; (c) I, V<sub>L</sub> and V<sub>C</sub> at resonance; (d) reactive powers Q<sub>C</sub> and Q<sub>L</sub>; (e) the quality factor Q<sub>s</sub> = reactive power / average power; (f) draw the total impedance versus frequency using a semilog plot from F<sub>r</sub>/100 to F<sub>r</sub>×100. (Write the results given in the workspace window.)</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "series RLC", "resonance frequency", "frequency from … to …", "semilog" → <code>w = 1/sqrt(L*C)</code>, a frequency vector, <code>semilogx</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>At resonance X<sub>L</sub> = X<sub>C</sub>, which happens at ω<sub>r</sub> = 1/√(LC). Then Z = R only, so the current is biggest. Everything else is Ohm's law. For the plot, compute |Z| = |R + j(ωL − 1/ωC)| for many frequencies.</p>
     </li>
@@ -245,7 +255,7 @@ Qs = 4.0656</pre>
         <p>Q<sub>s</sub> drops from 4.07 to 1.09: more resistance makes the resonance much less sharp. f<sub>r</sub> does not change (it depends only on L and C).</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-tline">
@@ -253,11 +263,16 @@ Qs = 4.0656</pre>
     <h3>Draw the transmission line layout</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2024, then reused in Midterm 2024/25</span> Final 2024 Q2 · 7 marks</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_24_tline.jpg" alt="Sub-conductors a, b, c of line A stacked 6 m apart; d and e of line B, 9 m to the right" style="margin-top:4px;width:320px">
       <blockquote class="exam"><span class="yr">Final 2024 · Q2</span>The figure shows a single-phase overhead transmission line with two lines A and B. Sub-conductors a, b and c are phase A; d and e are phase B. Write a MATLAB M-file to <mark>accept the needed data</mark> and then draw this figure as shown. If possible, show all labels and dimension values on the same figure (dimension arrows not needed).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "draw the layout" of towers / conductors with given coordinates → <code>plot</code> with markers and <code>text</code>, no maths.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Each conductor is just a point. Put line A at x = 0 and line B at x = D. Stack the points 6 m apart. Draw them as circles, then add the letters and dimensions with <code>text</code>.</p>
     </li>
@@ -298,7 +313,7 @@ text(D+1.5, 0.5*s, [num2str(s) ' m'])  % one more dimension label</pre>
         <p>Everything else stays the same. Type 12 and 4 when asked.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <!--SHEETS-->

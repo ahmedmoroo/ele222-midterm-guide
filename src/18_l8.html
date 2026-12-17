@@ -54,10 +54,15 @@ y75 =
     <h3>Interpolation and curve fitting on a data table</h3>
     <div class="meta"><span class="pill cool">0 of 4 finals</span><span class="pill src">Lecture 8 example</span> Midterm 2020 Q3</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Midterm 2020</span></div>
       <img src="guide-img/l8_mid20_q3.jpg" alt="Midterm 2020 Q3: data table and parts a to f" style="margin-top:4px">
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a data table and "interpolate", "polyfit", "curve fitting", "estimate the value at" → <code>interp1</code>, <code>polyfit</code>, <code>polyval</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Parts (a)–(c): estimate y at x = 15 two ways and plot them. Parts (d)–(f): fit a 1st and a 3rd order polynomial and plot both against the data.</p>
     </li>
@@ -92,6 +97,6 @@ e = -0.0003    0.0525    0.0503   20.2667</pre>
       <p>Using the 1st order fit d, estimate y at x = 75.</p>
       <details><summary>Show the answer</summary><div class="in"><pre class="code">polyval(d, 75)     % 171.0467</pre></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 </section>

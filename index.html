@@ -102,6 +102,23 @@ pre{max-width:100%}
 .trap{background:var(--trap-bg);color:#5a3000}
 .trap b{color:var(--trap)}
 
+/* exam paper */
+.paper-wrap{padding:16px 20px 4px;background:#e9ecef}
+.paper{background:#fff;color:#111;border:1px solid #b9bfc6;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:14px 18px 16px;font:16px/1.55 "Times New Roman",Times,Georgia,serif}
+.paper-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:10px;font-size:13px}
+.paper img{border:none;border-radius:0;display:block;margin:8px auto 0}
+.paper img.sheetq{width:100%;max-width:640px;margin:0 auto}
+.paper blockquote.exam{background:none;border:none;padding:0;margin:8px 0 0;font-size:16px;font-family:inherit}
+.paper blockquote.exam .yr{display:block;font-size:15px;font-weight:700;color:#111;margin-bottom:2px}
+.paper mark{background:none;color:inherit;border-bottom:2px solid #e0a800}
+.paper p{margin:6px 0 0}
+.recog{margin:12px 0 0;padding:9px 12px;background:#fff8e6;border:1px solid #efd9a3;border-radius:8px;font-size:15px}
+.recog b{color:#8a5a00}
+.tryfirst{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.paper-wrap + .reveal-wrap{padding:4px 20px 16px;background:#e9ecef}
+details.reveal{margin:12px 0 0;background:#fff;border:2px solid var(--accent);border-radius:10px}
+details.reveal > summary{padding:10px 14px;font-size:15px}
+details.reveal > ol.steps{border-top:1px solid var(--line)}
 /* details */
 details{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#fbfcfd}
 details > summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:14px;color:var(--accent);list-style:none}
@@ -148,6 +165,7 @@ pre.code{padding-right:64px}
 footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
 
 @media (max-width:620px){
+  .paper-wrap,.paper-wrap + .reveal-wrap{padding-left:8px;padding-right:8px} .paper{padding:10px 10px 12px;font-size:15px}
   .row{grid-template-columns:1fr}
   .row > .k{padding-top:6px}
   .words dl{grid-template-columns:1fr}
@@ -155,7 +173,7 @@ footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
   .steps > li,.fam-top,.block{padding-left:14px;padding-right:14px}
   pre{font-size:12.5px}
 }
-@media print{.bar,.done-row,.copy{display:none} details{border:none} details > .in{display:block}}
+@media print{.bar,.done-row,.copy,.tryfirst{display:none} .paper-wrap{background:none} details{border:none} details > .in{display:block}}
 </style>
 </head>
 <body>
@@ -187,7 +205,7 @@ footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
   <ol style="margin:6px 0 0;padding-left:22px">
     <li>Go through the lectures <b>in order</b>: L1 → L7, then Simulink 1 → 4. Each one builds on the one before.</li>
     <li>In each lecture, read <b>Words you need</b> first, then the commands. Every command has the same four parts: what it does, a tiny example, what MATLAB prints, and where the exam uses it.</li>
-    <li>Then do the <b>exam questions</b> for that lecture. Every one has the same six steps. Try step 6 yourself before you open the answer.</li>
+    <li>Then do the <b>exam questions</b> for that lecture. Each one opens with the question <b>printed the way the exam paper prints it</b>, with the real figure, and a yellow <b>How you'll recognise it</b> line: the words that tell you which method to use. Try it on paper first; the idea, plan and answer stay hidden until you click <b>Show the idea, plan and answer</b>.</li>
     <li>After the exam questions, each lecture has <b>More from the sheets</b> (dashed boxes): every other sheet question with its answer. Do them once the exam questions feel easy.</li>
     <li>Tick <b>I can do this</b> at the bottom of each question. Your progress is saved in this browser and shows in the map below.</li>
   </ol>
@@ -393,11 +411,16 @@ n =
     <h3>Vector maths on x = −9 to 12</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 1 Q10, word for word</span> Final 2023 Q1a · Final 2024 Q1 (a–f)</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2023 · Q1a</span>Create a MATLAB M-file to create a vector x from −9 to 12 with an increment of <mark>3</mark>. Then do the following and write the answer of the program (input, disp and fprintf not needed): find x divided by 2; the remainder of x divided by 2; e<sup>x</sup>; ln(x); log10(x); use the sign function to determine which elements are positive.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2024 · Q1</span>The same, but with an increment of <mark>0.2</mark>, and each answer saved in a variable named a, b, c, d, e, f. Parts (g)–(i) add a <code>for</code> loop. That part is in <a href="#q-mult3">Lecture 7</a>.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a list like <i>x = −9, −6, … 12</i> and "find a, b, c, d…" with abs, rem, exp, log, sign → one MATLAB command per letter, no loop.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Make the list with the colon operator, then apply one function per line. Each function works on the whole list at once. "Write the answer" means writing what MATLAB prints.</p>
     </li>
@@ -441,7 +464,7 @@ c = size(x)      % 1 5  (1 row, 5 columns)</pre>
         <p><code>size</code> gives two numbers: rows, then columns.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
@@ -450,9 +473,15 @@ c = size(x)      % 1 5  (1 row, 5 columns)</pre>
 <article class="fam sq" id="sq1-basics">
   <div class="fam-top"><h3>Workspace basics, variable names, multiplying vectors</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q1–6</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-basics.jpg" alt="Q3: with A = 10, B = [10,20,30,40,50], C = [10;20;30;40;50], find F1 = A*B, F = A*C, F3 = B*C. Q5: which names are allowed in MATLAB? Test with isvarname, iskeyword and which. Q2, Q4, Q6: change the folder, make an M-file, use diary, save and load." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "type the following expressions", "F = A*B, A*C, B*C", "valid variable names", "diary, save, load" → workspace commands and the rules of multiplying vectors.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q3: with A = 10, B = [10,20,30,40,50], C = [10;20;30;40;50], find F1 = A*B, F = A*C, F3 = B*C. Q5: which names are allowed in MATLAB? Test with isvarname, iskeyword and which. Q2, Q4, Q6: change the folder, make an M-file, use diary, save and load.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A number times a vector multiplies every element. A row (1×5) times a column (5×1) gives one number: the sum of the products. A name must start with a letter and use only letters, digits and <code>_</code>. Capitals matter, and keywords like <code>if</code> are not allowed.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -484,15 +513,21 @@ F3 =
         <tr><td>z34wAwy?12#</td><td>no</td><td><code>?</code> and <code>#</code></td></tr>
         <tr><td>sin</td><td>yes, but don't</td><td>it hides the sin function</td></tr></table>
       <p>(checked with <code>isvarname</code> in Octave)</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-roots">
   <div class="fam-top"><h3>Square roots of −3 and +3</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q9</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-roots.jpg" alt="Find the square root of both −3 and +3: (a) with sqrt, (b) with nthroot (write your comment), (c) by raising −3 and +3 to the ½ power. How do the results vary?" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "square root of −3" → <code>sqrt</code> of a negative gives an <i>i</i> answer.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Find the square root of both −3 and +3: (a) with sqrt, (b) with nthroot (write your comment), (c) by raising −3 and +3 to the ½ power. How do the results vary?</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>sqrt</code> and <code>^(1/2)</code> give a complex answer for a negative number. <code>nthroot</code> only gives real answers, so an even root of a negative number is an error.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -514,15 +549,21 @@ ans =
 ans =
     1.7321</pre>
       <p>Comment: for +3 all three agree (1.7321). For −3, <code>sqrt</code> and <code>^</code> give 1.7321i, and <code>nthroot</code> refuses.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-trig">
   <div class="fam-top"><h3>Trig: radians, degrees and inverse functions</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q11</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-trig.jpg" alt="(a) sin(2θ) for θ = 3π; (b) cos(θ) for 0 ≤ θ ≤ 2π in steps of 0.2π; (c) sin⁻¹(1); (d) cos⁻¹(x) for −1 ≤ x ≤ 1 in steps of 0.2; (e) cos of 45°: convert to radians and use cos, then use cosd; (f) the angle whose sine is 0.5. Degrees or radians?" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "in degrees" or "inverse" (asin, acos) → <code>sind</code> / <code>asind</code>, or multiply by pi/180.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">(a) sin(2θ) for θ = 3π; (b) cos(θ) for 0 ≤ θ ≤ 2π in steps of 0.2π; (c) sin⁻¹(1); (d) cos⁻¹(x) for −1 ≤ x ≤ 1 in steps of 0.2; (e) cos of 45°: convert to radians and use cos, then use cosd; (f) the angle whose sine is 0.5. Degrees or radians?</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Inverse functions are <code>asin</code>, <code>acos</code> (answers in radians) or <code>asind</code>, <code>acosd</code> (answers in degrees).</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -542,15 +583,21 @@ c = 1.5708               (= 90 degrees)
 d = 3.1416 2.4981 2.2143 1.9823 1.7722 1.5708 1.3694 1.1593 0.9273 0.6435 0
 e1 = 0.7071    e2 = 0.7071
 f1 = 0.5236    (radians)     f2 = 30    (degrees)</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-stats">
   <div class="fam-top"><h3>Matrix statistics: max, mean, median, mode, sort, sortrows</h3>
     <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 1 Q12–16</span> Midterm 2020 Q1 · Midterm 2024/25 Q3</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-stats.jpg" alt="For x = [4 90 85 75; 2 55 65 75; 3 78 82 79; 1 84 92 93]: the maximum of each column and its row; the maximum of each row and its column; the maximum of the whole table; the mean, median and mode of each column and each row; the mean of the whole matrix; sort x, sort descending, sortrows, sortrows by column 3; the size. Q12f: make y with random values 0–100 and find the larger of x and y at each position." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "max, mean, median, mode, sort, sortrows" of a matrix → each works column by column.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">For x = [4 90 85 75; 2 55 65 75; 3 78 82 79; 1 84 92 93]: the maximum of each column and its row; the maximum of each row and its column; the maximum of the whole table; the mean, median and mode of each column and each row; the mean of the whole matrix; sort x, sort descending, sortrows, sortrows by column 3; the size. Q12f: make y with random values 0–100 and find the larger of x and y at each position.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>These functions work <b>down each column</b>. For rows, transpose first with <code>'</code>. For the whole table, apply it twice: <code>max(max(x))</code>.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -593,15 +640,21 @@ sortrows(x) =        sortrows(x,3) =
   4  90  85  75        1  84  92  93
 r = 4    c = 4</pre>
       <div class="note trap"><b>SORT VS SORTROWS</b><code>sort</code> sorts each column separately, so rows get mixed up. <code>sortrows</code> keeps each row together.</div></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-rand">
   <div class="fam-top"><h3>Random numbers: rand vs randn</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q17</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-rand.jpg" alt="Create 3×3 and 100×5 matrices of evenly distributed and of normally distributed random numbers. For each 100×5 matrix find the max, standard deviation, variance and mean of each column. Explain why the results differ." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "random numbers", "uniform" vs "normal (Gaussian)" → <code>rand</code> vs <code>randn</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Create 3×3 and 100×5 matrices of evenly distributed and of normally distributed random numbers. For each 100×5 matrix find the max, standard deviation, variance and mean of each column. Explain why the results differ.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>rand</code>: evenly spread between 0 and 1 (mean about 0.5). <code>randn</code>: normal (bell curve) with mean 0 and standard deviation 1; it can be negative or above 1.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -612,15 +665,21 @@ B = randn(100,5);
 max(A), std(A), var(A), mean(A)
 max(B), std(B), var(B), mean(B)</pre>
       <p>The numbers change every run. In one Octave run the column means were about 0.46–0.55 for rand and −0.37–0.05 for randn, and the standard deviations about 0.29 and 1.0. Explanation: rand is spread evenly between 0 and 1 (mean 0.5, std 0.29); randn is a bell curve around 0 (mean 0, std 1).</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-complex">
   <div class="fam-top"><h3>Complex numbers: abs, angle, conj, transpose</h3>
     <div class="meta"><span class="pill warm">midterm 2025</span><span class="pill src">Sheet 1 Q18</span> Midterm 16-11-2025 Q1</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-complex.jpg" alt="(a) Create A = 1 + i, B = 2 − 3i, C = 8 + 2i. (b) Create D with real parts 2, 4, 6 and imaginary parts −3, 8, −16. (c) Find the magnitudes. (d) Find the angles. (e) The conjugate of D. (f) Use the transpose operator for the conjugate of D. (g) Multiply A by its conjugate and take the square root. Compare with abs(A)." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "magnitude, angle, conjugate, transpose" of a complex number → <code>abs</code>, <code>angle</code>, <code>conj</code>, <code>.'</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">(a) Create A = 1 + i, B = 2 − 3i, C = 8 + 2i. (b) Create D with real parts 2, 4, 6 and imaginary parts −3, 8, −16. (c) Find the magnitudes. (d) Find the angles. (e) The conjugate of D. (f) Use the transpose operator for the conjugate of D. (g) Multiply A by its conjugate and take the square root. Compare with abs(A).</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>complex(re, im)</code> builds complex numbers from two lists. The apostrophe <code>'</code> both transposes and conjugates (flips the sign of the imaginary part).</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -645,7 +704,7 @@ Dt =
    6.0000 +16.0000i
 G = 1.4142</pre>
       <p>(g): A × conj(A) = |A|², so its square root equals abs(A) = 1.4142.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -796,11 +855,16 @@ IR2 =
     <h3>The 24-hour feeder table (12 parts)</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 1 Q19, word for word</span> Final 2024 Q4 · 12 marks · solved in Lecture 2</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/feeder.jpg" alt="Feeder table: hourly kW and kVAr for 24 hours" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2024 · Q4 (same as Sheet 1 Q19)</span>Write a script M-file to read the measured active and reactive powers, then: (a) calculate the feeder loading in VA each hour and draw the loading curve; (b) find the maximum loading and its hour; (c) find the average daily loading; (d) draw the power factor with time and find the worst and best power factor and their hours; (e) find the circuit breaker rating current (safety factor 125%, 380 V line voltage); (f) at what hour is the feeder heavily loaded; (g) draw voltage and current sine waves at hour 7; (h) draw the reactive power needed to keep pf at 0.95 lagging; (i) build a matrix of kW, kVAr, I, pf and S for every hour; (j) sort it by current; (k) find its rows, columns and length; (l) repeat (i) with a random voltage within ±5%.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a 24-hour table of P and Q, "maximum apparent power", "power factor", "energy per day", "circuit breaker" → vectors + <code>max</code>/<code>mean</code>/<code>find</code>, no loops.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Type the table as two vectors, P (kW) and Q (kVAr). Then every part is one or two lines using the formulas you know from power: S = √(P² + Q²), pf = P/S, I = S/(√3·V).</p>
     </li>
@@ -877,7 +941,7 @@ E_day = 36544</pre>
         <p><code>find</code> is taught properly in Lecture 6.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-3ph">
@@ -885,11 +949,16 @@ E_day = 36544</pre>
     <h3>Balanced 3-phase circuit: IbB and VAN at 100 Hz</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 2 Q13</span> Final 2022 Q4(a) · Final 2023 Q2a(i) · the sweep part is in <a href="#q-sweep">Lecture 5</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_22_3ph.jpg" alt="Balanced 3-phase star circuit: sources 120 at 60, -60 and 180 degrees; line 2 ohm + 1.6 mH; load 10 ohm + 10 mH per phase" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2022 Q4 and Final 2023 Q2a</span>The circuit represents a balanced three-phase circuit; the load is star connected. Write a MATLAB M-file (one program) to: (a) find the line current I<sub>bB</sub> and the phase voltage V<sub>AN</sub> using mesh-current analysis. f = 100 Hz. Use disp and fprintf to display the results (I<sub>bB</sub> and V<sub>AN</sub> are complex).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> three sources at 120 V with 0°, −120°, 120° (or 60°, −60°, 180°), "line current IbB" and "phase voltage VAN" → a 2×2 mesh matrix with complex impedances.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>The same mesh method as above, with impedances instead of resistances. Loop 1 goes a → A → N → B → b, loop 2 goes b → B → N → C → c. Each line is 2 Ω + 1.6 mH; each load phase is 10 Ω + 10 mH.</p>
     </li>
@@ -934,7 +1003,7 @@ VAN_deg = 60.548</pre>
         <p>Lower frequency → smaller jωL → slightly bigger current.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
@@ -943,9 +1012,15 @@ VAN_deg = 60.548</pre>
 <article class="fam sq" id="sq2-build">
   <div class="fam-top"><h3>Build new matrices from old ones</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q1 (e–h)</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 2</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq2-build.jpg" alt="a = [12 17 3 6], b = [5 8 3; 1 2 3; 2 4 6], c = [22; 17; 4]. (e) x5 = first three values of a as row 1, then all of b. (f) x6 = c as column 1, b as columns 2–4, a as the last row. (g) x7 = element 8 of b with a single index. (h) Turn b into a column x8." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "assign to the variable x1 the value in the second column", "single-index", "convert to a column" → indexing <code>a(r,c)</code>, <code>b(:)</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">a = [12 17 3 6], b = [5 8 3; 1 2 3; 2 4 6], c = [22; 17; 4]. (e) x5 = first three values of a as row 1, then all of b. (f) x6 = c as column 1, b as columns 2–4, a as the last row. (g) x7 = element 8 of b with a single index. (h) Turn b into a column x8.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Glue matrices with <code>[ ]</code>: a space puts them side by side, <code>;</code> stacks them. A single index counts <b>down the columns</b>: 5, 1, 2, then 8, 2, 4, then 3, 3, 6. <code>b(:)</code> lists every element as one column.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -960,15 +1035,21 @@ x8 = b(:)              % one long column</pre>
      2     4     6          12    17     3     6
 x7 = 3
 x8' = 5  1  2  8  2  4  3  3  6</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq2-meshgrid">
   <div class="fam-top"><h3>Two variables at once: rectangle areas and cylinder volumes</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q2, Q3</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 2</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq2-meshgrid.jpg" alt="Q2: areas of rectangles with lengths 1, 3, 5 cm and widths 2, 4, 6, 8 cm (12 answers). Q3: volume πr²h for radius 0 to 12 m (step 3) and height 10 to 20 m (step 2)." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> two lists of values and "find all the areas / volumes" (every combination) → <code>meshgrid</code> + <code>.*</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q2: areas of rectangles with lengths 1, 3, 5 cm and widths 2, 4, 6, 8 cm (12 answers). Q3: volume πr²h for radius 0 to 12 m (step 3) and height 10 to 20 m (step 2).</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>[L, W] = meshgrid(lengths, widths)</code> makes two tables that hold <b>every pair</b> of values, so one element-by-element line gives all the answers.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -984,15 +1065,21 @@ Volume = pi*R.^2.*H                      % 6 heights x 5 radii</pre>
 Volume (first and last rows) =
      0   282.74  1130.97  2544.69  4523.89     (h = 10)
      0   565.49  2261.95  5089.38  9047.79     (h = 20)</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq2-special">
   <div class="fam-top"><h3>Special matrices: zeros, ones, diag</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q4</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 2</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq2-special.jpg" alt="Create a 3×3 and a 3×4 matrix of zeros, a 3×3 and a 5×3 matrix of ones, a 4×6 matrix where every element is π, and use diag for a matrix whose diagonal is 1, 2, 3." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "matrix of zeros / ones", "every element is π", "use the diag function" → <code>zeros</code>, <code>ones</code>, <code>diag</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Create a 3×3 and a 3×4 matrix of zeros, a 3×3 and a 5×3 matrix of ones, a 4×6 matrix where every element is π, and use diag for a matrix whose diagonal is 1, 2, 3.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>zeros(r,c)</code> and <code>ones(r,c)</code> make r×c tables; one number means square. Any value = that value × <code>ones</code>.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1006,15 +1093,21 @@ f = diag([1 2 3])</pre>
      1     0     0
      0     2     0
      0     0     3</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq2-dc">
   <div class="fam-top"><h3>Variable DC source and variable load: min, average, max current</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q5</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 2</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq2-dc.jpg" alt="A DC source can be set between 100 and 110 V and feeds a resistive load from 10 kΩ to 100 kΩ in steps of 10 kΩ. Calculate every expected current and load power. Find the minimum, average and maximum current. Draw the circuit and the flowchart." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a source and a load that both "change from … to … in a step of" and "minimum, average, maximum current" → <code>meshgrid</code> or vectors, then <code>min/mean/max</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">A DC source can be set between 100 and 110 V and feeds a resistive load from 10 kΩ to 100 kΩ in steps of 10 kΩ. Calculate every expected current and load power. Find the minimum, average and maximum current. Draw the circuit and the flowchart.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Two variables at once again, so <code>meshgrid</code>. Assume 1 V steps. I = V/R and P = V·I element by element.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1028,15 +1121,21 @@ Imax = max(max(I))</pre>
 Iavg = 3.0754e-03
 Imax = 0.0110        (110 V on 10 kOhm)</pre>
       <p>Flowchart: Start → define V and R → calculate I and P → find min, mean, max → print → End.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq2-pv">
   <div class="fam-top"><h3>Solar cell (PV): I-V and P-V curves, maximum power point</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q6, Q7 (also Sheet 3 Q10, Sheet 7 Q9–10)</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 2</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq2-pv.jpg" alt="Q6: read the voltage and current table of a PV cell, calculate the power, draw the I-V and P-V curves in the same figure, and identify the maximum power point (MPP). Q7: the same for two irradiations (200 and 600 W/m²), each I-V on one figure and each P-V on another." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a table of solar-cell voltage and current, "maximum power point", "I-V and P-V in the same figure" → <code>P = V.*I</code>, <code>[Pm,k] = max(P)</code>, a plot with two y-axes.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q6: read the voltage and current table of a PV cell, calculate the power, draw the I-V and P-V curves in the same figure, and identify the maximum power point (MPP). Q7: the same for two irradiations (200 and 600 W/m²), each I-V on one figure and each P-V on another.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>P = V.*I. The MPP is where P is largest: <code>[Pmax, k] = max(P)</code>, and the voltage and current there are V(k) and I(k). Two y-axes (amps and watts) need <code>plotyy</code>.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1057,15 +1156,21 @@ k = 10
 V_mpp = 4.9340
 I_mpp = 0.1000</pre>
       <p>Q7 (two irradiations, same method for each table): at 200 W/m² the MPP is 33.0 W at 33 V, 1.0 A; at 600 W/m² it is 115.6 W at 34 V, 3.4 A. More light means much more current, so more power, at nearly the same voltage.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq2-branch">
   <div class="fam-top"><h3>Branch-current method, damaged resistors, sweeping E3 without loops</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q8, Q9, Q10</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 2</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq2-branch.jpg" alt="Q8: compute the current in the 4 Ω resistor (the same circuit as the mesh example above) using the Branch-Current method, matrices only (answer 1.4 A). Q9: if each resistor is rated 3 W, which will be damaged? Q10: E3 changes from −20 V to 20 V in steps of 10 V. Using matrices only (no loop), find IR3 for each E3 and give a two-column result [E3, IR3]." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "Branch-Current Analysis", "ratted power 3 W … which resistance will be damaged", "E3 changed from −20 to 20 V … matrix of two columns" → a 3×3 matrix with I1, I2, I3.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q8: compute the current in the 4 Ω resistor (the same circuit as the mesh example above) using the <b>Branch-Current</b> method, matrices only (answer 1.4 A). Q9: if each resistor is rated 3 W, which will be damaged? Q10: E3 changes from −20 V to 20 V in steps of 10 V. Using matrices only (no loop), find I<sub>R3</sub> for each E3 and give a two-column result [E3, I<sub>R3</sub>].</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Three unknowns: the real branch currents I1 (R1), I2 (R2, downwards), I3 (R3). Three equations: KCL at node c (I1 = I2 + I3) and KVL around each loop. For Q10, put one column per E3 value in B; <code>A\B</code> solves all columns at once.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1098,17 +1203,22 @@ Result =
     10     3
     20     5</pre>
       <p>Same answer as the mesh method (I1 = 1.2, I3 = I2<sub>mesh</sub> = 1.4). The −0.2 A means R2's current really flows upwards.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq2-nodal">
   <div class="fam-top"><h3>Nodal analysis: DC circuit and AC circuit</h3>
     <div class="meta"><span class="pill warm">midterm 2025</span><span class="pill src">Sheet 2 Q12, Q14</span> Midterm 16-11-2025 Q3 (Q14)</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 2</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq2-nodal-1.jpg" alt="Q12: compute the current in the 4 kΩ resistor using Nodal Analysis. Q14: determine the voltage V (across XL) using Nodal Analysis." loading="lazy">
+      <img class="sheetq" src="guide-img/sheet/sq2-nodal-2.jpg" alt="Q12: compute the current in the 4 kΩ resistor using Nodal Analysis. Q14: determine the voltage V (across XL) using Nodal Analysis." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "Nodal Analysis", current sources (mA arrows) or "determine the voltage V" → conductance matrix <code>Y\I</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s2q12.jpg" alt="Sheet 2 Q12: 10 V with 5 kOhm, 3 mA source, 3 kOhm, 4 kOhm between nodes, 2 mA source, 2 kOhm" style="margin-top:4px">
-      <img src="guide-img/s2_q14.jpg" alt="Sheet 2 Q14: 1 A at 40 degrees source, R1 = 3 ohm, XC = 2 ohm, XL = 4 ohm, R2 = 6 ohm, E2 = 12 V at 0 degrees" style="margin-top:8px;width:420px">
-      <blockquote class="exam">Q12: compute the current in the 4 kΩ resistor using Nodal Analysis. Q14: determine the voltage V (across X<sub>L</sub>) using Nodal Analysis.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Nodal is the mirror of mesh: the unknowns are node voltages, the matrix holds <b>conductances</b> (1/R): diagonal = sum of 1/R touching that node, off-diagonal = minus 1/R between the two nodes. The right side = currents pushed into each node (a voltage source E in series with R counts as E/R).</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1136,7 +1246,7 @@ V =
    4.8502 + 3.1827i
 V = 4.8502 +3.1827j = 5.8012 V at 33.27 deg</pre>
       <div class="note tip"><b>CAPACITOR AND COIL AS IMPEDANCES</b>X<sub>C</sub> = 2 Ω → Z = −2j. X<sub>L</sub> = 4 Ω → Z = +4j. Then treat them exactly like resistors.</div></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -1260,11 +1370,16 @@ text(4, 1, [num2str(D) ' m'])           % prints 9 m on the graph</pre></div>
     <h3>Table and plots of v1 and v2 (odd harmonics, two y-axes)</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 1 Q7 + Sheet 3 Q1, Q5</span> Final 2021 Q1 · Final 2022 Q1 · also Simulink in <a href="#q-sim-harm">Simulink 3</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Q1</span>Create a MATLAB M-file to print a table of time and voltages v1 and v2, where time t = 0 : 4π with a step of 0.005, v1 = v1max sin(t) and v2 = v2max <mark>sin(3t)</mark>. The maximum voltage of both waves is 100 V. Plot in figure1 the curves t-v1 and t-v2. In figure2, plot t-v1, t-v2 and t-(v1+v2). Then draw figure2 in your answer sheet (not to scale). (Use matrix representation)</blockquote>
       <blockquote class="exam"><span class="yr">Final 2022 · Q1</span>t = 0 : 4π with a step of 0.01π, v1 = 100 sin(t + 90) and v2 = 50 + 50 sin(2t). Plot in figure1 t-v1 and t-v2 <mark>with two y-axis scaling and grid on</mark>; title "Voltages v1 &amp; v2 versus time", x-label "time", y-label "voltage". In figure2 plot t-v1, t-v2 and t-(v1+v2): <mark>v1 dotted blue, v2 dashed red, v1+v2 solid with star points</mark>. Draw figure2 on your answer sheet.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "v1 = … sin(ωt) + … sin(3ωt) + …", "odd harmonics", "two y-axes", "table using fprintf" → a time vector, the sum, <code>plotyy</code>/<code>yyaxis</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>"Matrix representation" means no loop: make t as a vector, and v1, v2 come out as vectors too. The "table" is a matrix with t, v1, v2 as its three columns.</p>
     </li>
@@ -1331,7 +1446,7 @@ subplot(3,1,2), plot(t,vb), grid on, title('fundamental + 3rd + 5th')
 subplot(3,1,3), plot(t,vc), grid on, title('3rd shifted by 90 degrees')</pre>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-rlc">
@@ -1339,11 +1454,16 @@ subplot(3,1,3), plot(t,vc), grid on, title('3rd shifted by 90 degrees')</pre>
     <h3>Series RLC resonance + semilog plot</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 3 Q11 (a–f), word for word</span> Final 2021 Q3</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_21_rlc.jpg" alt="Series circuit: 16 sin wt source, RG = 50 ohm, coil Rcoil = 5 ohm and L = 2.2 mH, C = 0.044 uF" style="margin-top:4px;width:420px">
       <blockquote class="exam"><span class="yr">Final 2021 · Q3</span>At the resonance frequency the inductive reactance cancels the capacitive reactance and the impedance is the total resistance only. Write a MATLAB M-file to: (a) find the resonant frequency in rad/s and Hz; (b) the total impedance at resonance; (c) I, V<sub>L</sub> and V<sub>C</sub> at resonance; (d) reactive powers Q<sub>C</sub> and Q<sub>L</sub>; (e) the quality factor Q<sub>s</sub> = reactive power / average power; (f) draw the total impedance versus frequency using a semilog plot from F<sub>r</sub>/100 to F<sub>r</sub>×100. (Write the results given in the workspace window.)</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "series RLC", "resonance frequency", "frequency from … to …", "semilog" → <code>w = 1/sqrt(L*C)</code>, a frequency vector, <code>semilogx</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>At resonance X<sub>L</sub> = X<sub>C</sub>, which happens at ω<sub>r</sub> = 1/√(LC). Then Z = R only, so the current is biggest. Everything else is Ohm's law. For the plot, compute |Z| = |R + j(ωL − 1/ωC)| for many frequencies.</p>
     </li>
@@ -1398,7 +1518,7 @@ Qs = 4.0656</pre>
         <p>Q<sub>s</sub> drops from 4.07 to 1.09: more resistance makes the resonance much less sharp. f<sub>r</sub> does not change (it depends only on L and C).</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-tline">
@@ -1406,11 +1526,16 @@ Qs = 4.0656</pre>
     <h3>Draw the transmission line layout</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2024, then reused in Midterm 2024/25</span> Final 2024 Q2 · 7 marks</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_24_tline.jpg" alt="Sub-conductors a, b, c of line A stacked 6 m apart; d and e of line B, 9 m to the right" style="margin-top:4px;width:320px">
       <blockquote class="exam"><span class="yr">Final 2024 · Q2</span>The figure shows a single-phase overhead transmission line with two lines A and B. Sub-conductors a, b and c are phase A; d and e are phase B. Write a MATLAB M-file to <mark>accept the needed data</mark> and then draw this figure as shown. If possible, show all labels and dimension values on the same figure (dimension arrows not needed).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "draw the layout" of towers / conductors with given coordinates → <code>plot</code> with markers and <code>text</code>, no maths.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Each conductor is just a point. Put line A at x = 0 and line B at x = D. Stack the points 6 m apart. Draw them as circles, then add the letters and dimensions with <code>text</code>.</p>
     </li>
@@ -1451,7 +1576,7 @@ text(D+1.5, 0.5*s, [num2str(s) ' m'])  % one more dimension label</pre>
         <p>Everything else stays the same. Type 12 and 4 when asked.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
@@ -1460,9 +1585,15 @@ text(D+1.5, 0.5*s, [num2str(s) ' m'])  % one more dimension label</pre>
 <article class="fam sq" id="sq3-subplot">
   <div class="fam-top"><h3>tan and sinh in two windows; polar plots</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q2, Q3</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 3</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq3-subplot.jpg" alt="Q2: split a figure into 2 rows × 1 column; top: y = tan(x) for −1.5 ≤ x ≤ 1.5 (step 0.1); bottom: y = sinh(x); add titles and labels; then repeat split vertically. Q3: theta = 0 to 2π (step 0.01π); polar plots of r = 5cos(4θ), then hold on and r = 4cos(6θ); new figures for r = 5 − 5sin(θ) and r = √(25cos(2θ)); theta = π/2 : 4π/5 : 4.5π with r = six ones." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "subdivide a figure window", "polar plot", "theta" → <code>subplot</code>, <code>polar</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q2: split a figure into 2 rows × 1 column; top: y = tan(x) for −1.5 ≤ x ≤ 1.5 (step 0.1); bottom: y = sinh(x); add titles and labels; then repeat split vertically. Q3: theta = 0 to 2π (step 0.01π); polar plots of r = 5cos(4θ), then hold on and r = 4cos(6θ); new figures for r = 5 − 5sin(θ) and r = √(25cos(2θ)); theta = π/2 : 4π/5 : 4.5π with r = six ones.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>subplot(2,1,k)</code> = rows; <code>subplot(1,2,k)</code> = side by side. <code>polar(theta, r)</code> draws distance r at angle theta.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1481,15 +1612,21 @@ figure, polar(theta, 5 - 5*sin(theta))        % a heart shape (cardioid)
 figure, polar(theta, sqrt(5^2*cos(2*theta)))  % a figure eight
 theta2 = pi/2 : 4/5*pi : 4.5*pi;              % 6 angles, 144 degrees apart
 figure, polar(theta2, ones(1,6))              % joins them: a 5-pointed star</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq3-log">
   <div class="fam-top"><h3>Linear, semilogx, semilogy and loglog plots</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q4</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 3</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq3-log.jpg" alt="For y = 5x + 3, y = 3x², y = 12ex+2 and y = 1/x, use subplot to draw each one four ways: rectangular, semilogx, semilogy and loglog. Which type gives a straight line for each?" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "rectangular, semilogx, semilogy, loglog" and "which gives a straight line" → four <code>subplot</code>s of the same data.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">For y = 5x + 3, y = 3x², y = 12e<sup>x+2</sup> and y = 1/x, use subplot to draw each one four ways: rectangular, semilogx, semilogy and loglog. Which type gives a straight line for each?</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>One figure per function, each with a 2×2 subplot. A log axis turns multiplication into addition, which is why some curves become straight.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1504,15 +1641,21 @@ subplot(2,2,4), loglog(x,y),   title('loglog'),      grid on</pre>
         <tr><td>y = 3x²</td><td>loglog (a power law)</td></tr>
         <tr><td>y = 12e<sup>x+2</sup></td><td>semilogy (an exponential)</td></tr>
         <tr><td>y = 1/x</td><td>loglog (power −1)</td></tr></table></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq3-harm">
   <div class="fam-top"><h3>More harmonic waveforms: even harmonics, phase shifts, a DC part</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q6, Q7, Q8</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 3</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq3-harm.jpg" alt="Q6: ia = 10 sin(ωt) + 4 sin(2ωt); plot each term and the total, then with subplot: ib = ia + 3 sin(4ωt), ic = 10 sin(ωt) + 4 sin(2ωt + π/2), id = 10 sin(ωt) + 4 sin(2ωt + π). Q7: vg = 50 sin(ωt) + 25 sin(2ωt) + 15 sin(3ωt) and vh = 50 sin(ωt) + 25 sin(2ωt − π) + 15 sin(3ωt + π/2). Q8: i = 32 + 50 sin(ωt) + 20 sin(2ωt − π/2) for three cycles. Write your observations." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "3rd / even harmonic", "phase shift", "a DC component", "draw for one cycle" → sum of sines on one time vector.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q6: ia = 10 sin(ωt) + 4 sin(2ωt); plot each term and the total, then with subplot: ib = ia + 3 sin(4ωt), ic = 10 sin(ωt) + 4 sin(2ωt + π/2), id = 10 sin(ωt) + 4 sin(2ωt + π). Q7: vg = 50 sin(ωt) + 25 sin(2ωt) + 15 sin(3ωt) and vh = 50 sin(ωt) + 25 sin(2ωt − π) + 15 sin(3ωt + π/2). Q8: i = 32 + 50 sin(ωt) + 20 sin(2ωt − π/2) for three cycles. Write your observations.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Same method as the exam's <a href="#q-harm">v1, v2 question</a>. The observations are what matter.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1532,15 +1675,21 @@ t3 = 0:0.001*pi:6*pi;
 i8 = 32 + 50*sin(t3) + 20*sin(2*t3 - pi/2);
 figure, plot(t3,32*ones(size(t3)), t3,50*sin(t3), t3,20*sin(2*t3-pi/2), t3,i8), grid on</pre>
       <div class="note tip"><b>OBSERVATIONS TO WRITE</b>Even harmonics (2nd, 4th) make the positive and negative halves <b>different</b> (no half-wave symmetry), unlike odd harmonics. Changing the harmonic's phase changes the shape but not the period. A DC part (32) shifts the whole wave up.</div></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq3-rlc">
   <div class="fam-top"><h3>A harmonic voltage across pure R, L and C: currents, rms, power</h3>
     <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 3 Q9</span> Midterm (undated) Q2 · Midterm 2023/24 Q2</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 3</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq3-rlc.jpg" alt="v = 100 sin ωt + 30 sin(3ωt + π/3) + 10 sin(5ωt − π/6) is applied across (a) a pure 40 Ω resistor, (b) a pure 7.96 mH inductor, (c) a pure 25 µF capacitor, at 1 kHz. Draw the current for each case with subplot. Find the rms voltage and current, the active power and the overall power factor." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "pure resistance, inductance, capacitance" with a harmonic voltage, "rms" and "power" → <code>i = v/Z</code> per harmonic, <code>rms = sqrt(mean(i.^2))</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">v = 100 sin ωt + 30 sin(3ωt + π/3) + 10 sin(5ωt − π/6) is applied across (a) a pure 40 Ω resistor, (b) a pure 7.96 mH inductor, (c) a pure 25 µF capacitor, at 1 kHz. Draw the current for each case with subplot. Find the rms voltage and current, the active power and the overall power factor.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Treat each harmonic separately. For harmonic h: X<sub>L</sub> = h·ωL (bigger), X<sub>C</sub> = 1/(h·ωC) (smaller). Current peak = voltage peak / X. In an inductor the current lags 90° (−π/2); in a capacitor it leads 90° (+π/2). rms of a sum of harmonics = √(sum of peak² / 2).</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1567,15 +1716,21 @@ P_R   = 137.5000      pf = 1   (pure R)
 ILrms = 1.4211        P = 0, pf = 0   (pure L)
 ICrms = 15.9420       P = 0, pf = 0   (pure C)</pre>
       <div class="note tip"><b>WHAT TO NOTICE</b>The inductor almost removes the harmonics from the current (they meet a bigger X). The capacitor boosts them, so its current is very distorted.</div></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq3-pv">
   <div class="fam-top"><h3>PV data with 3-D, bar, bar3, pie and surf plots</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q10</span> solved in Lecture 3</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 3</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq3-pv.jpg" alt="Three I-V tables (200, 600, 1000 W/m²). (a) A 3-D drawing of V, I, P for the first table; find the max power. (b) The power for the three cases as a bar plot. (c) The same with bar3. (d) The power of the second table as pie and pie3. (e) A surf plot of the power for the three irradiations." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> PV data with "3-D, bar, bar3, pie, surf" → one plot command each.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Three I-V tables (200, 600, 1000 W/m²). (a) A 3-D drawing of V, I, P for the first table; find the max power. (b) The power for the three cases as a bar plot. (c) The same with bar3. (d) The power of the second table as pie and pie3. (e) A surf plot of the power for the three irradiations.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Put the three power rows into one matrix P (3 rows × 21 points). Each plot command takes it directly. Read the max power off the tallest bar or point.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1590,7 +1745,7 @@ figure, surf(P)                      % (e)
 [max(P1) max(P2) max(P3)]</pre>
       <pre class="out">ans =
     33.0000   115.6000   200.6000</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -1664,10 +1819,15 @@ pf =
     <h3>The plossfun.m function (losses in three resistors)</h3>
     <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Midterm 2020 Q2 model answer</span> part of Final 2021 Q2, 2022 Q2, 2024 Q5 · the full question is in <a href="#q-mesh">Lecture 7</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021, 2022, 2024</span>…at each value of the supply voltage calculate the power losses in the three resistances (PlossR1, PlossR2 and PlossR3). The power losses in the three resistances should be calculated in a <mark>user defined function M-file named (plossfun.m)</mark> while the remaining calculations are executed in the main program named (mainQ2.m).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "user defined function plossfun.m", "power losses in the three resistances" → a function file with <code>I^2*R</code> for each resistor.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Power lost in a resistor = I² × R. R1 carries I1, R3 carries I2, and the shared R2 carries I1 − I2 (from the <a href="#l2">mesh method</a>). The function takes the two loop currents and three resistances, and gives back three losses.</p>
     </li>
@@ -1714,7 +1874,7 @@ clear all, clc
         <pre class="out">RA = 5      RB = 3.3333      RC = 10</pre>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
 <p class="part-note">Every other question from Sheet 4&amp;5. The sine series (Q2–3) was used in two midterms.</p>
@@ -1722,9 +1882,15 @@ clear all, clc
 <article class="fam sq" id="sq4-simple">
   <div class="fam-top"><h3>Three simple functions: x², e<sup>1/x</sup>, sin x</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 4&amp;5 Q1</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 4 &amp; 5</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq4-simple.jpg" alt="Create functions for (a) y = x² (fun4a.m, main4a.m: x = 10, then x = 1:10), (b) y = e1/x (fun4b.m: x = 10, then x = 10:10:100), (c) y = sin(x) (fun4c.m: x = π, then x = 0:0.1π:2π). Each function needs its own main program." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "create a function" for x², eˣ, or a simple formula, "call it from a script" → <code>function y = name(x)</code> in its own file.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Create functions for (a) y = x² (fun4a.m, main4a.m: x = 10, then x = 1:10), (b) y = e<sup>1/x</sup> (fun4b.m: x = 10, then x = 10:10:100), (c) y = sin(x) (fun4c.m: x = π, then x = 0:0.1π:2π). Each function needs its own main program.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Use <code>.^</code> and <code>./</code> inside the function, so the same function works for one number and for a whole vector.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1757,15 +1923,21 @@ y2 = 1  4  9  16  25  36  49  64  81  100
 y1 = 1.1052
 y2 = 1.1052  1.0513  1.0339  1.0253  1.0202  1.0168  1.0144  1.0126  1.0112  1.0101
 y1 = 1.2246e-16     (this is 0: sin(pi) with a tiny rounding error)</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq4-series">
   <div class="fam-top"><h3>The sine series as a function: 3, 6, 20 terms vs built-in sin</h3>
     <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 4&amp;5 Q2–5 (also Sheet 7 Q8)</span> solved in Lecture 5</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 4 &amp; 5</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq4-series.jpg" alt="sin x = x − x³/3! + x⁵/5! − x⁷/7! + … = Σ (−1)ⁿ x2n+1/(2n+1)!. Q2: write a function for at least 10 terms (not named &quot;sin&quot;), test with x = π and x = 0:0.1π:2π. Q3: functions with 3, 6 and 20 terms; a main program compares them with the built-in sin and prints &quot;The sin of angle x using 3-terms only = …&quot; for x = π and x = 0:0.25π:2π. Q4, Q5: the same for cos x = Σ (−1)ⁿ x2n/(2n)! and eˣ = Σ xⁿ/n!." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "polynomial of sin / cos / exp", "3-terms, 6-terms, 20-terms", "don't use sin as a function name" → a function with a <code>for</code> loop over the terms.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">sin x = x − x³/3! + x⁵/5! − x⁷/7! + … = Σ (−1)ⁿ x<sup>2n+1</sup>/(2n+1)!. Q2: write a function for at least 10 terms (not named "sin"), test with x = π and x = 0:0.1π:2π. Q3: functions with 3, 6 and 20 terms; a main program compares them with the built-in sin and prints "The sin of angle x using 3-terms only = …" for x = π and x = 0:0.25π:2π. Q4, Q5: the same for cos x = Σ (−1)ⁿ x<sup>2n</sup>/(2n)! and eˣ = Σ xⁿ/n!.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A <code>for</code> loop adds one term per pass. Giving the number of terms N as a second input lets <b>one</b> function do 3, 6, 10 or 20 terms. (The sheet asks for three separate files; this is the same idea with less writing. Both are accepted.)</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -1804,7 +1976,7 @@ Table =
       <pre class="code">%% Q4, Q5: change only the term line
 y = y + (-1)^n * x.^(2*n) / factorial(2*n);   % cos series  -&gt; cosN(pi,20) = -1.0000
 y = y + x.^n / factorial(n);                   % e^x series  -&gt; expN(1,20)  =  2.7183</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -1887,11 +2059,16 @@ fprintf('%4.0f %7.2f\n', Table')</pre></div>
     <h3>3-phase circuit: frequency sweep 25–250 Hz, table and powers</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 2 Q13 + new parts, solved in Lecture 5</span> Final 2022 Q4(b, c) · Final 2023 Q2a(ii, iii) · part (a) is in <a href="#q-3ph">Lecture 2</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q4 (b) and (c)</span>(b) If the supply frequency f changes from 25 to 250 Hz in a step of 1 Hz, find using matrix representation the equivalent line impedance ZaA and load impedance ZAN over the frequency range. Then <mark>using for</mark> calculate I<sub>bB</sub> and V<sub>AN</sub> for each frequency. Put f, I<sub>bB</sub> and V<sub>AN</sub> in a table and print it using disp and fprintf. (c) Repeat (b) <mark>without repetition</mark> (only matrix representation). Also calculate the total load power, total power losses in the transmission and total power generated at each frequency.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2023 · Q2a (iii)</span>Plot the current I<sub>bB</sub> with frequency and the power losses with frequency on the same figure, <mark>each with its suitable scale</mark>. Add x and y labels and a title.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> the 3-phase circuit again, but "frequency varies from 25 to 250 Hz", "table" and "powers" → the 3-phase mesh inside a frequency loop.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Part (a) solved the circuit at one frequency. Now repeat it for 226 frequencies. With a <code>for</code> loop you solve the 2×2 matrix once per frequency. "Without repetition" uses a shortcut: the circuit is balanced, so one phase is enough, I<sub>aA</sub> = V<sub>an</sub>/(Z<sub>aA</sub>+Z<sub>AN</sub>), and <code>./</code> does all frequencies at once. "Each with its suitable scale" means two y-axes: <code>plotyy</code>.</p>
     </li>
@@ -1963,7 +2140,7 @@ fprintf('Largest |IbB| = %.4f A at f = %d Hz\n', Imax, f(k))</pre>
         <p>As f goes up, jωL grows, so the current falls. The largest current is at the lowest frequency.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
 <p class="part-note">The last question from Sheet 4&amp;5, solved in Lecture 5.</p>
@@ -1971,10 +2148,15 @@ fprintf('Largest |IbB| = %.4f A at f = %d Hz\n', Imax, f(k))</pre>
 <article class="fam sq" id="sq5-flow">
   <div class="fam-top"><h3>Power flow between two buses (function + fprintf)</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 4&amp;5 Q6</span> solved in Lecture 5</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 4 &amp; 5</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq5-flow.jpg" alt="Pij = (|Vi|/|Zij|)[|Vi|cos θij − |Vj|cos(δj − δi − θij)], Qij = (|Vi|/|Zij|)[|Vi|sin θij + |Vj|sin(δj − δi − θij)]. Write fun4Q6.m and main4Q6.m for: (a) V1 = 1∠0, V2 = 1∠0; (b) V1 = 1∠90°, V2 = 1∠0; (c) V1 = 1∠0, V2 = 1∠90°; (d) V1 = 1∠0, V2 = 1.1∠−10°; all with Z12 = 0.05 + j0.4. Print the results and write your observations." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "power flow between two buses" with V1, V2, the angle δ and the reactance X → a function that returns P and Q, printed with <code>fprintf</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s45q6.jpg" alt="Sheet 4&5 Q6: two-bus system with the Pij and Qij formulas and four cases" style="margin-top:4px">
-      <blockquote class="exam">P<sub>ij</sub> = (|V<sub>i</sub>|/|Z<sub>ij</sub>|)[|V<sub>i</sub>|cos θ<sub>ij</sub> − |V<sub>j</sub>|cos(δ<sub>j</sub> − δ<sub>i</sub> − θ<sub>ij</sub>)], Q<sub>ij</sub> = (|V<sub>i</sub>|/|Z<sub>ij</sub>|)[|V<sub>i</sub>|sin θ<sub>ij</sub> + |V<sub>j</sub>|sin(δ<sub>j</sub> − δ<sub>i</sub> − θ<sub>ij</sub>)]. Write fun4Q6.m and main4Q6.m for: (a) V1 = 1∠0, V2 = 1∠0; (b) V1 = 1∠90°, V2 = 1∠0; (c) V1 = 1∠0, V2 = 1∠90°; (d) V1 = 1∠0, V2 = 1.1∠−10°; all with Z12 = 0.05 + j0.4. Print the results and write your observations.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>One function holds the two formulas. The main program lists the four cases, calls it four times, and prints each with fprintf. θ<sub>ij</sub> is the angle of Z<sub>12</sub>; angles go into cos/sin in radians.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -2000,7 +2182,7 @@ case b: P12 =   2.7692   Q12 =   2.1538
 case c: P12 =  -2.1538   Q12 =   2.7692
 case d: P12 =   0.4446   Q12 =  -0.2638</pre>
       <div class="note tip"><b>OBSERVATIONS</b>(a) Equal voltages and angles: no power flows. (b) Bus 1 leads: active power flows 1 → 2. (c) Bus 2 leads: P12 is negative, so power flows 2 → 1. Active power follows the <b>angle</b> difference; reactive power follows the <b>voltage size</b> difference (d: V2 bigger, so Q12 is negative).</div></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -2110,10 +2292,15 @@ end</pre></div>
     <h3>Truth table of F = xy + xy' + y'z with input checking + flowchart</h3>
     <div class="meta"><span class="pill hot">truth tables: 4 of 4 finals</span><span class="pill src">Sheet 6 Q8 (+ Q2 input check), word for word</span> Final 2022 Q3 · Midterm 2025 Q4 · the 5-NAND version is in <a href="#q-nand">Lecture 7</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q3</span>For the following Boolean function write a MATLAB M-file program to display the complete truth table of the function. The output should be computed as given in the Boolean function. The three inputs x, y and z should be entered by the user and should be <mark>either 1 or 0, otherwise the program breaked</mark>. <mark>Draw the flowchart.</mark> &nbsp; F = xy + xy' + y'z</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "F = xy + xy' + …", "truth table", "if the user enters a value other than 0 or 1 → warning", "flowchart" → <code>input</code> + <code>while</code> check + logic operators.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Three jobs: (1) read x, y, z and check each one is 1 or 0 (one second chance, then stop); (2) compute F for the entered values; (3) print all 8 rows of the truth table. For the table, list all 8 combinations as columns and compute F for all of them in one line.</p>
     </li>
@@ -2212,7 +2399,7 @@ Not allowed value, the program should be breaked</pre>
         <p>F2 is the same as x. If x = 1 the bracket is already 1; if x = 0 the AND gives 0. The function simplifies to F = x.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-pf">
@@ -2220,12 +2407,17 @@ Not allowed value, the program should be breaked</pre>
     <h3>Power factor detector: UPF, leading or lagging from v(t) and i(t)</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">New in 2023, repeated in 2024</span> Final 2023 Q1b–d · Final 2024 Q6</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_23_q1b.jpg" alt="Three cases: current in phase, current leads by theta, current lags by theta" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2023 · Q1b</span>Write a MATLAB M-file to accept any two vectors of random values of V and I with time (for example t = 0:pi/10<sup>6</sup>:4*pi, V = 10*sin(t) and I = 5*sin(t ± θ)), which are accepted from a <mark>user defined function</mark> M-file named Q1b_VI_values_with_time.m. Then the main program can identify the angle between voltage and current and the case (UPF, Leads, Lags). The three cases are entered using <mark>switch-case</mark> (case 1 for UPF, case 2 for Leads, case 3 for Lags). The user selects the case when the main program asks. Use input and fprintf.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2023 · Q1c and Q1d</span>(c) If the voltage is measured from a practical circuit of <mark>unknown frequency</mark> (a pure sine wave), add the commands to identify and print the supply frequency. (d) Now the voltage is <mark>distorted</mark> (like 10 sin ωt − 4 sin 2ωt − 3 sin 4ωt). How can its frequency be measured? Add the needed commands.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "two vectors V and I with time", "identify the angle between voltage and current", "UPF, Leads, Lags" → find the phase angle, then <code>if / elseif / else</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Look at the first cycle and find where V reaches its peak and where I reaches its peak. The time difference between the two peaks is the phase shift θ. If I peaks <b>earlier</b>, the current leads; if later, it lags; if at the same moment, UPF. You must <b>not</b> use the θ that made the data. The program has to measure it.</p>
       <img src="guide-img/pl_pf.png" alt="V and I in phase, I leading (peaks first), I lagging (peaks later)">
@@ -2315,7 +2507,7 @@ Phase shift = 45.00 degree,  PF = 0.707 lagging</pre>
         <p>The current peaks later, so t(b) &gt; t(a) and theta is negative (−45, checked in Octave). The <code>else</code> branch runs.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-diode">
@@ -2323,11 +2515,16 @@ Phase shift = 45.00 degree,  PF = 0.707 lagging</pre>
     <h3>Practical half-wave rectifier (0.7 V diode) using find, no loops</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2022</span> Final 2022 Q5</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_22_q5.jpg" alt="Half-wave rectifier: one diode in series with load R; input vi = Vm sin wt" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2022 · Q5</span>A simple uncontrolled half-wave rectifier. The diode is an open circuit in reverse bias and a closed circuit with a <mark>series battery of 0.7 V</mark> in forward bias. Write a MATLAB M-file to draw the input voltage, output voltage and load current for 4 cycles (calculation not required). Use subplot to show the three waveforms in the same figure. If needed assume any data. <mark>Solve using find, repetition loops not allowed.</mark></blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "half-wave rectifier", "practical diode 0.7 V", "without loops" or "use find" → <code>find(v > 0.7)</code> on a time vector.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>The diode conducts only when vi is above 0.7 V. Then vo = vi − 0.7. Otherwise vo = 0. Start with vo all zeros, use <code>find</code> to get the points where vi &gt; 0.7, and fill only those.</p>
     </li>
@@ -2361,7 +2558,7 @@ k  = find(abs(vi) &gt; 0.7);              % conducts on both halves
 vo(k) = abs(vi(k)) - 0.7;              % output is always positive</pre>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-bridge">
@@ -2369,11 +2566,16 @@ vo(k) = abs(vi(k)) - 0.7;              % output is always positive</pre>
     <h3>3-phase full-bridge rectifier waveforms (MATLAB)</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2021, later solved in Lecture 7</span> Final 2021 Q6 · the Simulink version is in <a href="#q-sim-bridge">Simulink 4</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/sim_q3_rect3.jpg" alt="3-phase bridge of six diodes D1 to D6 feeding a load, with source and output waveforms" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2021 · Q6</span>The three-phase full-bridge rectifier has a balanced three-phase source with phase sequence a-b-c; source and diodes are ideal. Write a MATLAB M-file to draw the input voltage, output voltage and the current of phase a (<mark>calculation not required</mark>). Use subplot to display the three figures in the same window. One complete cycle is enough. If needed assume any data.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "three-phase full-bridge rectifier", "draw the input voltage, output voltage and the current of phase a", "subplot", "calculation not required" → vo = the biggest line voltage at each moment.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>At every moment, the bridge connects the load to the <b>largest line-to-line voltage</b>. So vo = the biggest of |vab|, |vbc|, |vca|. Phase a's current: when phase a is the highest phase, its top diode (D1) carries +io; when it is the lowest phase, its bottom diode (D4) carries −io; otherwise zero.</p>
     </li>
@@ -2411,7 +2613,7 @@ subplot(3,1,3), plot(wt,ia), grid on, title('Current of phase a'), xlabel('wt (r
         <p>Peak ia = 173.2/20 = 8.66 A. vo has <b>6 ripples</b> per cycle (one per line-voltage peak), which is why it's called a six-pulse rectifier.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
@@ -2420,10 +2622,15 @@ subplot(3,1,3), plot(wt,ia), grid on, title('Current of phase a'), xlabel('wt (r
 <article class="fam sq" id="sq6-gates">
   <div class="fam-top"><h3>Logic gates with input checking: AND, OR, XOR (2 and 4 inputs)</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q2–7</span> Q2 solved in Lecture 6</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-gates.jpg" alt="Q2: a two-input AND gate; inputs a and b entered by the user, 1 or 0. A wrong value gives the warning &quot;Not allowed value, please re-enter a correct value of a/b (1 or 0)&quot; and one more try; wrong again → &quot;Not allowed value the program should be breaked&quot;. Q3–Q7: the same for a 4-input AND, 2- and 4-input OR, 2- and 4-input XOR, each with a flowchart. (Don&#x27;t use the built-in logic commands in Q2.)" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "AND, OR, XOR with 2 / 4 inputs", "warning if the input is not 0 or 1" → <code>input</code>, <code>&amp;</code> <code>|</code> <code>xor</code>, <code>if</code> checks.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/c14.jpg" alt="Sheet 6 Q2 with the three sample outputs" style="margin-top:4px">
-      <blockquote class="exam">Q2: a two-input AND gate; inputs a and b entered by the user, 1 or 0. A wrong value gives the warning "Not allowed value, please re-enter a correct value of a/b (1 or 0)" and one more try; wrong again → "Not allowed value the program should be breaked". Q3–Q7: the same for a 4-input AND, 2- and 4-input OR, 2- and 4-input XOR, each with a flowchart. (Don't use the built-in logic commands in Q2.)</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Copy the checking block once per input. Q2 must use <code>if</code> to decide the output (no <code>&amp;</code> command). The other questions change only the output line.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -2459,16 +2666,21 @@ F = xor(a,b)                    % Q6: 2-input XOR
 F = xor(xor(a,b), xor(c,d))     % Q7: 4-input XOR (1 when an odd number of inputs are 1)</pre>
       <pre class="out">with a=1, b=1, c=0, d=1:   AND4 = 0   OR2 = 1   OR4 = 1   XOR2 = 0   XOR4 = 1</pre>
       <p>Flowchart: Start → input a → is a 1 or 0? (no → warning, input again → still no → "breaked", End) → same for b (c, d) → calculate F → print F → End.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq6-decoder">
   <div class="fam-top"><h3>3×8 decoder, with and without an enable input</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q9, Q10</span> Q9 solved in Lecture 6</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-decoder.jpg" alt="Q9: a decoder turns a 3-bit input (a, b, c) into 8 outputs D0…D7; only one output is 1. Read a, b, c (with the warning messages of Q2), print D0 = …, D7 = …, and display the full truth table. Q10: add an enable E. If E = 0 every output is 0; if E = 1 the decoder works. All inputs must be 0 or 1, otherwise end the program." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "3×8 decoder", "enable input" → 8 output lines from 3 inputs, <code>if</code> or indexing.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s6q9.jpg" alt="Sheet 6 Q9 with the 3-to-8 decoder truth table" style="margin-top:4px">
-      <blockquote class="exam">Q9: a decoder turns a 3-bit input (a, b, c) into 8 outputs D0…D7; only one output is 1. Read a, b, c (with the warning messages of Q2), print D0 = …, D7 = …, and display the full truth table. Q10: add an enable E. If E = 0 every output is 0; if E = 1 the decoder works. All inputs must be 0 or 1, otherwise end the program.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Each output is 1 for exactly one combination: D5 = a·b'·c (101 in binary = 5). Write all 8 with <code>&amp;</code> and <code>~</code>. The enable just joins every line with <code>E &amp;</code>.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer (Q10, with enable)</div>
@@ -2503,16 +2715,21 @@ Truth table of 3x8 decoder (E = 1)
   1  1  1  1  ||  0  0  0  0  0  0  0  1
 When E = 0 every output is 0.</pre>
       <p>For Q9 (no enable), delete <code>E&amp;</code> from the eight lines and the E input.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq6-gas">
   <div class="fam-top"><h3>Flowchart to code: gasoline cost with if/else, switch and menu</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q11, Q12</span> Q11 solved in Lecture 6</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-gas.jpg" alt="Implement the flowchart (cost in dollars at $2.89 per gallon) using (a) if/else/end and (b) switch/case. Q12: use the menu function instead." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a given flowchart about gasoline / cost and "write the code using if-else, switch and menu" → the same logic three ways.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s6q11.jpg" alt="Sheet 6 Q11 flowchart: input gallons or liters, switch sets the factor, cost = volume x factor x rate" style="margin-top:4px">
-      <blockquote class="exam">Implement the flowchart (cost in dollars at $2.89 per gallon) using (a) if/else/end and (b) switch/case. Q12: use the menu function instead.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Read a word with <code>input(…, 's')</code>. To compare words in <code>if</code>, use <code>strcmp(a, b)</code> (1 if they're the same text); <code>switch</code> compares words by itself. <code>menu</code> shows buttons and returns the number of the one clicked.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -2555,15 +2772,21 @@ The cost is $7.63
 
 Enter gallons or liters: petrol
 Not available</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq6-chooser">
   <div class="fam-top"><h3>Choose a gate by name: AND, NAND, OR, NOR, XOR, XNOR</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q13, Q14</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-chooser.jpg" alt="Ask the user for the gate name, then for a and b (1 or 0, with warnings). Show the output as in the sample. If the gate is not in the list, show &quot;Non of the specified gate is selected&quot;. Draw the flowchart. Q14: use the menu function." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "the program asks the user to input the logic gate" by name, "Non of the specified gate is selected", "Menu function" → <code>switch</code> on a string, then <code>menu</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Ask the user for the gate name, then for a and b (1 or 0, with warnings). Show the output as in the sample. If the gate is not in the list, show "Non of the specified gate is selected". Draw the flowchart. Q14: use the menu function.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A <code>switch</code> on the gate name, one <code>case</code> per gate, <code>otherwise</code> for a wrong name.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -2597,7 +2820,7 @@ a   b   Gate   F
 Enter the name of the logic circuit nad
 ...
 Non of the specified gate is selected</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -2720,13 +2943,18 @@ end</pre></div>
     <h3>Mesh sweep: find the voltage that gives zero current + plossfun.m</h3>
     <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Sheet 7 Q11–12 + Midterm 2020 Q2</span> Final 2021 Q2 · Final 2022 Q2 · Final 2024 Q5 · about 15 marks</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_21_mesh.jpg" alt="2021 circuit: E1 = 6 V, E2 = 4 V variable in the middle branch, E3 = 2 V" style="margin-top:4px;width:480px">
       <blockquote class="exam"><span class="yr">Final 2021 · Q2</span>The second voltage source <mark>E2</mark> can be varied from 0 to 20 V in a step of <mark>0.1</mark> V. Write a MATLAB M-file to identify the value of E2 that leads to zero current in <mark>R1</mark> using Mesh (Loop) analysis. At each value of E2 calculate the power losses in the three resistances in a user defined function plossfun.m; the rest is in mainQ2.m. If no value gives zero current, display "none of the values of E2 give zero current through R1". Put E2, I1, I2 and the three losses in a table and print it using disp and fprintf. Finally, if the current through R1 is nearly zero at E2 = 10 V, draw (not to scale) E2 vs PlossR1 and E2 vs the current through R1 as you predict. <mark>(Use while functions)</mark></blockquote>
       <img src="guide-img/fin_22_mesh2.jpg" alt="2022 and 2024 circuit: E1 and E3 are both variable, E2 = 4 V fixed" style="margin-top:8px;width:480px">
       <blockquote class="exam"><span class="yr">Final 2022 Q2 and Final 2024 Q5</span>The two voltage sources <mark>E1 and E3</mark> are variable from 0 to 20 V in a step of 0.1 V (2022) / <mark>0.2 V</mark> (2024). Identify the possible values of E1 and E3 that lead to zero current in <mark>R2</mark> using Mesh analysis <mark>(Use for function)</mark>. If none, display "none of the possible values of the supplies voltages E1 and E3 give zero current through R2". At each value calculate the power losses in plossfun.m; the main program is mainQ2.m (2022) / mainploss.m (2024).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> the 3-resistor, 3-battery circuit, "can be varied from 0 to 20 V in a step of", "zero current in R1 / R2", "plossfun.m" → mesh matrix inside a <code>while</code>/<code>for</code> loop.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>It's the <a href="#l2">Lecture 2 mesh method</a> inside a loop. For every value of the variable source, rebuild the source vector, solve for I1 and I2, and call <a href="#q-plossfun">plossfun</a>. Then check which value made the wanted current zero. The current in R1 is I1; the current in R2 is I1 − I2.</p>
     </li>
@@ -2825,7 +3053,7 @@ fprintf('I_R1 = 0 at E2 = %.1f V\n', E2)</pre>
         <pre class="out">I_R1 = 0 at E2 = 10.0 V</pre>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-nand">
@@ -2833,11 +3061,16 @@ fprintf('I_R1 = 0 at E2 = %.1f V\n', E2)</pre>
     <h3>5-NAND circuit: truth table with a while input check + flowchart</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">New in 2021, repeated in 2024</span> Final 2021 Q4 · Final 2024 Q3 · the Simulink version is in <a href="#q-sim-logic">Simulink 2</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/sim_q2_nand.jpg" alt="Five 2-input NAND gates: A and B in, C out; with a timing diagram for A and B" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2021 Q4 and Final 2024 Q3</span>For the logic diagram, write a MATLAB M-file to calculate the output C for all probabilities of A and B. The two inputs are entered by asking the user, where A and B should be either 1 or 0 <mark>using while</mark>. Display the truth table of A, B and C. What is the function of this circuit? (2021: draw the timing diagram of C. 2024: display it as <code>a b || C</code> / <code>1 1 || result!!!</code> and <mark>draw the flowchart</mark>.)</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "five 2-input NAND gates", "truth table", "while" to check inputs → write each gate as <code>~(a &amp; b)</code> in order.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Write one line per gate. A NAND gate is NOT(AND): <code>~(p &amp; q)</code>. A NAND with both inputs tied together is a NOT gate. Follow the gates from left to right.</p>
       <ul><li>G1 = NAND(A, A) = A'</li><li>G2 = NAND(B, B) = B'</li><li>G3 = NAND(G1, B) = (A'B)'</li><li>G4 = NAND(A, G2) = (AB')'</li><li>C = NAND(G3, G4) = A'B + AB' = <b>XOR</b>: C is 1 when A and B are different.</li></ul>
@@ -2911,7 +3144,7 @@ The circuit is an XOR gate: C = 1 when A and B are different</pre>
         <p>That is XNOR: 1 when A and B are equal (the opposite of XOR).</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-flow">
@@ -2919,12 +3152,17 @@ The circuit is an XOR gate: C = 1 when A and B are different</pre>
     <h3>Flowcharts to code: fact2 and the ln 2 series (with a hand trace)</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 7 Q6, word for word</span> Final 2021 Q5 · Final 2023 Q2b · Midterm 2020 Q4 · solved in Lecture 7</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_23_flowcharts.jpg" alt="Left: fact2 flowchart with a while k less than x loop. Right: the alternating series flowchart that approximates ln 2" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2023 · Q2b (Sheet 7 Q6)</span>Read the following flowcharts and implement them using a suitable MATLAB program. <mark>What is the function of each?</mark></blockquote>
       <blockquote class="exam"><span class="yr">Final 2021 · Q5</span>Execute the right flowchart and <mark>display the outputs for each case k = 2, 3, 4, 5 and 6</mark>. Then write a MATLAB M-file to solve the flowchart <mark>(using matrix form only)</mark>.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a given flowchart (boxes and diamonds) and "write the MATLAB code" or "trace by hand" → each box = one line, each diamond = <code>if</code>/<code>while</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Each box becomes one line of code. Diamond with "while…" → <code>while</code>; rectangle → a calculation; parallelogram → <code>disp</code>/<code>fprintf</code>.</p>
       <ul><li><b>Left (fact2)</b>: a = 1·2·3·…·x. It computes the <b>factorial</b> x! for a single number, and rejects a vector.</li><li><b>Right</b>: adds 1 − 1/2 + 1/3 − 1/4 + … until two running totals differ by less than 0.001. The total approaches <b>ln 2 = 0.6931</b>. (The alternating harmonic series.)</li></ul>
@@ -2999,7 +3237,7 @@ plot(k,total), title('Using matrix'), grid on</pre>
           <tr><td>4 &lt; 4 no → stop</td><td></td><td>output = 24</td></tr></table>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-mult3">
@@ -3007,10 +3245,15 @@ plot(k,total), title('Using matrix'), grid on</pre>
     <h3>Find the positive multiples of 3 in x with a for loop + flowchart</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 7 Q4 style (counter)</span> Final 2024 Q1 (g–i) · parts a–f are in <a href="#q-xvector">Lecture 1</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2024 · Q1 (g)–(i)</span>(g) Using closed loop (<mark>for</mark> function) find the positive numbers and multiple of 3 and their location in vector x (x = −9:0.2:12). (h) Draw a flowchart of the previous questions, all in one flowchart. (i) Write the displayed results on the command window of question (g).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "positive multiples of 3 in the vector x", "for loop", "flowchart" → <code>for</code> + <code>rem(x(k),3)==0</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Visit every element of x with a <code>for</code> loop. If it is positive AND divides by 3 with no remainder, keep the value and its position (a counter tells you where to store it).</p>
     </li>
@@ -3066,7 +3309,7 @@ value = x(location)</pre>
         <p>Same answer: 3 6 9 12 at 61 76 91 106.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
 <p class="part-note">Every other Sheet 7 question. The factorial (Q2–3) was in two midterms.</p>
@@ -3074,10 +3317,15 @@ value = x(location)</pre>
 <article class="fam sq" id="sq7-deg">
   <div class="fam-top"><h3>For-loop flowchart: a table of degrees and radians</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 7 Q1</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 7</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq7-deg.jpg" alt="Write a MATLAB program using for for the flowchart shown and identify its objective." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "write a MATLAB program using for for the flowchart shown and identify its objective" → turn each box into a line; here the answer is a degrees-to-radians table.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s7q1.jpg" alt="Sheet 7 Q1 flowchart: for k = 1:36, deg(k) = k*10, rad(k) = deg(k)*pi/180, then output the table" style="margin-top:4px">
-      <blockquote class="exam">Write a MATLAB program using <b>for</b> for the flowchart shown and identify its objective.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>The loop runs for k = 1…36 and fills two vectors; after the loop, print them as a table. Objective: a conversion table of 10°, 20°, … 360° into radians.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -3095,15 +3343,21 @@ fprintf('%8.0f %10.4f\n', table')</pre>
       30     0.5236
      ...
      360     6.2832</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq7-fact">
   <div class="fam-top"><h3>Factorial without the factorial function (+ input checking)</h3>
     <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 7 Q2, Q3</span> Midterm 2020 Q5 · Midterm 2024/25 Q1</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 7</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq7-fact.jpg" alt="Q2: calculate 20! using a for loop, then a while loop, and draw the flowchart. Q3: calculate the factorial of any positive integer entered by the user; use while to make sure the entry is a positive integer. (Midterm 2024/25: the user may enter several numbers at once, like [5 4 3 20].)" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "factorial of 20 without the factorial function", "positive integer entered by the user" → <code>for</code> multiply loop + <code>while</code> input check.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q2: calculate 20! using a for loop, then a while loop, and draw the flowchart. Q3: calculate the factorial of any positive integer entered by the user; use while to make sure the entry is a positive integer. (Midterm 2024/25: the user may enter several numbers at once, like [5 4 3 20].)</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Start with fac = 1 and multiply by 1, 2, 3, … up to x. A whole number has <code>round(x) == x</code>. For several numbers, an outer loop goes over each one.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -3143,15 +3397,21 @@ For x =   4  -----  the factorial = 24
 For x =   3  -----  the factorial = 6
 For x =  20  -----  the factorial = 2432902008176640000</pre>
       <p><code>any(…)</code> is 1 if at least one element is true. Flowchart: Start → input x → all positive integers? (no → warning, input again) → for each x: fac = 1, multiply 1…x → print → End.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq7-series">
   <div class="fam-top"><h3>Harmonic series vectors, and the same problems with while</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 7 Q4 (d, e), Q5</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 7</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq7-series.jpg" alt="Q4: (d) a vector of the first 10 terms of the harmonic series 1/1, 1/2, … 1/10; (e) the alternating series 1/1, −1/2, 1/3, … −1/10, with a for loop. Q5: do Q4 again using while." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "first 10 terms of 1/1, 1/2 …", "alternating series", "repeat using while" → <code>(-1)^(k+1)/k</code> in a loop.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q4: (d) a vector of the first 10 terms of the harmonic series 1/1, 1/2, … 1/10; (e) the alternating series 1/1, −1/2, 1/3, … −1/10, with a for loop. Q5: do Q4 again using while.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>(-1)^(k+1)</code> is +1 for odd k and −1 for even k, which makes the signs alternate. A <code>while</code> version needs its own counter that you start and increase yourself.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -3173,15 +3433,21 @@ k</pre>
       <pre class="out">h   = 1.0000  0.5000  0.3333  0.2500  0.2000  0.1667  0.1429  0.1250  0.1111  0.1000
 alt = 1.0000 -0.5000  0.3333 -0.2500  0.2000 -0.1667  0.1429 -0.1250  0.1111 -0.1000
 k = 4</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq7-break">
   <div class="fam-top"><h3>A loop with two exits: break, or 50 iterations at most</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 7 Q7</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 7</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq7-break.jpg" alt="1 − 2 + 3 − 4 + 5 − 6 … = Σ(−1)k+1·k does not converge. Write a program that calculates it, assuming we don&#x27;t know that. Exit the loop if two adjacent cumulative sums differ by less than 0.001, and allow at most 50 iterations. Plot the cumulative sum against the iteration number with labels and a title." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "does not converge", "exit if two adjacent cumulative sums differ by less than 0.001", "at most 50 iterations" → <code>while n &lt; 50</code> + <code>if … break</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">1 − 2 + 3 − 4 + 5 − 6 … = Σ(−1)<sup>k+1</sup>·k does not converge. Write a program that calculates it, assuming we don't know that. Exit the loop if two adjacent cumulative sums differ by less than 0.001, and allow at most 50 iterations. Plot the cumulative sum against the iteration number with labels and a title.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>while n &lt; 50</code> gives the 50-iteration limit. Inside, <code>if … break</code> is the early exit. For this series the sums jump by more each time, so it never breaks early and stops at 50: that proves it does not converge.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -3199,16 +3465,21 @@ title('Cumulative sum of 1-2+3-4+...'), xlabel('iteration'), ylabel('cumulative 
 fprintf('After %d iterations the sum = %d\n', n, total(n))</pre>
       <pre class="out">After 50 iterations the sum = -25</pre>
       <p>The sums go 1, −1, 2, −2, 3, −3, … They swing further each time and never settle.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq7-pv">
   <div class="fam-top"><h3>PV maximum power point with for, while and nested loops</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 7 Q9, Q10</span> solved in Lecture 7</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 7</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq7-pv.jpg" alt="Q9: find the optimal operating point of the PV table (Sheet 2 Q6) using (a) for and (b) while; print with disp and fprintf. Q10: three irradiations. The main program Q11_Main_sheet_ch7.m reads the data from Q11_solarirradiations.m, uses an outer while loop over the irradiations and an inner for loop to find each MPP. Repeat with matrices and compare. Draw the flowchart." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> the PV tables again but "using for / while / nested loops" → loop through the table, keep the biggest P.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/c16.jpg" alt="Sheet 7 Q10 with the three irradiation tables" style="margin-top:4px">
-      <blockquote class="exam">Q9: find the optimal operating point of the PV table (Sheet 2 Q6) using (a) for and (b) while; print with disp and fprintf. Q10: three irradiations. The main program Q11_Main_sheet_ch7.m reads the data from Q11_solarirradiations.m, uses an outer <b>while</b> loop over the irradiations and an inner <b>for</b> loop to find each MPP. Repeat with matrices and compare. Draw the flowchart.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>To find a maximum with a loop: start with Pmax = 0; at each point, if P is bigger than Pmax, keep it, together with its V and I. The outer loop picks the row (the irradiation), the inner loop goes along that row.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -3240,7 +3511,7 @@ end
 At  600 W/m2: Pmax =  115.60 W at V = 34.00 V and I = 3.40 A
 At 1000 W/m2: Pmax =  200.60 W at V = 34.00 V and I = 5.90 A</pre>
       <p><code>max(M, [], 2)</code> takes the maximum along each <b>row</b> (the 2 means "dimension 2"). The matrix method is faster; that is the comparison the question asks for.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -3301,10 +3572,15 @@ y75 =
     <h3>Interpolation and curve fitting on a data table</h3>
     <div class="meta"><span class="pill cool">0 of 4 finals</span><span class="pill src">Lecture 8 example</span> Midterm 2020 Q3</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Midterm 2020</span></div>
       <img src="guide-img/l8_mid20_q3.jpg" alt="Midterm 2020 Q3: data table and parts a to f" style="margin-top:4px">
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a data table and "interpolate", "polyfit", "curve fitting", "estimate the value at" → <code>interp1</code>, <code>polyfit</code>, <code>polyval</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Parts (a)–(c): estimate y at x = 15 two ways and plot them. Parts (d)–(f): fit a 1st and a 3rd order polynomial and plot both against the data.</p>
     </li>
@@ -3339,7 +3615,7 @@ e = -0.0003    0.0525    0.0503   20.2667</pre>
       <p>Using the 1st order fit d, estimate y at x = 75.</p>
       <details><summary>Show the answer</summary><div class="in"><pre class="code">polyval(d, 75)     % 171.0467</pre></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 </section>
 <section class="lec" id="s1">
@@ -3382,10 +3658,15 @@ e = -0.0003    0.0525    0.0503   20.2667</pre>
     <h3>The function of each block in one sentence</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Block chart (Exercise 9)</span> Final 2021 Part 2 Q5 · also part of Final 2024 Q7(a)</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q5</span>In one sentence (Arabic or English), mention the function of the following blocks: Stop Simulation; Terminator; XY Graph; Saturation; Goto; In1; Clock; Mux; Gain; Complex to Real-Imag; Subsystem.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "state the function of each block" with block pictures → one sentence per block (Scope, Mux, Gain, Integrator…).</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Learn one short sentence per block. The table covers every block on the printed chart.</p>
     </li>
@@ -3436,7 +3717,7 @@ e = -0.0003    0.0525    0.0503   20.2667</pre>
       <p>Cover the right column and say the sentence for: Mux, Goto, Saturation, Clock, Subsystem.</p>
       <details><summary>Show the answer</summary><div class="in"><p>See the table above. One sentence each is enough for full marks.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-toworkspace">
@@ -3444,10 +3725,15 @@ e = -0.0003    0.0525    0.0503   20.2667</pre>
     <h3>Using the To Workspace block</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Simulink guide ch 16 + Exercise 4</span> Final 2021 Part 2 Q2 · Final 2022 Q7 · Final 2023 Q3c</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q2</span>Briefly, show how the To Workspace block can be used in the previous question and mention its function.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "store the values on workspace", "show how To Workspace can be used" → To Workspace block + variable name + Array format.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>To Workspace takes a signal out of Simulink and stores it as a MATLAB variable. After the run, an M-file can plot or process it. The time vector is saved as <code>tout</code>.</p>
     </li>
@@ -3468,7 +3754,7 @@ legend('v1', 'v2')</pre>
       <p>A Mux of three signals goes into To Workspace named <code>D</code>. How do you plot the 3rd signal?</p>
       <details><summary>Show the answer</summary><div class="in"><pre class="code">plot(tout, D(:,3))      % all rows, column 3</pre></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
 <p class="part-note">The Simulink exercises not covered by the exam questions, plus one chapter of the Simulink guide.</p>
@@ -3476,55 +3762,79 @@ legend('v1', 'v2')</pre>
 <article class="fam sq" id="sqs-ifelse">
   <div class="fam-top"><h3>Exercise 1: if-else with a Switch block</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink Exercise 1 (guide ch 10)</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Simulink exercises</span></div>
+      <img src="guide-img/sim_ex1.jpg" alt="Switch block with Constant 50 on top, Constant 1 (rain) in the middle with criterion u2 ~= 0, Constant 100 at the bottom, into a Display showing 50" style="margin-top:4px;width:460px">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a Switch block with three inputs and a Display → Switch = if/else on the middle input.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/sim_ex1.jpg" alt="Switch block with Constant 50 on top, Constant 1 (rain) in the middle with criterion u2 ~= 0, Constant 100 at the bottom, into a Display showing 50" style="margin-top:4px;width:460px"></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A Switch is Simulink's <code>if … else</code>: if the middle input meets the criterion, pass the top input; otherwise pass the bottom one.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
       <div class="chain"><span class="blk">Constant 50 (if true)</span><span class="to">→ top</span><span class="blk">Switch: u2 ~= 0</span><span class="to">→</span><span class="blk">Display</span></div>
       <div class="chain"><span class="blk">Constant 1 (rain)</span><span class="to">→ middle;</span><span class="blk">Constant 100 (else)</span><span class="to">→ bottom</span></div>
       <p>Rain = 1 → the Display shows 50. Change rain to 0 → it shows 100. In words: "if it rains, 50; otherwise 100".</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sqs-subsystem">
   <div class="fam-top"><h3>Exercise 2: three branches on one Scope, then a Subsystem</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink Exercise 2 (guide ch 14)</span></div></div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Simulink exercises</span></div>
       <img src="guide-img/sim_ex2.jpg" alt="Sine Wave into Gain 2, Constant 90 into Sign, Step into Sqrt, all three into a 3-input Scope" style="margin-top:4px;width:460px">
-      <blockquote class="exam">Apply this circuit and show the output, then convert it to a subsystem.</blockquote></li>
+      <blockquote class="exam">Apply this circuit and show the output, then convert it to a subsystem.</blockquote>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "convert it to a subsystem" → select the blocks, right-click, Create Subsystem.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Work out each branch on its own, then select the middle blocks and press Ctrl+G (right-click → Create Subsystem) to group them into one block.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
       <ul><li>Branch 1: Sine Wave × Gain 2 → <b>2 sin(t)</b>.</li><li>Branch 2: Constant 90 → Sign → <b>+1</b> (a flat line, because 90 is positive).</li><li>Branch 3: Step → Sqrt → <b>0 before t = 1 s, then √1 = 1</b>.</li></ul>
       <p>Subsystem: select Gain, Sign and Sqrt → Create Subsystem. They become one block with three In ports and three Out ports; the Scope output does not change.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sqs-demux">
   <div class="fam-top"><h3>Exercise 5: Mux/Demux vs Mux/Selector</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink Exercise 5</span></div></div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Simulink exercises</span></div>
       <img src="guide-img/sim_ex5.jpg" alt="(a) four sources into a Mux, a Demux splitting them again to a Scope; (b) Constant, Ramp, Step into a Mux, then a Selector, then a Scope" style="margin-top:4px;width:460px">
-      <blockquote class="exam">Apply the demultiplexer and the selector as shown, then compare the outputs.</blockquote></li>
+      <blockquote class="exam">Apply the demultiplexer and the selector as shown, then compare the outputs.</blockquote>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "demultiplexer" vs "selector" → Demux splits all signals, Selector picks chosen ones.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A Mux bundles signals into one wire. A Demux splits the bundle into <b>all</b> its signals again. A Selector picks <b>only the ones you choose</b>.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
       <div class="chain"><span class="blk">Sine, Step, Constant, Ramp</span><span class="to">→</span><span class="blk">Mux (4)</span><span class="to">→</span><span class="blk">Demux (4)</span><span class="to">→ 4 separate signals →</span><span class="blk">Scope</span></div>
       <div class="chain"><span class="blk">Constant, Ramp, Step</span><span class="to">→</span><span class="blk">Mux (3)</span><span class="to">→</span><span class="blk">Selector: Index = [2]</span><span class="to">→ only the Ramp →</span><span class="blk">Scope</span></div>
       <p>Comparison: Demux gives back every signal; Selector passes only the chosen element(s), set by the index (e.g. [1 3] for the 1st and 3rd).</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sqs-deriv">
   <div class="fam-top"><h3>Differentiate and integrate a sine wave on one Scope</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink guide ch 12</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Simulink exercises</span></div>
+      <blockquote class="exam">Show a sine wave, its derivative and its integral on one Scope.</blockquote>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "derivative and integral of a sine wave on one Scope" → Derivative + Integrator + 3-input Scope.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Show a sine wave, its derivative and its integral on one Scope.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>The Derivative block (du/dt) differentiates; the Integrator (1/s) integrates. A Scope with 3 input ports shows all three.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -3532,7 +3842,7 @@ legend('v1', 'v2')</pre>
       <div class="chain"><span class="blk">Sine Wave</span><span class="to">→</span><span class="blk">Derivative du/dt</span><span class="to">→</span><span class="blk">Scope input 2</span></div>
       <div class="chain"><span class="blk">Sine Wave</span><span class="to">→</span><span class="blk">Integrator 1/s</span><span class="to">→</span><span class="blk">Scope input 3</span></div>
       <p>The Scope shows sin(t), cos(t) (the derivative) and 1 − cos(t) (the integral, starting from 0).</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -3562,12 +3872,17 @@ legend('v1', 'v2')</pre>
     <h3>Logic circuit (XOR / 5-NAND) with inputs from a timing diagram, on one Scope</h3>
     <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Simulink guide ch 11 + Exercise 9 Q2</span> Final 2021 P2 Q3 · Final 2022 Q6 · Final 2023 Q3a</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_22_q6.jpg" alt="Timing diagram of inputs A and B" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2022 Q6 = Final 2023 Q3a</span>Implement the Boolean function (F = A'B + AB') using MATLAB Simulink. Display the timing diagram of inputs A and B as well as the output F <mark>on one oscilloscope, each on a sub-window</mark>. Note that the inputs A and B should be entered as given in the timing diagram. Connect the blocks correctly and write, briefly, your notes to illustrate block parameters.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q3</span>The same with the five 2-input NAND gates circuit of <a href="#q-nand">Lecture 7</a>. "The two inputs can be controlled manually or adjusted initially as given in the timing diagram."</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a logic circuit (XOR / NAND) in Simulink with "inputs controlled manually or from the timing diagram" → one source per input + Logical Operator blocks + one Scope.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Three parts: (1) make signals A and B that look like the timing diagram; (2) the gates; (3) a Scope with 3 inputs. A and B are built from Step blocks: each rising edge is a +Step, each falling edge a −Step.</p>
     </li>
@@ -3600,7 +3915,7 @@ legend('v1', 'v2')</pre>
       <p>How would you make a B that goes up at 3 and down at 6, then up at 8.5 and down at 9?</p>
       <details><summary>Show the answer</summary><div class="in"><p>Four Step blocks with step times 3, 6, 8.5, 9 (initial 0, final 1) into an Add block with signs <code>+-+-</code>.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-sim-fcn">
@@ -3608,11 +3923,16 @@ legend('v1', 'v2')</pre>
     <h3>The same logic with an Fcn block + To Workspace "TruthTable" + M-file plot</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Exercises 3 and 4 + guide ch 13, 16</span> Final 2022 Q7 · Final 2021 P2 Q4</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q7</span>Repeat the previous question <mark>using an Fcn block instead of logic gates</mark> and store the values of A and B and the output F in the workspace with the name <mark>"TruthTable"</mark>. After running the Simulink model, write a simple MATLAB M-file program to plot the timing diagram of A, B and F.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q4</span>How can the Fcn block be used to display the output of the Boolean function F = x(x + y' + z)? (No logic gates allowed.) Inputs and outputs as in the previous question.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "use an Fcn block", "variable named TruthTable", "write an M-file to plot it" → Fcn expression with u(1), u(2) + To Workspace + plot script.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>A Mux joins A and B into one wire; inside the Fcn block they are u(1) and u(2). Type the Boolean formula with them. Then a second Mux joins A, B, F and sends them to both the Scope and To Workspace.</p>
     </li>
@@ -3636,7 +3956,7 @@ subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel(
       <p>Write the Fcn expression for F = xy + xy' + y'z (inputs x, y, z through a Mux).</p>
       <details><summary>Show the answer</summary><div class="in"><pre class="code">(u(1)&amp;&amp;u(2)) || (u(1)&amp;&amp;~u(2)) || (~u(2)&amp;&amp;u(3))</pre></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 </section>
 <section class="lec" id="s3">
@@ -3674,10 +3994,15 @@ subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel(
     <h3>Two sine waves v1, v2 and their sum on two Scopes</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 9 Q1, word for word</span> Final 2021 Part 2 Q1 · the MATLAB version is in <a href="#q-harm">Lecture 3</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q1</span>Two sine waves v1 = v1max sin(t) and v2 = v2max sin(3t) are created and plotted. The sum of the two waves is drawn in another figure with the two waves, to show the resulting odd-harmonic wave shape. Implement this from the blocks shown, connect the blocks correctly and write your notes on the block parameters. The two figures can be displayed on two measurement devices.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "v1 = 100 sin(t)", "v2 with the 3rd harmonic", "two Scopes" in Simulink → Sine Wave blocks + Add + Mux.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Two Sine Wave blocks (frequency 1 and 3 rad/s), an Add block for the sum, and two Scopes: one shows v1 and v2, the other shows v1, v2 and v1+v2. A Mux puts several signals on one Scope.</p>
     </li>
@@ -3699,7 +4024,7 @@ subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel(
       <p>How do you show 100 sin(t) + 30 sin(3t + π/2)?</p>
       <details><summary>Show the answer</summary><div class="in"><p>Sine 2 with Amplitude = 30, Frequency = 3 rad/s, <b>Phase = pi/2</b>. The rest is the same.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-vdp">
@@ -3707,11 +4032,16 @@ subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel(
     <h3>Van der Pol equation y'' + μ(y² − 1)y' + y = 0 with Goto/From</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 8 + Exercise 6</span> Final 2023 Q3c</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2023 · Q3c</span>The following equation represents a second-order differential equation of a control circuit: y'' + μ(y² − 1)y' + y = 0. Implement this equation using MATLAB Simulink. Display on <mark>one scope the three signals y'', y' and y</mark>. Store the values of y on <mark>workspace</mark>. Use <mark>From and Goto</mark> to implement the feedback signal.</blockquote>
       <img src="guide-img/sim_ex8.jpg" alt="Exercise 8 model: two integrators, product blocks for y squared times y dot, gain mu, subtract blocks feeding back" style="margin-top:8px">
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "Van der Pol", "y'' + μ(y² − 1)y' + y = 0", "Goto / From" → write y'' alone on one side, then two Integrators give y' and y.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Step 1: y'' = −μ(y² − 1)y' − y. Two Integrators give y' and y. Build (y² − 1)·y' with two Product blocks and a Subtract, multiply by μ (Gain), and subtract it and y from zero to get y''.</p>
     </li>
@@ -3735,7 +4065,7 @@ subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel(
       <p>How would you change the model for y'' + 3y' + 2y = 0?</p>
       <details><summary>Show the answer</summary><div class="in"><p>y'' = −3y' − 2y. Keep the two Integrators. Replace the product part with Gain 3 on y' and Gain 2 on y, both into the Sum with signs <code>--</code>.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-complex">
@@ -3743,10 +4073,15 @@ subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel(
     <h3>Add two complex currents and give the rms value</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2024</span> Final 2024 Q8 · 5 marks</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2024 · Q8</span>Two complex vector currents are given as i<sub>1</sub> = 10 + j20 and i<sub>2</sub> = 30∠−45°. Implement using MATLAB Simulink a circuit to add the two vectors and give the rms value of the total current.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "two complex currents", "add the two vectors", "rms value" in Simulink → Constant blocks with complex numbers, Add, magnitude, ÷√2.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Put each current in a Constant block as a complex number, add them, take the magnitude, divide by √2 for rms (if they're peak values), and show the result.</p>
     </li>
@@ -3769,7 +4104,7 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>What would i<sub>2</sub> = 30∠−45° be in real + imaginary form?</p>
       <details><summary>Show the answer</summary><div class="in"><p>30·cos(−45°) + j·30·sin(−45°) = 21.21 − j21.21.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
 <p class="part-note">The two worked equations from the Simulink guide. Good warm-ups before Van der Pol.</p>
@@ -3777,30 +4112,42 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
 <article class="fam sq" id="sqs-alg">
   <div class="fam-top"><h3>An algebraic equation: y(t) = 2 sin(t) + 5 sin(2t) − 10</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink guide ch 18</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Simulink exercises</span></div>
+      <blockquote class="exam">Build a model for y(t) = 2 sin(t) + 5 sin(2t) − 10 and show it on a Scope.</blockquote>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> an equation like "y(t) = 2 sin(t) + 5 sin(2t) − 10" to build in Simulink → one block per term, then Add.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Build a model for y(t) = 2 sin(t) + 5 sin(2t) − 10 and show it on a Scope.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>One block per term: two Sine Waves (the amplitude and frequency hold the 2, 5 and the t, 2t), a Constant for the 10, then Add and Subtract.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
       <div class="chain"><span class="blk">Sine: A=2, ω=1</span><span class="blk">Sine: A=5, ω=2</span><span class="to">→</span><span class="blk">Add ++</span><span class="to">→</span><span class="blk">Subtract +− (with Constant 10)</span><span class="to">→</span><span class="blk">Scope</span></div>
       <p>The Scope shows a wave that swings around −10 (between about −16.5 and −3.5).</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sqs-ode1">
   <div class="fam-top"><h3>A first-order differential equation: dy/dt = 4 sin(2t) − 10y</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink guide ch 19</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Simulink exercises</span></div>
+      <blockquote class="exam">Solve dy/dt = 4 sin(2t) − 10y with Simulink and show y(t).</blockquote>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "dy/dt = …" to solve in Simulink → one Integrator whose input is the right-hand side, feed y back.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Solve dy/dt = 4 sin(2t) − 10y with Simulink and show y(t).</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>The <a href="#s3">4-step recipe</a> with only one Integrator: its input is dy/dt, its output is y. Build the right-hand side and feed it back.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
       <div class="chain"><span class="blk">Sine: A=4, ω=2</span><span class="to">→ +</span><span class="blk">Sum +−</span><span class="to">→ dy/dt →</span><span class="blk">Integrator 1/s</span><span class="to">→ y →</span><span class="blk">Scope</span></div>
       <div class="chain"><span class="blk">y</span><span class="to">→</span><span class="blk">Gain 10</span><span class="to">→ − input of the Sum (feedback)</span></div>
       <p>The output settles into a small sine wave (about 0.39 peak): the −10y term keeps y small.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 
@@ -3831,12 +4178,17 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
     <h3>Half-wave SCR rectifier: gate control with a firing angle</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Exercise 9 (a), word for word</span> Final 2023 Q3b · Final 2024 Q9 (with a phase shift)</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/sim_q4_scr.jpg" alt="Half-wave SCR rectifier with gate control; supply and output waveforms with firing angle alpha" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2023 · Q3b</span>A half-wave controlled rectifier supplies a resistor load. The source is a pure sine wave. The thyristor is represented by a <mark>controlled switch</mark>, controlled by a gate control circuit which accepts a <mark>firing angle from 0 to 180</mark> and controls the output voltage. Implement using Simulink the gate control circuit. It accepts a firing angle and gives a control signal to the switch to connect or disconnect the resistor load to the supply.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2024 · Q9</span>The same, but the source is a sine wave <mark>with any shifting angle</mark>, and the input and output voltages must be displayed like the figure. Draw your Simulink model.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "half-wave controlled rectifier", "thyristor", "firing angle from 0 to 180", "gate control circuit" in Simulink → pass the sine only while α ≤ angle ≤ 180°.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>The SCR conducts from α to 180° in every cycle. So: work out the angle of the supply right now (0–360°), and switch the sine through to the load only while α ≤ angle ≤ 180°. Otherwise the load gets 0.</p>
       <img src="guide-img/pl_scr.png" alt="Supply sine, and load voltage that starts at alpha = 60 degrees in each positive half-cycle">
@@ -3859,7 +4211,7 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>What does the output look like for α = 0° and for α = 180°?</p>
       <details><summary>Show the answer</summary><div class="in"><p>α = 0°: an ordinary half-wave rectifier (full positive halves). α = 180°: the SCR never conducts, so vo = 0.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-sim-bridge">
@@ -3867,10 +4219,15 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
     <h3>3-phase full-bridge rectifier in Simulink (no diode blocks)</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 9 Q3, word for word</span> Final 2022 Q8 · the MATLAB version is in <a href="#q-bridge">Lecture 6</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q8</span>The three-phase full-bridge rectifier has a balanced source, sequence a-b-c, peak 100 V. Using Simulink, display v<sub>an</sub>, v<sub>bn</sub>, v<sub>cn</sub> on Scope-1. Find and display the line voltages v<sub>ab</sub>, v<sub>ac</sub>, v<sub>bc</sub>, v<sub>ba</sub>, v<sub>ca</sub>, v<sub>cb</sub> and the output voltage v<sub>o</sub> on Scope-2. With a 200 Ω resistive load, display the current i<sub>D</sub> on Scope-3. Finally, try to display the diode currents i<sub>D1</sub>…i<sub>D6</sub> and the phase-a current i<sub>a</sub>. Calculation not required.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "three-phase full-bridge rectifier" with "Scope-1, Scope-2, Scope-3" and line voltages vab, vbc… in Simulink → "the larger of two" built from Subtract + Switch, used twice.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Same idea as the MATLAB version: v<sub>o</sub> = the largest line voltage at each moment. The block chart has no "max" block, so build "the larger of two" with a Subtract and a Switch, and use it twice.</p>
     </li>
@@ -3895,7 +4252,7 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>Why can we use only the three absolute values |vab|, |vbc|, |vca| instead of all six line voltages?</p>
       <details><summary>Show the answer</summary><div class="in"><p>Because vba = −vab, vcb = −vbc, vac = −vca. The largest of the six is the largest of the three absolute values.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-pid">
@@ -3903,11 +4260,16 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
     <h3>Analyse a given PID feedback model and its output</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 7 (feedback loop) adapted</span> Final 2024 Q7 · 6 marks</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_24_q7.jpg" alt="Model: Step into a subtractor, Gain 20, PID, transfer function 1/(s^2+2s+4), Scope, with feedback from the output to the subtractor; output plot oscillates then settles" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2024 · Q7</span>The figure shows a simple Simulink model with the output shown. (a) Define the used blocks and the function of each. (b) From the output, identify the settings of the input source. (c) What happens if you change the subtractor to an adder? (d) Redraw the model with a modification that allows displaying the input and the output on the scope.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a picture of a finished model plus its output, "define the blocks", "identify the settings of the input", "change the subtractor to an adder" → explain, don't build.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>No building, only reading. Know what each block does, read the Step settings from the graph, know that positive feedback makes a system unstable, and use a Mux to show two signals on one Scope.</p>
     </li>
@@ -3931,7 +4293,7 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>Write the Numerator and Denominator for (23.5s + 3.234)/(70s).</p>
       <details><summary>Show the answer</summary><div class="in"><p>Numerator = [23.5 3.234], Denominator = [70 0]. The 0 is the s⁰ term; don't forget it.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 </section>
 <footer>

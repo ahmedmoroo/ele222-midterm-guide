@@ -150,11 +150,16 @@ n =
     <h3>Vector maths on x = −9 to 12</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 1 Q10, word for word</span> Final 2023 Q1a · Final 2024 Q1 (a–f)</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2023 · Q1a</span>Create a MATLAB M-file to create a vector x from −9 to 12 with an increment of <mark>3</mark>. Then do the following and write the answer of the program (input, disp and fprintf not needed): find x divided by 2; the remainder of x divided by 2; e<sup>x</sup>; ln(x); log10(x); use the sign function to determine which elements are positive.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2024 · Q1</span>The same, but with an increment of <mark>0.2</mark>, and each answer saved in a variable named a, b, c, d, e, f. Parts (g)–(i) add a <code>for</code> loop. That part is in <a href="#q-mult3">Lecture 7</a>.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a list like <i>x = −9, −6, … 12</i> and "find a, b, c, d…" with abs, rem, exp, log, sign → one MATLAB command per letter, no loop.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Make the list with the colon operator, then apply one function per line. Each function works on the whole list at once. "Write the answer" means writing what MATLAB prints.</p>
     </li>
@@ -198,7 +203,7 @@ c = size(x)      % 1 5  (1 row, 5 columns)</pre>
         <p><code>size</code> gives two numbers: rows, then columns.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <!--SHEETS-->

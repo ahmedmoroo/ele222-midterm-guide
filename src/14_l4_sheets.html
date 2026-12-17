@@ -4,9 +4,15 @@
 <article class="fam sq" id="sq4-simple">
   <div class="fam-top"><h3>Three simple functions: x², e<sup>1/x</sup>, sin x</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 4&amp;5 Q1</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 4 &amp; 5</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq4-simple.jpg" alt="Create functions for (a) y = x² (fun4a.m, main4a.m: x = 10, then x = 1:10), (b) y = e1/x (fun4b.m: x = 10, then x = 10:10:100), (c) y = sin(x) (fun4c.m: x = π, then x = 0:0.1π:2π). Each function needs its own main program." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "create a function" for x², eˣ, or a simple formula, "call it from a script" → <code>function y = name(x)</code> in its own file.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Create functions for (a) y = x² (fun4a.m, main4a.m: x = 10, then x = 1:10), (b) y = e<sup>1/x</sup> (fun4b.m: x = 10, then x = 10:10:100), (c) y = sin(x) (fun4c.m: x = π, then x = 0:0.1π:2π). Each function needs its own main program.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Use <code>.^</code> and <code>./</code> inside the function, so the same function works for one number and for a whole vector.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -39,15 +45,21 @@ y2 = 1  4  9  16  25  36  49  64  81  100
 y1 = 1.1052
 y2 = 1.1052  1.0513  1.0339  1.0253  1.0202  1.0168  1.0144  1.0126  1.0112  1.0101
 y1 = 1.2246e-16     (this is 0: sin(pi) with a tiny rounding error)</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq4-series">
   <div class="fam-top"><h3>The sine series as a function: 3, 6, 20 terms vs built-in sin</h3>
     <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 4&amp;5 Q2–5 (also Sheet 7 Q8)</span> solved in Lecture 5</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 4 &amp; 5</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq4-series.jpg" alt="sin x = x − x³/3! + x⁵/5! − x⁷/7! + … = Σ (−1)ⁿ x2n+1/(2n+1)!. Q2: write a function for at least 10 terms (not named &quot;sin&quot;), test with x = π and x = 0:0.1π:2π. Q3: functions with 3, 6 and 20 terms; a main program compares them with the built-in sin and prints &quot;The sin of angle x using 3-terms only = …&quot; for x = π and x = 0:0.25π:2π. Q4, Q5: the same for cos x = Σ (−1)ⁿ x2n/(2n)! and eˣ = Σ xⁿ/n!." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "polynomial of sin / cos / exp", "3-terms, 6-terms, 20-terms", "don't use sin as a function name" → a function with a <code>for</code> loop over the terms.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">sin x = x − x³/3! + x⁵/5! − x⁷/7! + … = Σ (−1)ⁿ x<sup>2n+1</sup>/(2n+1)!. Q2: write a function for at least 10 terms (not named "sin"), test with x = π and x = 0:0.1π:2π. Q3: functions with 3, 6 and 20 terms; a main program compares them with the built-in sin and prints "The sin of angle x using 3-terms only = …" for x = π and x = 0:0.25π:2π. Q4, Q5: the same for cos x = Σ (−1)ⁿ x<sup>2n</sup>/(2n)! and eˣ = Σ xⁿ/n!.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A <code>for</code> loop adds one term per pass. Giving the number of terms N as a second input lets <b>one</b> function do 3, 6, 10 or 20 terms. (The sheet asks for three separate files; this is the same idea with less writing. Both are accepted.)</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -86,5 +98,5 @@ Table =
       <pre class="code">%% Q4, Q5: change only the term line
 y = y + (-1)^n * x.^(2*n) / factorial(2*n);   % cos series  -> cosN(pi,20) = -1.0000
 y = y + x.^n / factorial(n);                   % e^x series  -> expN(1,20)  =  2.7183</pre></li>
-  </ol>
+  </ol></details></div>
 </article>

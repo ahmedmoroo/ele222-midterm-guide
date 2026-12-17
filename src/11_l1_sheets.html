@@ -4,9 +4,15 @@
 <article class="fam sq" id="sq1-basics">
   <div class="fam-top"><h3>Workspace basics, variable names, multiplying vectors</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q1–6</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-basics.jpg" alt="Q3: with A = 10, B = [10,20,30,40,50], C = [10;20;30;40;50], find F1 = A*B, F = A*C, F3 = B*C. Q5: which names are allowed in MATLAB? Test with isvarname, iskeyword and which. Q2, Q4, Q6: change the folder, make an M-file, use diary, save and load." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "type the following expressions", "F = A*B, A*C, B*C", "valid variable names", "diary, save, load" → workspace commands and the rules of multiplying vectors.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Q3: with A = 10, B = [10,20,30,40,50], C = [10;20;30;40;50], find F1 = A*B, F = A*C, F3 = B*C. Q5: which names are allowed in MATLAB? Test with isvarname, iskeyword and which. Q2, Q4, Q6: change the folder, make an M-file, use diary, save and load.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A number times a vector multiplies every element. A row (1×5) times a column (5×1) gives one number: the sum of the products. A name must start with a letter and use only letters, digits and <code>_</code>. Capitals matter, and keywords like <code>if</code> are not allowed.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -38,15 +44,21 @@ F3 =
         <tr><td>z34wAwy?12#</td><td>no</td><td><code>?</code> and <code>#</code></td></tr>
         <tr><td>sin</td><td>yes, but don't</td><td>it hides the sin function</td></tr></table>
       <p>(checked with <code>isvarname</code> in Octave)</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-roots">
   <div class="fam-top"><h3>Square roots of −3 and +3</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q9</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-roots.jpg" alt="Find the square root of both −3 and +3: (a) with sqrt, (b) with nthroot (write your comment), (c) by raising −3 and +3 to the ½ power. How do the results vary?" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "square root of −3" → <code>sqrt</code> of a negative gives an <i>i</i> answer.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Find the square root of both −3 and +3: (a) with sqrt, (b) with nthroot (write your comment), (c) by raising −3 and +3 to the ½ power. How do the results vary?</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>sqrt</code> and <code>^(1/2)</code> give a complex answer for a negative number. <code>nthroot</code> only gives real answers, so an even root of a negative number is an error.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -68,15 +80,21 @@ ans =
 ans =
     1.7321</pre>
       <p>Comment: for +3 all three agree (1.7321). For −3, <code>sqrt</code> and <code>^</code> give 1.7321i, and <code>nthroot</code> refuses.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-trig">
   <div class="fam-top"><h3>Trig: radians, degrees and inverse functions</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q11</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-trig.jpg" alt="(a) sin(2θ) for θ = 3π; (b) cos(θ) for 0 ≤ θ ≤ 2π in steps of 0.2π; (c) sin⁻¹(1); (d) cos⁻¹(x) for −1 ≤ x ≤ 1 in steps of 0.2; (e) cos of 45°: convert to radians and use cos, then use cosd; (f) the angle whose sine is 0.5. Degrees or radians?" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "in degrees" or "inverse" (asin, acos) → <code>sind</code> / <code>asind</code>, or multiply by pi/180.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">(a) sin(2θ) for θ = 3π; (b) cos(θ) for 0 ≤ θ ≤ 2π in steps of 0.2π; (c) sin⁻¹(1); (d) cos⁻¹(x) for −1 ≤ x ≤ 1 in steps of 0.2; (e) cos of 45°: convert to radians and use cos, then use cosd; (f) the angle whose sine is 0.5. Degrees or radians?</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Inverse functions are <code>asin</code>, <code>acos</code> (answers in radians) or <code>asind</code>, <code>acosd</code> (answers in degrees).</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -96,15 +114,21 @@ c = 1.5708               (= 90 degrees)
 d = 3.1416 2.4981 2.2143 1.9823 1.7722 1.5708 1.3694 1.1593 0.9273 0.6435 0
 e1 = 0.7071    e2 = 0.7071
 f1 = 0.5236    (radians)     f2 = 30    (degrees)</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-stats">
   <div class="fam-top"><h3>Matrix statistics: max, mean, median, mode, sort, sortrows</h3>
     <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 1 Q12–16</span> Midterm 2020 Q1 · Midterm 2024/25 Q3</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-stats.jpg" alt="For x = [4 90 85 75; 2 55 65 75; 3 78 82 79; 1 84 92 93]: the maximum of each column and its row; the maximum of each row and its column; the maximum of the whole table; the mean, median and mode of each column and each row; the mean of the whole matrix; sort x, sort descending, sortrows, sortrows by column 3; the size. Q12f: make y with random values 0–100 and find the larger of x and y at each position." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "max, mean, median, mode, sort, sortrows" of a matrix → each works column by column.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">For x = [4 90 85 75; 2 55 65 75; 3 78 82 79; 1 84 92 93]: the maximum of each column and its row; the maximum of each row and its column; the maximum of the whole table; the mean, median and mode of each column and each row; the mean of the whole matrix; sort x, sort descending, sortrows, sortrows by column 3; the size. Q12f: make y with random values 0–100 and find the larger of x and y at each position.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>These functions work <b>down each column</b>. For rows, transpose first with <code>'</code>. For the whole table, apply it twice: <code>max(max(x))</code>.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -147,15 +171,21 @@ sortrows(x) =        sortrows(x,3) =
   4  90  85  75        1  84  92  93
 r = 4    c = 4</pre>
       <div class="note trap"><b>SORT VS SORTROWS</b><code>sort</code> sorts each column separately, so rows get mixed up. <code>sortrows</code> keeps each row together.</div></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-rand">
   <div class="fam-top"><h3>Random numbers: rand vs randn</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q17</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-rand.jpg" alt="Create 3×3 and 100×5 matrices of evenly distributed and of normally distributed random numbers. For each 100×5 matrix find the max, standard deviation, variance and mean of each column. Explain why the results differ." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "random numbers", "uniform" vs "normal (Gaussian)" → <code>rand</code> vs <code>randn</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Create 3×3 and 100×5 matrices of evenly distributed and of normally distributed random numbers. For each 100×5 matrix find the max, standard deviation, variance and mean of each column. Explain why the results differ.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>rand</code>: evenly spread between 0 and 1 (mean about 0.5). <code>randn</code>: normal (bell curve) with mean 0 and standard deviation 1; it can be negative or above 1.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -166,15 +196,21 @@ B = randn(100,5);
 max(A), std(A), var(A), mean(A)
 max(B), std(B), var(B), mean(B)</pre>
       <p>The numbers change every run. In one Octave run the column means were about 0.46–0.55 for rand and −0.37–0.05 for randn, and the standard deviations about 0.29 and 1.0. Explanation: rand is spread evenly between 0 and 1 (mean 0.5, std 0.29); randn is a bell curve around 0 (mean 0, std 1).</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq1-complex">
   <div class="fam-top"><h3>Complex numbers: abs, angle, conj, transpose</h3>
     <div class="meta"><span class="pill warm">midterm 2025</span><span class="pill src">Sheet 1 Q18</span> Midterm 16-11-2025 Q1</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 1</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq1-complex.jpg" alt="(a) Create A = 1 + i, B = 2 − 3i, C = 8 + 2i. (b) Create D with real parts 2, 4, 6 and imaginary parts −3, 8, −16. (c) Find the magnitudes. (d) Find the angles. (e) The conjugate of D. (f) Use the transpose operator for the conjugate of D. (g) Multiply A by its conjugate and take the square root. Compare with abs(A)." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "magnitude, angle, conjugate, transpose" of a complex number → <code>abs</code>, <code>angle</code>, <code>conj</code>, <code>.'</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">(a) Create A = 1 + i, B = 2 − 3i, C = 8 + 2i. (b) Create D with real parts 2, 4, 6 and imaginary parts −3, 8, −16. (c) Find the magnitudes. (d) Find the angles. (e) The conjugate of D. (f) Use the transpose operator for the conjugate of D. (g) Multiply A by its conjugate and take the square root. Compare with abs(A).</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p><code>complex(re, im)</code> builds complex numbers from two lists. The apostrophe <code>'</code> both transposes and conjugates (flips the sign of the imaginary part).</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -199,5 +235,5 @@ Dt =
    6.0000 +16.0000i
 G = 1.4142</pre>
       <p>(g): A × conj(A) = |A|², so its square root equals abs(A) = 1.4142.</p></li>
-  </ol>
+  </ol></details></div>
 </article>

@@ -102,6 +102,23 @@ pre{max-width:100%}
 .trap{background:var(--trap-bg);color:#5a3000}
 .trap b{color:var(--trap)}
 
+/* exam paper */
+.paper-wrap{padding:16px 20px 4px;background:#e9ecef}
+.paper{background:#fff;color:#111;border:1px solid #b9bfc6;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:14px 18px 16px;font:16px/1.55 "Times New Roman",Times,Georgia,serif}
+.paper-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1.5px solid #111;padding-bottom:5px;margin-bottom:10px;font-size:13px}
+.paper img{border:none;border-radius:0;display:block;margin:8px auto 0}
+.paper img.sheetq{width:100%;max-width:640px;margin:0 auto}
+.paper blockquote.exam{background:none;border:none;padding:0;margin:8px 0 0;font-size:16px;font-family:inherit}
+.paper blockquote.exam .yr{display:block;font-size:15px;font-weight:700;color:#111;margin-bottom:2px}
+.paper mark{background:none;color:inherit;border-bottom:2px solid #e0a800}
+.paper p{margin:6px 0 0}
+.recog{margin:12px 0 0;padding:9px 12px;background:#fff8e6;border:1px solid #efd9a3;border-radius:8px;font-size:15px}
+.recog b{color:#8a5a00}
+.tryfirst{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.paper-wrap + .reveal-wrap{padding:4px 20px 16px;background:#e9ecef}
+details.reveal{margin:12px 0 0;background:#fff;border:2px solid var(--accent);border-radius:10px}
+details.reveal > summary{padding:10px 14px;font-size:15px}
+details.reveal > ol.steps{border-top:1px solid var(--line)}
 /* details */
 details{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#fbfcfd}
 details > summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:14px;color:var(--accent);list-style:none}
@@ -148,6 +165,7 @@ pre.code{padding-right:64px}
 footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
 
 @media (max-width:620px){
+  .paper-wrap,.paper-wrap + .reveal-wrap{padding-left:8px;padding-right:8px} .paper{padding:10px 10px 12px;font-size:15px}
   .row{grid-template-columns:1fr}
   .row > .k{padding-top:6px}
   .words dl{grid-template-columns:1fr}
@@ -155,7 +173,7 @@ footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
   .steps > li,.fam-top,.block{padding-left:14px;padding-right:14px}
   pre{font-size:12.5px}
 }
-@media print{.bar,.done-row,.copy{display:none} details{border:none} details > .in{display:block}}
+@media print{.bar,.done-row,.copy,.tryfirst{display:none} .paper-wrap{background:none} details{border:none} details > .in{display:block}}
 </style>
 </head>
 <body>

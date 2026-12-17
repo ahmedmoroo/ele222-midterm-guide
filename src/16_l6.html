@@ -103,10 +103,15 @@ end</pre></div>
     <h3>Truth table of F = xy + xy' + y'z with input checking + flowchart</h3>
     <div class="meta"><span class="pill hot">truth tables: 4 of 4 finals</span><span class="pill src">Sheet 6 Q8 (+ Q2 input check), word for word</span> Final 2022 Q3 · Midterm 2025 Q4 · the 5-NAND version is in <a href="#q-nand">Lecture 7</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q3</span>For the following Boolean function write a MATLAB M-file program to display the complete truth table of the function. The output should be computed as given in the Boolean function. The three inputs x, y and z should be entered by the user and should be <mark>either 1 or 0, otherwise the program breaked</mark>. <mark>Draw the flowchart.</mark> &nbsp; F = xy + xy' + y'z</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "F = xy + xy' + …", "truth table", "if the user enters a value other than 0 or 1 → warning", "flowchart" → <code>input</code> + <code>while</code> check + logic operators.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Three jobs: (1) read x, y, z and check each one is 1 or 0 (one second chance, then stop); (2) compute F for the entered values; (3) print all 8 rows of the truth table. For the table, list all 8 combinations as columns and compute F for all of them in one line.</p>
     </li>
@@ -205,7 +210,7 @@ Not allowed value, the program should be breaked</pre>
         <p>F2 is the same as x. If x = 1 the bracket is already 1; if x = 0 the AND gives 0. The function simplifies to F = x.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-pf">
@@ -213,12 +218,17 @@ Not allowed value, the program should be breaked</pre>
     <h3>Power factor detector: UPF, leading or lagging from v(t) and i(t)</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">New in 2023, repeated in 2024</span> Final 2023 Q1b–d · Final 2024 Q6</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_23_q1b.jpg" alt="Three cases: current in phase, current leads by theta, current lags by theta" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2023 · Q1b</span>Write a MATLAB M-file to accept any two vectors of random values of V and I with time (for example t = 0:pi/10<sup>6</sup>:4*pi, V = 10*sin(t) and I = 5*sin(t ± θ)), which are accepted from a <mark>user defined function</mark> M-file named Q1b_VI_values_with_time.m. Then the main program can identify the angle between voltage and current and the case (UPF, Leads, Lags). The three cases are entered using <mark>switch-case</mark> (case 1 for UPF, case 2 for Leads, case 3 for Lags). The user selects the case when the main program asks. Use input and fprintf.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2023 · Q1c and Q1d</span>(c) If the voltage is measured from a practical circuit of <mark>unknown frequency</mark> (a pure sine wave), add the commands to identify and print the supply frequency. (d) Now the voltage is <mark>distorted</mark> (like 10 sin ωt − 4 sin 2ωt − 3 sin 4ωt). How can its frequency be measured? Add the needed commands.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "two vectors V and I with time", "identify the angle between voltage and current", "UPF, Leads, Lags" → find the phase angle, then <code>if / elseif / else</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Look at the first cycle and find where V reaches its peak and where I reaches its peak. The time difference between the two peaks is the phase shift θ. If I peaks <b>earlier</b>, the current leads; if later, it lags; if at the same moment, UPF. You must <b>not</b> use the θ that made the data. The program has to measure it.</p>
       <img src="guide-img/pl_pf.png" alt="V and I in phase, I leading (peaks first), I lagging (peaks later)">
@@ -308,7 +318,7 @@ Phase shift = 45.00 degree,  PF = 0.707 lagging</pre>
         <p>The current peaks later, so t(b) &gt; t(a) and theta is negative (−45, checked in Octave). The <code>else</code> branch runs.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-diode">
@@ -316,11 +326,16 @@ Phase shift = 45.00 degree,  PF = 0.707 lagging</pre>
     <h3>Practical half-wave rectifier (0.7 V diode) using find, no loops</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2022</span> Final 2022 Q5</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_22_q5.jpg" alt="Half-wave rectifier: one diode in series with load R; input vi = Vm sin wt" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2022 · Q5</span>A simple uncontrolled half-wave rectifier. The diode is an open circuit in reverse bias and a closed circuit with a <mark>series battery of 0.7 V</mark> in forward bias. Write a MATLAB M-file to draw the input voltage, output voltage and load current for 4 cycles (calculation not required). Use subplot to show the three waveforms in the same figure. If needed assume any data. <mark>Solve using find, repetition loops not allowed.</mark></blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "half-wave rectifier", "practical diode 0.7 V", "without loops" or "use find" → <code>find(v > 0.7)</code> on a time vector.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>The diode conducts only when vi is above 0.7 V. Then vo = vi − 0.7. Otherwise vo = 0. Start with vo all zeros, use <code>find</code> to get the points where vi &gt; 0.7, and fill only those.</p>
     </li>
@@ -354,7 +369,7 @@ k  = find(abs(vi) > 0.7);              % conducts on both halves
 vo(k) = abs(vi(k)) - 0.7;              % output is always positive</pre>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-bridge">
@@ -362,11 +377,16 @@ vo(k) = abs(vi(k)) - 0.7;              % output is always positive</pre>
     <h3>3-phase full-bridge rectifier waveforms (MATLAB)</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2021, later solved in Lecture 7</span> Final 2021 Q6 · the Simulink version is in <a href="#q-sim-bridge">Simulink 4</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/sim_q3_rect3.jpg" alt="3-phase bridge of six diodes D1 to D6 feeding a load, with source and output waveforms" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2021 · Q6</span>The three-phase full-bridge rectifier has a balanced three-phase source with phase sequence a-b-c; source and diodes are ideal. Write a MATLAB M-file to draw the input voltage, output voltage and the current of phase a (<mark>calculation not required</mark>). Use subplot to display the three figures in the same window. One complete cycle is enough. If needed assume any data.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "three-phase full-bridge rectifier", "draw the input voltage, output voltage and the current of phase a", "subplot", "calculation not required" → vo = the biggest line voltage at each moment.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>At every moment, the bridge connects the load to the <b>largest line-to-line voltage</b>. So vo = the biggest of |vab|, |vbc|, |vca|. Phase a's current: when phase a is the highest phase, its top diode (D1) carries +io; when it is the lowest phase, its bottom diode (D4) carries −io; otherwise zero.</p>
     </li>
@@ -404,7 +424,7 @@ subplot(3,1,3), plot(wt,ia), grid on, title('Current of phase a'), xlabel('wt (r
         <p>Peak ia = 173.2/20 = 8.66 A. vo has <b>6 ripples</b> per cycle (one per line-voltage peak), which is why it's called a six-pulse rectifier.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <!--SHEETS-->

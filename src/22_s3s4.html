@@ -33,10 +33,15 @@
     <h3>Two sine waves v1, v2 and their sum on two Scopes</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 9 Q1, word for word</span> Final 2021 Part 2 Q1 · the MATLAB version is in <a href="#q-harm">Lecture 3</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q1</span>Two sine waves v1 = v1max sin(t) and v2 = v2max sin(3t) are created and plotted. The sum of the two waves is drawn in another figure with the two waves, to show the resulting odd-harmonic wave shape. Implement this from the blocks shown, connect the blocks correctly and write your notes on the block parameters. The two figures can be displayed on two measurement devices.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "v1 = 100 sin(t)", "v2 with the 3rd harmonic", "two Scopes" in Simulink → Sine Wave blocks + Add + Mux.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Two Sine Wave blocks (frequency 1 and 3 rad/s), an Add block for the sum, and two Scopes: one shows v1 and v2, the other shows v1, v2 and v1+v2. A Mux puts several signals on one Scope.</p>
     </li>
@@ -58,7 +63,7 @@
       <p>How do you show 100 sin(t) + 30 sin(3t + π/2)?</p>
       <details><summary>Show the answer</summary><div class="in"><p>Sine 2 with Amplitude = 30, Frequency = 3 rad/s, <b>Phase = pi/2</b>. The rest is the same.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-vdp">
@@ -66,11 +71,16 @@
     <h3>Van der Pol equation y'' + μ(y² − 1)y' + y = 0 with Goto/From</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 8 + Exercise 6</span> Final 2023 Q3c</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2023 · Q3c</span>The following equation represents a second-order differential equation of a control circuit: y'' + μ(y² − 1)y' + y = 0. Implement this equation using MATLAB Simulink. Display on <mark>one scope the three signals y'', y' and y</mark>. Store the values of y on <mark>workspace</mark>. Use <mark>From and Goto</mark> to implement the feedback signal.</blockquote>
       <img src="guide-img/sim_ex8.jpg" alt="Exercise 8 model: two integrators, product blocks for y squared times y dot, gain mu, subtract blocks feeding back" style="margin-top:8px">
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "Van der Pol", "y'' + μ(y² − 1)y' + y = 0", "Goto / From" → write y'' alone on one side, then two Integrators give y' and y.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Step 1: y'' = −μ(y² − 1)y' − y. Two Integrators give y' and y. Build (y² − 1)·y' with two Product blocks and a Subtract, multiply by μ (Gain), and subtract it and y from zero to get y''.</p>
     </li>
@@ -94,7 +104,7 @@
       <p>How would you change the model for y'' + 3y' + 2y = 0?</p>
       <details><summary>Show the answer</summary><div class="in"><p>y'' = −3y' − 2y. Keep the two Integrators. Replace the product part with Gain 3 on y' and Gain 2 on y, both into the Sum with signs <code>--</code>.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-complex">
@@ -102,10 +112,15 @@
     <h3>Add two complex currents and give the rms value</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2024</span> Final 2024 Q8 · 5 marks</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2024 · Q8</span>Two complex vector currents are given as i<sub>1</sub> = 10 + j20 and i<sub>2</sub> = 30∠−45°. Implement using MATLAB Simulink a circuit to add the two vectors and give the rms value of the total current.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "two complex currents", "add the two vectors", "rms value" in Simulink → Constant blocks with complex numbers, Add, magnitude, ÷√2.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Put each current in a Constant block as a complex number, add them, take the magnitude, divide by √2 for rms (if they're peak values), and show the result.</p>
     </li>
@@ -128,7 +143,7 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>What would i<sub>2</sub> = 30∠−45° be in real + imaginary form?</p>
       <details><summary>Show the answer</summary><div class="in"><p>30·cos(−45°) + j·30·sin(−45°) = 21.21 − j21.21.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <!--SHEETS-->
 
@@ -159,12 +174,17 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
     <h3>Half-wave SCR rectifier: gate control with a firing angle</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Exercise 9 (a), word for word</span> Final 2023 Q3b · Final 2024 Q9 (with a phase shift)</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/sim_q4_scr.jpg" alt="Half-wave SCR rectifier with gate control; supply and output waveforms with firing angle alpha" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2023 · Q3b</span>A half-wave controlled rectifier supplies a resistor load. The source is a pure sine wave. The thyristor is represented by a <mark>controlled switch</mark>, controlled by a gate control circuit which accepts a <mark>firing angle from 0 to 180</mark> and controls the output voltage. Implement using Simulink the gate control circuit. It accepts a firing angle and gives a control signal to the switch to connect or disconnect the resistor load to the supply.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2024 · Q9</span>The same, but the source is a sine wave <mark>with any shifting angle</mark>, and the input and output voltages must be displayed like the figure. Draw your Simulink model.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "half-wave controlled rectifier", "thyristor", "firing angle from 0 to 180", "gate control circuit" in Simulink → pass the sine only while α ≤ angle ≤ 180°.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>The SCR conducts from α to 180° in every cycle. So: work out the angle of the supply right now (0–360°), and switch the sine through to the load only while α ≤ angle ≤ 180°. Otherwise the load gets 0.</p>
       <img src="guide-img/pl_scr.png" alt="Supply sine, and load voltage that starts at alpha = 60 degrees in each positive half-cycle">
@@ -187,7 +207,7 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>What does the output look like for α = 0° and for α = 180°?</p>
       <details><summary>Show the answer</summary><div class="in"><p>α = 0°: an ordinary half-wave rectifier (full positive halves). α = 180°: the SCR never conducts, so vo = 0.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-sim-bridge">
@@ -195,10 +215,15 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
     <h3>3-phase full-bridge rectifier in Simulink (no diode blocks)</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 9 Q3, word for word</span> Final 2022 Q8 · the MATLAB version is in <a href="#q-bridge">Lecture 6</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q8</span>The three-phase full-bridge rectifier has a balanced source, sequence a-b-c, peak 100 V. Using Simulink, display v<sub>an</sub>, v<sub>bn</sub>, v<sub>cn</sub> on Scope-1. Find and display the line voltages v<sub>ab</sub>, v<sub>ac</sub>, v<sub>bc</sub>, v<sub>ba</sub>, v<sub>ca</sub>, v<sub>cb</sub> and the output voltage v<sub>o</sub> on Scope-2. With a 200 Ω resistive load, display the current i<sub>D</sub> on Scope-3. Finally, try to display the diode currents i<sub>D1</sub>…i<sub>D6</sub> and the phase-a current i<sub>a</sub>. Calculation not required.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "three-phase full-bridge rectifier" with "Scope-1, Scope-2, Scope-3" and line voltages vab, vbc… in Simulink → "the larger of two" built from Subtract + Switch, used twice.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Same idea as the MATLAB version: v<sub>o</sub> = the largest line voltage at each moment. The block chart has no "max" block, so build "the larger of two" with a Subtract and a Switch, and use it twice.</p>
     </li>
@@ -223,7 +248,7 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>Why can we use only the three absolute values |vab|, |vbc|, |vca| instead of all six line voltages?</p>
       <details><summary>Show the answer</summary><div class="in"><p>Because vba = −vab, vcb = −vbc, vac = −vca. The largest of the six is the largest of the three absolute values.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-pid">
@@ -231,11 +256,16 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
     <h3>Analyse a given PID feedback model and its output</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 7 (feedback loop) adapted</span> Final 2024 Q7 · 6 marks</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_24_q7.jpg" alt="Model: Step into a subtractor, Gain 20, PID, transfer function 1/(s^2+2s+4), Scope, with feedback from the output to the subtractor; output plot oscillates then settles" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2024 · Q7</span>The figure shows a simple Simulink model with the output shown. (a) Define the used blocks and the function of each. (b) From the output, identify the settings of the input source. (c) What happens if you change the subtractor to an adder? (d) Redraw the model with a modification that allows displaying the input and the output on the scope.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a picture of a finished model plus its output, "define the blocks", "identify the settings of the input", "change the subtractor to an adder" → explain, don't build.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>No building, only reading. Know what each block does, read the Step settings from the graph, know that positive feedback makes a system unstable, and use a Mux to show two signals on one Scope.</p>
     </li>
@@ -259,6 +289,6 @@ I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
       <p>Write the Numerator and Denominator for (23.5s + 3.234)/(70s).</p>
       <details><summary>Show the answer</summary><div class="in"><p>Numerator = [23.5 3.234], Denominator = [70 0]. The 0 is the s⁰ term; don't forget it.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 </section>

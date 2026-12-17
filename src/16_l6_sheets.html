@@ -4,10 +4,15 @@
 <article class="fam sq" id="sq6-gates">
   <div class="fam-top"><h3>Logic gates with input checking: AND, OR, XOR (2 and 4 inputs)</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q2–7</span> Q2 solved in Lecture 6</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-gates.jpg" alt="Q2: a two-input AND gate; inputs a and b entered by the user, 1 or 0. A wrong value gives the warning &quot;Not allowed value, please re-enter a correct value of a/b (1 or 0)&quot; and one more try; wrong again → &quot;Not allowed value the program should be breaked&quot;. Q3–Q7: the same for a 4-input AND, 2- and 4-input OR, 2- and 4-input XOR, each with a flowchart. (Don&#x27;t use the built-in logic commands in Q2.)" loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "AND, OR, XOR with 2 / 4 inputs", "warning if the input is not 0 or 1" → <code>input</code>, <code>&amp;</code> <code>|</code> <code>xor</code>, <code>if</code> checks.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/c14.jpg" alt="Sheet 6 Q2 with the three sample outputs" style="margin-top:4px">
-      <blockquote class="exam">Q2: a two-input AND gate; inputs a and b entered by the user, 1 or 0. A wrong value gives the warning "Not allowed value, please re-enter a correct value of a/b (1 or 0)" and one more try; wrong again → "Not allowed value the program should be breaked". Q3–Q7: the same for a 4-input AND, 2- and 4-input OR, 2- and 4-input XOR, each with a flowchart. (Don't use the built-in logic commands in Q2.)</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Copy the checking block once per input. Q2 must use <code>if</code> to decide the output (no <code>&amp;</code> command). The other questions change only the output line.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -43,16 +48,21 @@ F = xor(a,b)                    % Q6: 2-input XOR
 F = xor(xor(a,b), xor(c,d))     % Q7: 4-input XOR (1 when an odd number of inputs are 1)</pre>
       <pre class="out">with a=1, b=1, c=0, d=1:   AND4 = 0   OR2 = 1   OR4 = 1   XOR2 = 0   XOR4 = 1</pre>
       <p>Flowchart: Start → input a → is a 1 or 0? (no → warning, input again → still no → "breaked", End) → same for b (c, d) → calculate F → print F → End.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq6-decoder">
   <div class="fam-top"><h3>3×8 decoder, with and without an enable input</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q9, Q10</span> Q9 solved in Lecture 6</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-decoder.jpg" alt="Q9: a decoder turns a 3-bit input (a, b, c) into 8 outputs D0…D7; only one output is 1. Read a, b, c (with the warning messages of Q2), print D0 = …, D7 = …, and display the full truth table. Q10: add an enable E. If E = 0 every output is 0; if E = 1 the decoder works. All inputs must be 0 or 1, otherwise end the program." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "3×8 decoder", "enable input" → 8 output lines from 3 inputs, <code>if</code> or indexing.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s6q9.jpg" alt="Sheet 6 Q9 with the 3-to-8 decoder truth table" style="margin-top:4px">
-      <blockquote class="exam">Q9: a decoder turns a 3-bit input (a, b, c) into 8 outputs D0…D7; only one output is 1. Read a, b, c (with the warning messages of Q2), print D0 = …, D7 = …, and display the full truth table. Q10: add an enable E. If E = 0 every output is 0; if E = 1 the decoder works. All inputs must be 0 or 1, otherwise end the program.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Each output is 1 for exactly one combination: D5 = a·b'·c (101 in binary = 5). Write all 8 with <code>&amp;</code> and <code>~</code>. The enable just joins every line with <code>E &amp;</code>.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer (Q10, with enable)</div>
@@ -87,16 +97,21 @@ Truth table of 3x8 decoder (E = 1)
   1  1  1  1  ||  0  0  0  0  0  0  0  1
 When E = 0 every output is 0.</pre>
       <p>For Q9 (no enable), delete <code>E&amp;</code> from the eight lines and the E input.</p></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq6-gas">
   <div class="fam-top"><h3>Flowchart to code: gasoline cost with if/else, switch and menu</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q11, Q12</span> Q11 solved in Lecture 6</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-gas.jpg" alt="Implement the flowchart (cost in dollars at $2.89 per gallon) using (a) if/else/end and (b) switch/case. Q12: use the menu function instead." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a given flowchart about gasoline / cost and "write the code using if-else, switch and menu" → the same logic three ways.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s6q11.jpg" alt="Sheet 6 Q11 flowchart: input gallons or liters, switch sets the factor, cost = volume x factor x rate" style="margin-top:4px">
-      <blockquote class="exam">Implement the flowchart (cost in dollars at $2.89 per gallon) using (a) if/else/end and (b) switch/case. Q12: use the menu function instead.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>Read a word with <code>input(…, 's')</code>. To compare words in <code>if</code>, use <code>strcmp(a, b)</code> (1 if they're the same text); <code>switch</code> compares words by itself. <code>menu</code> shows buttons and returns the number of the one clicked.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -139,15 +154,21 @@ The cost is $7.63
 
 Enter gallons or liters: petrol
 Not available</pre></li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam sq" id="sq6-chooser">
   <div class="fam-top"><h3>Choose a gate by name: AND, NAND, OR, NOR, XOR, XNOR</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q13, Q14</span></div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 6</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq6-chooser.jpg" alt="Ask the user for the gate name, then for a and b (1 or 0, with warnings). Show the output as in the sample. If the gate is not in the list, show &quot;Non of the specified gate is selected&quot;. Draw the flowchart. Q14: use the menu function." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "the program asks the user to input the logic gate" by name, "Non of the specified gate is selected", "Menu function" → <code>switch</code> on a string, then <code>menu</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <blockquote class="exam">Ask the user for the gate name, then for a and b (1 or 0, with warnings). Show the output as in the sample. If the gate is not in the list, show "Non of the specified gate is selected". Draw the flowchart. Q14: use the menu function.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>A <code>switch</code> on the gate name, one <code>case</code> per gate, <code>otherwise</code> for a wrong name.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -181,5 +202,5 @@ a   b   Gate   F
 Enter the name of the logic circuit nad
 ...
 Non of the specified gate is selected</pre></li>
-  </ol>
+  </ol></details></div>
 </article>

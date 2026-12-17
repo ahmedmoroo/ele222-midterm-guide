@@ -76,11 +76,16 @@ fprintf('%4.0f %7.2f\n', Table')</pre></div>
     <h3>3-phase circuit: frequency sweep 25–250 Hz, table and powers</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 2 Q13 + new parts, solved in Lecture 5</span> Final 2022 Q4(b, c) · Final 2023 Q2a(ii, iii) · part (a) is in <a href="#q-3ph">Lecture 2</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q4 (b) and (c)</span>(b) If the supply frequency f changes from 25 to 250 Hz in a step of 1 Hz, find using matrix representation the equivalent line impedance ZaA and load impedance ZAN over the frequency range. Then <mark>using for</mark> calculate I<sub>bB</sub> and V<sub>AN</sub> for each frequency. Put f, I<sub>bB</sub> and V<sub>AN</sub> in a table and print it using disp and fprintf. (c) Repeat (b) <mark>without repetition</mark> (only matrix representation). Also calculate the total load power, total power losses in the transmission and total power generated at each frequency.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2023 · Q2a (iii)</span>Plot the current I<sub>bB</sub> with frequency and the power losses with frequency on the same figure, <mark>each with its suitable scale</mark>. Add x and y labels and a title.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> the 3-phase circuit again, but "frequency varies from 25 to 250 Hz", "table" and "powers" → the 3-phase mesh inside a frequency loop.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Part (a) solved the circuit at one frequency. Now repeat it for 226 frequencies. With a <code>for</code> loop you solve the 2×2 matrix once per frequency. "Without repetition" uses a shortcut: the circuit is balanced, so one phase is enough, I<sub>aA</sub> = V<sub>an</sub>/(Z<sub>aA</sub>+Z<sub>AN</sub>), and <code>./</code> does all frequencies at once. "Each with its suitable scale" means two y-axes: <code>plotyy</code>.</p>
     </li>
@@ -152,7 +157,7 @@ fprintf('Largest |IbB| = %.4f A at f = %d Hz\n', Imax, f(k))</pre>
         <p>As f goes up, jωL grows, so the current falls. The largest current is at the lowest frequency.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <!--SHEETS-->
 

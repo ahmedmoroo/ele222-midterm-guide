@@ -4,10 +4,15 @@
 <article class="fam sq" id="sq5-flow">
   <div class="fam-top"><h3>Power flow between two buses (function + fprintf)</h3>
     <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 4&amp;5 Q6</span> solved in Lecture 5</div></div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Sheet 4 &amp; 5</span></div>
+      <img class="sheetq" src="guide-img/sheet/sq5-flow.jpg" alt="Pij = (|Vi|/|Zij|)[|Vi|cos θij − |Vj|cos(δj − δi − θij)], Qij = (|Vi|/|Zij|)[|Vi|sin θij + |Vj|sin(δj − δi − θij)]. Write fun4Q6.m and main4Q6.m for: (a) V1 = 1∠0, V2 = 1∠0; (b) V1 = 1∠90°, V2 = 1∠0; (c) V1 = 1∠0, V2 = 1∠90°; (d) V1 = 1∠0, V2 = 1.1∠−10°; all with Z12 = 0.05 + j0.4. Print the results and write your observations." loading="lazy">
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "power flow between two buses" with V1, V2, the angle δ and the reactance X → a function that returns P and Q, printed with <code>fprintf</code>.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
   <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>The question</div>
-      <img src="guide-img/n_s45q6.jpg" alt="Sheet 4&5 Q6: two-bus system with the Pij and Qij formulas and four cases" style="margin-top:4px">
-      <blockquote class="exam">P<sub>ij</sub> = (|V<sub>i</sub>|/|Z<sub>ij</sub>|)[|V<sub>i</sub>|cos θ<sub>ij</sub> − |V<sub>j</sub>|cos(δ<sub>j</sub> − δ<sub>i</sub> − θ<sub>ij</sub>)], Q<sub>ij</sub> = (|V<sub>i</sub>|/|Z<sub>ij</sub>|)[|V<sub>i</sub>|sin θ<sub>ij</sub> + |V<sub>j</sub>|sin(δ<sub>j</sub> − δ<sub>i</sub> − θ<sub>ij</sub>)]. Write fun4Q6.m and main4Q6.m for: (a) V1 = 1∠0, V2 = 1∠0; (b) V1 = 1∠90°, V2 = 1∠0; (c) V1 = 1∠0, V2 = 1∠90°; (d) V1 = 1∠0, V2 = 1.1∠−10°; all with Z12 = 0.05 + j0.4. Print the results and write your observations.</blockquote></li>
     <li><div class="st"><span class="sn">2</span>The idea</div>
       <p>One function holds the two formulas. The main program lists the four cases, calls it four times, and prints each with fprintf. θ<sub>ij</sub> is the angle of Z<sub>12</sub>; angles go into cos/sin in radians.</p></li>
     <li><div class="st"><span class="sn">3</span>The answer</div>
@@ -33,5 +38,5 @@ case b: P12 =   2.7692   Q12 =   2.1538
 case c: P12 =  -2.1538   Q12 =   2.7692
 case d: P12 =   0.4446   Q12 =  -0.2638</pre>
       <div class="note tip"><b>OBSERVATIONS</b>(a) Equal voltages and angles: no power flows. (b) Bus 1 leads: active power flows 1 → 2. (c) Bus 2 leads: P12 is negative, so power flows 2 → 1. Active power follows the <b>angle</b> difference; reactive power follows the <b>voltage size</b> difference (d: V2 bigger, so Q12 is negative).</div></li>
-  </ol>
+  </ol></details></div>
 </article>

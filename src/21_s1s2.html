@@ -38,10 +38,15 @@
     <h3>The function of each block in one sentence</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Block chart (Exercise 9)</span> Final 2021 Part 2 Q5 · also part of Final 2024 Q7(a)</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q5</span>In one sentence (Arabic or English), mention the function of the following blocks: Stop Simulation; Terminator; XY Graph; Saturation; Goto; In1; Clock; Mux; Gain; Complex to Real-Imag; Subsystem.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "state the function of each block" with block pictures → one sentence per block (Scope, Mux, Gain, Integrator…).</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Learn one short sentence per block. The table covers every block on the printed chart.</p>
     </li>
@@ -92,7 +97,7 @@
       <p>Cover the right column and say the sentence for: Mux, Goto, Saturation, Clock, Subsystem.</p>
       <details><summary>Show the answer</summary><div class="in"><p>See the table above. One sentence each is enough for full marks.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-toworkspace">
@@ -100,10 +105,15 @@
     <h3>Using the To Workspace block</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Simulink guide ch 16 + Exercise 4</span> Final 2021 Part 2 Q2 · Final 2022 Q7 · Final 2023 Q3c</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q2</span>Briefly, show how the To Workspace block can be used in the previous question and mention its function.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "store the values on workspace", "show how To Workspace can be used" → To Workspace block + variable name + Array format.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>To Workspace takes a signal out of Simulink and stores it as a MATLAB variable. After the run, an M-file can plot or process it. The time vector is saved as <code>tout</code>.</p>
     </li>
@@ -124,7 +134,7 @@ legend('v1', 'v2')</pre>
       <p>A Mux of three signals goes into To Workspace named <code>D</code>. How do you plot the 3rd signal?</p>
       <details><summary>Show the answer</summary><div class="in"><pre class="code">plot(tout, D(:,3))      % all rows, column 3</pre></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <!--SHEETS-->
 
@@ -154,12 +164,17 @@ legend('v1', 'v2')</pre>
     <h3>Logic circuit (XOR / 5-NAND) with inputs from a timing diagram, on one Scope</h3>
     <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Simulink guide ch 11 + Exercise 9 Q2</span> Final 2021 P2 Q3 · Final 2022 Q6 · Final 2023 Q3a</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_22_q6.jpg" alt="Timing diagram of inputs A and B" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2022 Q6 = Final 2023 Q3a</span>Implement the Boolean function (F = A'B + AB') using MATLAB Simulink. Display the timing diagram of inputs A and B as well as the output F <mark>on one oscilloscope, each on a sub-window</mark>. Note that the inputs A and B should be entered as given in the timing diagram. Connect the blocks correctly and write, briefly, your notes to illustrate block parameters.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q3</span>The same with the five 2-input NAND gates circuit of <a href="#q-nand">Lecture 7</a>. "The two inputs can be controlled manually or adjusted initially as given in the timing diagram."</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a logic circuit (XOR / NAND) in Simulink with "inputs controlled manually or from the timing diagram" → one source per input + Logical Operator blocks + one Scope.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Three parts: (1) make signals A and B that look like the timing diagram; (2) the gates; (3) a Scope with 3 inputs. A and B are built from Step blocks: each rising edge is a +Step, each falling edge a −Step.</p>
     </li>
@@ -192,7 +207,7 @@ legend('v1', 'v2')</pre>
       <p>How would you make a B that goes up at 3 and down at 6, then up at 8.5 and down at 9?</p>
       <details><summary>Show the answer</summary><div class="in"><p>Four Step blocks with step times 3, 6, 8.5, 9 (initial 0, final 1) into an Add block with signs <code>+-+-</code>.</p></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-sim-fcn">
@@ -200,11 +215,16 @@ legend('v1', 'v2')</pre>
     <h3>The same logic with an Fcn block + To Workspace "TruthTable" + M-file plot</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Exercises 3 and 4 + guide ch 13, 16</span> Final 2022 Q7 · Final 2021 P2 Q4</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2022 · Q7</span>Repeat the previous question <mark>using an Fcn block instead of logic gates</mark> and store the values of A and B and the output F in the workspace with the name <mark>"TruthTable"</mark>. After running the Simulink model, write a simple MATLAB M-file program to plot the timing diagram of A, B and F.</blockquote>
       <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q4</span>How can the Fcn block be used to display the output of the Boolean function F = x(x + y' + z)? (No logic gates allowed.) Inputs and outputs as in the previous question.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "use an Fcn block", "variable named TruthTable", "write an M-file to plot it" → Fcn expression with u(1), u(2) + To Workspace + plot script.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>A Mux joins A and B into one wire; inside the Fcn block they are u(1) and u(2). Type the Boolean formula with them. Then a second Mux joins A, B, F and sends them to both the Scope and To Workspace.</p>
     </li>
@@ -228,6 +248,6 @@ subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel(
       <p>Write the Fcn expression for F = xy + xy' + y'z (inputs x, y, z through a Mux).</p>
       <details><summary>Show the answer</summary><div class="in"><pre class="code">(u(1)&&u(2)) || (u(1)&&~u(2)) || (~u(2)&&u(3))</pre></div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 </section>

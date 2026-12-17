@@ -58,10 +58,15 @@ pf =
     <h3>The plossfun.m function (losses in three resistors)</h3>
     <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Midterm 2020 Q2 model answer</span> part of Final 2021 Q2, 2022 Q2, 2024 Q5 · the full question is in <a href="#q-mesh">Lecture 7</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <blockquote class="exam"><span class="yr">Final 2021, 2022, 2024</span>…at each value of the supply voltage calculate the power losses in the three resistances (PlossR1, PlossR2 and PlossR3). The power losses in the three resistances should be calculated in a <mark>user defined function M-file named (plossfun.m)</mark> while the remaining calculations are executed in the main program named (mainQ2.m).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> "user defined function plossfun.m", "power losses in the three resistances" → a function file with <code>I^2*R</code> for each resistor.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Power lost in a resistor = I² × R. R1 carries I1, R3 carries I2, and the shared R2 carries I1 − I2 (from the <a href="#l2">mesh method</a>). The function takes the two loop currents and three resistances, and gives back three losses.</p>
     </li>
@@ -108,7 +113,7 @@ clear all, clc
         <pre class="out">RA = 5      RB = 3.3333      RC = 10</pre>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 <!--SHEETS-->
 

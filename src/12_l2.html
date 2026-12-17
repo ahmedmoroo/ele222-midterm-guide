@@ -144,11 +144,16 @@ IR2 =
     <h3>The 24-hour feeder table (12 parts)</h3>
     <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 1 Q19, word for word</span> Final 2024 Q4 · 12 marks · solved in Lecture 2</div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/feeder.jpg" alt="Feeder table: hourly kW and kVAr for 24 hours" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2024 · Q4 (same as Sheet 1 Q19)</span>Write a script M-file to read the measured active and reactive powers, then: (a) calculate the feeder loading in VA each hour and draw the loading curve; (b) find the maximum loading and its hour; (c) find the average daily loading; (d) draw the power factor with time and find the worst and best power factor and their hours; (e) find the circuit breaker rating current (safety factor 125%, 380 V line voltage); (f) at what hour is the feeder heavily loaded; (g) draw voltage and current sine waves at hour 7; (h) draw the reactive power needed to keep pf at 0.95 lagging; (i) build a matrix of kW, kVAr, I, pf and S for every hour; (j) sort it by current; (k) find its rows, columns and length; (l) repeat (i) with a random voltage within ±5%.</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> a 24-hour table of P and Q, "maximum apparent power", "power factor", "energy per day", "circuit breaker" → vectors + <code>max</code>/<code>mean</code>/<code>find</code>, no loops.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>Type the table as two vectors, P (kW) and Q (kVAr). Then every part is one or two lines using the formulas you know from power: S = √(P² + Q²), pf = P/S, I = S/(√3·V).</p>
     </li>
@@ -225,7 +230,7 @@ E_day = 36544</pre>
         <p><code>find</code> is taught properly in Lecture 6.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <article class="fam" id="q-3ph">
@@ -233,11 +238,16 @@ E_day = 36544</pre>
     <h3>Balanced 3-phase circuit: IbB and VAN at 100 Hz</h3>
     <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 2 Q13</span> Final 2022 Q4(a) · Final 2023 Q2a(i) · the sweep part is in <a href="#q-sweep">Lecture 5</a></div>
   </div>
-  <ol class="steps">
-    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+  <div class="paper-wrap">
+    <div class="paper"><div class="paper-head"><span>Damietta University · Faculty of Engineering</span><span>ELE222 · Final exam</span></div>
       <img src="guide-img/fin_22_3ph.jpg" alt="Balanced 3-phase star circuit: sources 120 at 60, -60 and 180 degrees; line 2 ohm + 1.6 mH; load 10 ohm + 10 mH per phase" style="margin-top:4px">
       <blockquote class="exam"><span class="yr">Final 2022 Q4 and Final 2023 Q2a</span>The circuit represents a balanced three-phase circuit; the load is star connected. Write a MATLAB M-file (one program) to: (a) find the line current I<sub>bB</sub> and the phase voltage V<sub>AN</sub> using mesh-current analysis. f = 100 Hz. Use disp and fprintf to display the results (I<sub>bB</sub> and V<sub>AN</sub> are complex).</blockquote>
-    </li>
+    </div>
+    <div class="recog"><b>How you'll recognise it:</b> three sources at 120 V with 0°, −120°, 120° (or 60°, −60°, 180°), "line current IbB" and "phase voltage VAN" → a 2×2 mesh matrix with complex impedances.</div>
+    <p class="tryfirst">✎ Try it on paper first, then open the answer.</p>
+  </div>
+  <div class="reveal-wrap"><details class="reveal"><summary>Show the idea, plan and answer</summary>
+  <ol class="steps">
     <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
       <p>The same mesh method as above, with impedances instead of resistances. Loop 1 goes a → A → N → B → b, loop 2 goes b → B → N → C → c. Each line is 2 Ω + 1.6 mH; each load phase is 10 Ω + 10 mH.</p>
     </li>
@@ -282,7 +292,7 @@ VAN_deg = 60.548</pre>
         <p>Lower frequency → smaller jωL → slightly bigger current.</p>
       </div></details>
     </li>
-  </ol>
+  </ol></details></div>
 </article>
 
 <!--SHEETS-->
