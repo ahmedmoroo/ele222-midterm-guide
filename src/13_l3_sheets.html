@@ -1,0 +1,138 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">Every other Sheet 3 question. Q9 was used in two midterms.</p>
+
+<article class="fam sq" id="sq3-subplot">
+  <div class="fam-top"><h3>tan and sinh in two windows; polar plots</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q2, Q3</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Q2: split a figure into 2 rows × 1 column; top: y = tan(x) for −1.5 ≤ x ≤ 1.5 (step 0.1); bottom: y = sinh(x); add titles and labels; then repeat split vertically. Q3: theta = 0 to 2π (step 0.01π); polar plots of r = 5cos(4θ), then hold on and r = 4cos(6θ); new figures for r = 5 − 5sin(θ) and r = √(25cos(2θ)); theta = π/2 : 4π/5 : 4.5π with r = six ones.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p><code>subplot(2,1,k)</code> = rows; <code>subplot(1,2,k)</code> = side by side. <code>polar(theta, r)</code> draws distance r at angle theta.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">%% Q2
+x = -1.5:0.1:1.5;
+subplot(2,1,1), plot(x,tan(x)),  title('y = tan(x)'),  xlabel('x'), ylabel('y')
+subplot(2,1,2), plot(x,sinh(x)), title('y = sinh(x)'), xlabel('x'), ylabel('y')
+figure                                        % vertical split: 1 row, 2 columns
+subplot(1,2,1), plot(x,tan(x)),  title('y = tan(x)')
+subplot(1,2,2), plot(x,sinh(x)), title('y = sinh(x)')
+%% Q3
+theta = 0:0.01*pi:2*pi;
+figure, polar(theta, 5*cos(4*theta))          % an 8-petal flower
+hold on, polar(theta, 4*cos(6*theta)), hold off
+figure, polar(theta, 5 - 5*sin(theta))        % a heart shape (cardioid)
+figure, polar(theta, sqrt(5^2*cos(2*theta)))  % a figure eight
+theta2 = pi/2 : 4/5*pi : 4.5*pi;              % 6 angles, 144 degrees apart
+figure, polar(theta2, ones(1,6))              % joins them: a 5-pointed star</pre></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq3-log">
+  <div class="fam-top"><h3>Linear, semilogx, semilogy and loglog plots</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q4</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">For y = 5x + 3, y = 3x², y = 12e<sup>x+2</sup> and y = 1/x, use subplot to draw each one four ways: rectangular, semilogx, semilogy and loglog. Which type gives a straight line for each?</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>One figure per function, each with a 2×2 subplot. A log axis turns multiplication into addition, which is why some curves become straight.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">x = 0.1:0.1:10;                 % start above 0: log(0) does not exist
+y = 3*x.^2;                     % repeat with the other three functions
+subplot(2,2,1), plot(x,y),     title('rectangular'), grid on
+subplot(2,2,2), semilogx(x,y), title('semilogx'),    grid on
+subplot(2,2,3), semilogy(x,y), title('semilogy'),    grid on
+subplot(2,2,4), loglog(x,y),   title('loglog'),      grid on</pre>
+      <table class="t"><tr><th>Function</th><th>Straight line on</th></tr>
+        <tr><td>y = 5x + 3</td><td>rectangular (plot)</td></tr>
+        <tr><td>y = 3x²</td><td>loglog (a power law)</td></tr>
+        <tr><td>y = 12e<sup>x+2</sup></td><td>semilogy (an exponential)</td></tr>
+        <tr><td>y = 1/x</td><td>loglog (power −1)</td></tr></table></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq3-harm">
+  <div class="fam-top"><h3>More harmonic waveforms: even harmonics, phase shifts, a DC part</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q6, Q7, Q8</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Q6: ia = 10 sin(ωt) + 4 sin(2ωt); plot each term and the total, then with subplot: ib = ia + 3 sin(4ωt), ic = 10 sin(ωt) + 4 sin(2ωt + π/2), id = 10 sin(ωt) + 4 sin(2ωt + π). Q7: vg = 50 sin(ωt) + 25 sin(2ωt) + 15 sin(3ωt) and vh = 50 sin(ωt) + 25 sin(2ωt − π) + 15 sin(3ωt + π/2). Q8: i = 32 + 50 sin(ωt) + 20 sin(2ωt − π/2) for three cycles. Write your observations.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Same method as the exam's <a href="#q-harm">v1, v2 question</a>. The observations are what matter.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">t = 0:0.001*pi:2*pi;
+ia = 10*sin(t) + 4*sin(2*t);
+figure, plot(t,10*sin(t), t,4*sin(2*t), t,ia), grid on
+ib = ia + 3*sin(4*t);
+ic = 10*sin(t) + 4*sin(2*t+pi/2);
+id = 10*sin(t) + 4*sin(2*t+pi);
+figure
+subplot(2,2,1), plot(t,ia), title('ia')
+subplot(2,2,2), plot(t,ib), title('ib')
+subplot(2,2,3), plot(t,ic), title('ic')
+subplot(2,2,4), plot(t,id), title('id')
+%% Q8: three cycles, with a DC part of 32
+t3 = 0:0.001*pi:6*pi;
+i8 = 32 + 50*sin(t3) + 20*sin(2*t3 - pi/2);
+figure, plot(t3,32*ones(size(t3)), t3,50*sin(t3), t3,20*sin(2*t3-pi/2), t3,i8), grid on</pre>
+      <div class="note tip"><b>OBSERVATIONS TO WRITE</b>Even harmonics (2nd, 4th) make the positive and negative halves <b>different</b> (no half-wave symmetry), unlike odd harmonics. Changing the harmonic's phase changes the shape but not the period. A DC part (32) shifts the whole wave up.</div></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq3-rlc">
+  <div class="fam-top"><h3>A harmonic voltage across pure R, L and C: currents, rms, power</h3>
+    <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 3 Q9</span> Midterm (undated) Q2 · Midterm 2023/24 Q2</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">v = 100 sin ωt + 30 sin(3ωt + π/3) + 10 sin(5ωt − π/6) is applied across (a) a pure 40 Ω resistor, (b) a pure 7.96 mH inductor, (c) a pure 25 µF capacitor, at 1 kHz. Draw the current for each case with subplot. Find the rms voltage and current, the active power and the overall power factor.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Treat each harmonic separately. For harmonic h: X<sub>L</sub> = h·ωL (bigger), X<sub>C</sub> = 1/(h·ωC) (smaller). Current peak = voltage peak / X. In an inductor the current lags 90° (−π/2); in a capacitor it leads 90° (+π/2). rms of a sum of harmonics = √(sum of peak² / 2).</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">clear all, clc
+wt = 0:0.05*pi:4*pi;                    % 2 cycles of the fundamental
+f = 1000;  w = 2*pi*f;
+R = 40;  L = 7.96e-3;  C = 25e-6;
+XL = w*L;  XC = 1/(w*C);                % reactance at the fundamental
+v  = 100*sin(wt) + 30*sin(3*wt+pi/3) + 10*sin(5*wt-pi/6);
+iR = v/R;                                                     % in phase
+iL = 100/XL*sin(wt-pi/2) + 30/(3*XL)*sin(3*wt+pi/3-pi/2) + 10/(5*XL)*sin(5*wt-pi/6-pi/2);
+iC = 100/XC*sin(wt+pi/2) + 30/(XC/3)*sin(3*wt+pi/3+pi/2) + 10/(XC/5)*sin(5*wt-pi/6+pi/2);
+subplot(3,1,1), plot(wt,v,wt,iR), title('(a) pure R')
+subplot(3,1,2), plot(wt,v,wt,iL), title('(b) pure L')
+subplot(3,1,3), plot(wt,v,wt,iC), title('(c) pure C')
+Vrms  = sqrt((100^2 + 30^2 + 10^2)/2)
+IRrms = Vrms/R
+P_R   = Vrms*IRrms                      % only R takes active power
+ILrms = sqrt((100/XL)^2 + (30/(3*XL))^2 + (10/(5*XL))^2)/sqrt(2)
+ICrms = sqrt((100/XC)^2 + (30/(XC/3))^2 + (10/(XC/5))^2)/sqrt(2)</pre>
+      <pre class="out">Vrms  = 74.1620
+IRrms = 1.8540
+P_R   = 137.5000      pf = 1   (pure R)
+ILrms = 1.4211        P = 0, pf = 0   (pure L)
+ICrms = 15.9420       P = 0, pf = 0   (pure C)</pre>
+      <div class="note tip"><b>WHAT TO NOTICE</b>The inductor almost removes the harmonics from the current (they meet a bigger X). The capacitor boosts them, so its current is very distorted.</div></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq3-pv">
+  <div class="fam-top"><h3>PV data with 3-D, bar, bar3, pie and surf plots</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 3 Q10</span> solved in Lecture 3</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Three I-V tables (200, 600, 1000 W/m²). (a) A 3-D drawing of V, I, P for the first table; find the max power. (b) The power for the three cases as a bar plot. (c) The same with bar3. (d) The power of the second table as pie and pie3. (e) A surf plot of the power for the three irradiations.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Put the three power rows into one matrix P (3 rows × 21 points). Each plot command takes it directly. Read the max power off the tallest bar or point.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">%% V1, I1, V2, I2, V3, I3 typed from the three tables (21 values each)
+P1 = V1.*I1;  P2 = V2.*I2;  P3 = V3.*I3;
+figure, plot3(V1, I1, P1), xlabel('V'), ylabel('I'), zlabel('P'), grid on   % (a)
+P = [P1' P2' P3'];                   % one column per irradiation
+figure, bar(P)                       % (b)
+figure, bar3(P)                      % (c)
+figure, subplot(2,1,1), pie(P2), subplot(2,1,2), pie3(P2)                   % (d)
+figure, surf(P)                      % (e)
+[max(P1) max(P2) max(P3)]</pre>
+      <pre class="out">ans =
+    33.0000   115.6000   200.6000</pre></li>
+  </ol>
+</article>

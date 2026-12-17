@@ -1,0 +1,185 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">Every other Sheet 6 question. The input-checking block is the same as in the <a href="#q-truth">truth table question</a>.</p>
+
+<article class="fam sq" id="sq6-gates">
+  <div class="fam-top"><h3>Logic gates with input checking: AND, OR, XOR (2 and 4 inputs)</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q2–7</span> Q2 solved in Lecture 6</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/c14.jpg" alt="Sheet 6 Q2 with the three sample outputs" style="margin-top:4px">
+      <blockquote class="exam">Q2: a two-input AND gate; inputs a and b entered by the user, 1 or 0. A wrong value gives the warning "Not allowed value, please re-enter a correct value of a/b (1 or 0)" and one more try; wrong again → "Not allowed value the program should be breaked". Q3–Q7: the same for a 4-input AND, 2- and 4-input OR, 2- and 4-input XOR, each with a flowchart. (Don't use the built-in logic commands in Q2.)</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Copy the checking block once per input. Q2 must use <code>if</code> to decide the output (no <code>&amp;</code> command). The other questions change only the output line.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">clear all, clc
+disp('Enter the value of the two inputs a and b')
+%% enter variable a
+disp('a = 1 or 0')
+a = input('The value of variable a = ');
+if a==1 || a==0
+else
+   disp('Not allowed value, please re-enter a correct value of a (1 or 0)')
+   a = input('The value of variable a = ');
+   if a==1 || a==0
+   else
+      disp('Not allowed value the program should be breaked')
+      return
+   end
+end
+%% enter variable b: the same block with b
+%% AND gate (Q2: decided with if, no logic command)
+if a==1 && b==1
+   F = 1;
+else
+   F = 0;
+end
+disp('AND gate output')
+fprintf('A.B = %1.0f\n', F)</pre>
+      <p>For the other gates, only the output line changes (c and d are read with the same block):</p>
+      <pre class="code">F = a & b & c & d               % Q3: 4-input AND
+F = a | b                       % Q4: 2-input OR
+F = a | b | c | d               % Q5: 4-input OR
+F = xor(a,b)                    % Q6: 2-input XOR
+F = xor(xor(a,b), xor(c,d))     % Q7: 4-input XOR (1 when an odd number of inputs are 1)</pre>
+      <pre class="out">with a=1, b=1, c=0, d=1:   AND4 = 0   OR2 = 1   OR4 = 1   XOR2 = 0   XOR4 = 1</pre>
+      <p>Flowchart: Start → input a → is a 1 or 0? (no → warning, input again → still no → "breaked", End) → same for b (c, d) → calculate F → print F → End.</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq6-decoder">
+  <div class="fam-top"><h3>3×8 decoder, with and without an enable input</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q9, Q10</span> Q9 solved in Lecture 6</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/n_s6q9.jpg" alt="Sheet 6 Q9 with the 3-to-8 decoder truth table" style="margin-top:4px">
+      <blockquote class="exam">Q9: a decoder turns a 3-bit input (a, b, c) into 8 outputs D0…D7; only one output is 1. Read a, b, c (with the warning messages of Q2), print D0 = …, D7 = …, and display the full truth table. Q10: add an enable E. If E = 0 every output is 0; if E = 1 the decoder works. All inputs must be 0 or 1, otherwise end the program.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Each output is 1 for exactly one combination: D5 = a·b'·c (101 in binary = 5). Write all 8 with <code>&amp;</code> and <code>~</code>. The enable just joins every line with <code>E &amp;</code>.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer (Q10, with enable)</div>
+      <pre class="code">clear all, clc
+a = input('The value of variable a = ');
+b = input('The value of variable b = ');
+c = input('The value of variable c = ');
+E = input('The value of the enable E = ');
+if any([a b c E]~=0 & [a b c E]~=1)          % any input that is not 0 and not 1
+   disp('Not allowed value, the program should be ended')
+   return
+end
+D0 = E&~a&~b&~c;   D1 = E&~a&~b&c;   D2 = E&~a&b&~c;   D3 = E&~a&b&c;
+D4 = E&a&~b&~c;    D5 = E&a&~b&c;    D6 = E&a&b&~c;    D7 = E&a&b&c;
+disp('  a  b  c  E  ||  D0 D1 D2 D3 D4 D5 D6 D7')
+fprintf('%3d%3d%3d%3d  ||%3d%3d%3d%3d%3d%3d%3d%3d\n', a,b,c,E, D0,D1,D2,D3,D4,D5,D6,D7)
+disp('Truth table of 3x8 decoder (E = 1)')
+A = [0;0;0;0;1;1;1;1];  B = [0;0;1;1;0;0;1;1];  C = [0;1;0;1;0;1;0;1];
+T = [A B C ones(8,1) eye(8)];                % eye(8): one 1 per row, on the diagonal
+fprintf('%3d%3d%3d%3d  ||%3d%3d%3d%3d%3d%3d%3d%3d\n', T')
+disp('When E = 0 every output is 0.')</pre>
+      <pre class="out">The value of variable a = 1
+The value of variable b = 0
+The value of variable c = 1
+The value of the enable E = 1
+  a  b  c  E  ||  D0 D1 D2 D3 D4 D5 D6 D7
+  1  0  1  1  ||  0  0  0  0  0  1  0  0
+Truth table of 3x8 decoder (E = 1)
+  0  0  0  1  ||  1  0  0  0  0  0  0  0
+  0  0  1  1  ||  0  1  0  0  0  0  0  0
+  ...
+  1  1  1  1  ||  0  0  0  0  0  0  0  1
+When E = 0 every output is 0.</pre>
+      <p>For Q9 (no enable), delete <code>E&amp;</code> from the eight lines and the E input.</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq6-gas">
+  <div class="fam-top"><h3>Flowchart to code: gasoline cost with if/else, switch and menu</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q11, Q12</span> Q11 solved in Lecture 6</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/n_s6q11.jpg" alt="Sheet 6 Q11 flowchart: input gallons or liters, switch sets the factor, cost = volume x factor x rate" style="margin-top:4px">
+      <blockquote class="exam">Implement the flowchart (cost in dollars at $2.89 per gallon) using (a) if/else/end and (b) switch/case. Q12: use the menu function instead.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Read a word with <code>input(…, 's')</code>. To compare words in <code>if</code>, use <code>strcmp(a, b)</code> (1 if they're the same text); <code>switch</code> compares words by itself. <code>menu</code> shows buttons and returns the number of the one clicked.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">%% (b) switch/case
+clear all, clc
+rate = 2.89;                                   % $ per gallon
+unit = input('Enter gallons or liters: ', 's');   % 's' = read text
+switch unit
+   case 'gallons'
+      factor = 1;
+   case 'liters'
+      factor = 0.264;                          % 1 liter = 0.264 gallon
+   otherwise
+      factor = 0;
+      disp('Not available')
+end
+if factor ~= 0
+   volume = input('Enter the amount of gasoline: ');
+   cost = volume*factor*rate;
+   fprintf('The cost is $%.2f\n', cost)
+end</pre>
+      <pre class="code">%% (a) if/else: replace the switch block with
+if strcmp(unit, 'gallons')
+   factor = 1;
+elseif strcmp(unit, 'liters')
+   factor = 0.264;
+else
+   factor = 0;
+   disp('Not available')
+end
+%% Q12 menu: replace the input line and the switch with
+choice = menu('Select the unit', 'gallons', 'liters');   % 1 or 2
+switch choice
+   case 1, factor = 1;
+   case 2, factor = 0.264;
+end</pre>
+      <pre class="out">Enter gallons or liters: liters
+Enter the amount of gasoline: 10
+The cost is $7.63
+
+Enter gallons or liters: petrol
+Not available</pre></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq6-chooser">
+  <div class="fam-top"><h3>Choose a gate by name: AND, NAND, OR, NOR, XOR, XNOR</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 6 Q13, Q14</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Ask the user for the gate name, then for a and b (1 or 0, with warnings). Show the output as in the sample. If the gate is not in the list, show "Non of the specified gate is selected". Draw the flowchart. Q14: use the menu function.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>A <code>switch</code> on the gate name, one <code>case</code> per gate, <code>otherwise</code> for a wrong name.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">clear all, clc
+disp('select one of the following gates --> and - nand - or - nor - xor - xnor')
+Gate = input('Enter the name of the logic circuit ', 's');
+a = input('Enter variable "a" a= ');          % add the Q2 checking block here
+b = input('Enter variable "b" b= ');
+switch Gate
+   case 'and',  F = a & b;
+   case 'nand', F = ~(a & b);
+   case 'or',   F = a | b;
+   case 'nor',  F = ~(a | b);
+   case 'xor',  F = xor(a,b);
+   case 'xnor', F = ~xor(a,b);
+   otherwise
+      disp('Non of the specified gate is selected')
+      return
+end
+disp('a   b   Gate   F')
+fprintf('%d   %d   %s    %d\n', a, b, Gate, F)     % %s prints text
+%% Q14: Gate number from a menu
+% g = menu('Select the gate','and','nand','or','nor','xor','xnor');  then switch g, case 1 ... case 6</pre>
+      <pre class="out">select one of the following gates --> and - nand - or - nor - xor - xnor
+Enter the name of the logic circuit nor
+Enter variable "a" a= 1
+Enter variable "b" b= 0
+a   b   Gate   F
+1   0   nor    0
+
+Enter the name of the logic circuit nad
+...
+Non of the specified gate is selected</pre></li>
+  </ol>
+</article>

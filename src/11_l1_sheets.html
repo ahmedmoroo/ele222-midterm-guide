@@ -1,0 +1,203 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">Every other Sheet 1 question. Do these after the exam questions above. The midterms used Q12–16 and Q18.</p>
+
+<article class="fam sq" id="sq1-basics">
+  <div class="fam-top"><h3>Workspace basics, variable names, multiplying vectors</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q1–6</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Q3: with A = 10, B = [10,20,30,40,50], C = [10;20;30;40;50], find F1 = A*B, F = A*C, F3 = B*C. Q5: which names are allowed in MATLAB? Test with isvarname, iskeyword and which. Q2, Q4, Q6: change the folder, make an M-file, use diary, save and load.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>A number times a vector multiplies every element. A row (1×5) times a column (5×1) gives one number: the sum of the products. A name must start with a letter and use only letters, digits and <code>_</code>. Capitals matter, and keywords like <code>if</code> are not allowed.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">A = 10;  B = [10,20,30,40,50];  C = [10;20;30;40;50];
+F1 = A*B             % 10 times each element
+F  = A*C             % same, but stays a column
+F3 = B*C             % row x column = 10*10 + 20*20 + ... + 50*50
+isvarname('my_book') % 1 = allowed
+isvarname('my-book') % 0 = not allowed (minus sign)
+iskeyword('if')      % 1 = a MATLAB keyword, can't be a name
+pwd                  % shows the current folder
+cd('C:\Users\me\Desktop')   % change the folder
+diary('excercies_6') % start saving the Command Window to a file (diary off stops it)
+save('my_workspace1')         % save all variables
+save('variables_B_C','B','C') % save only B and C
+clear all, clc
+load('my_workspace1')         % bring the saved variables back</pre>
+      <pre class="out">F1 =
+   100   200   300   400   500
+F3 =
+        5500</pre>
+      <table class="t"><tr><th>Name</th><th>Allowed?</th><th>Why</th></tr>
+        <tr><td>test, Test</td><td>yes (two different names)</td><td>capitals matter</td></tr>
+        <tr><td>if</td><td>no</td><td>keyword</td></tr>
+        <tr><td>my-book</td><td>no</td><td>the minus sign</td></tr>
+        <tr><td>my_book, group_one, zzaAbc, Log</td><td>yes</td><td></td></tr>
+        <tr><td>Thisisoneverylongname…allowed?</td><td>no</td><td>the <code>?</code></td></tr>
+        <tr><td>1stgroup</td><td>no</td><td>starts with a digit</td></tr>
+        <tr><td>z34wAwy?12#</td><td>no</td><td><code>?</code> and <code>#</code></td></tr>
+        <tr><td>sin</td><td>yes, but don't</td><td>it hides the sin function</td></tr></table>
+      <p>(checked with <code>isvarname</code> in Octave)</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq1-roots">
+  <div class="fam-top"><h3>Square roots of −3 and +3</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q9</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Find the square root of both −3 and +3: (a) with sqrt, (b) with nthroot (write your comment), (c) by raising −3 and +3 to the ½ power. How do the results vary?</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p><code>sqrt</code> and <code>^(1/2)</code> give a complex answer for a negative number. <code>nthroot</code> only gives real answers, so an even root of a negative number is an error.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">sqrt(-3)           % complex answer
+sqrt(3)
+nthroot(-3,2)      % error: even root of a negative number
+nthroot(3,2)
+(-3)^(1/2)
+3^(1/2)</pre>
+      <pre class="out">ans =
+        0 + 1.7321i
+ans =
+    1.7321
+Error: If X is negative, N must be an odd integer.
+ans =
+    1.7321
+ans =
+   0.0000 + 1.7321i
+ans =
+    1.7321</pre>
+      <p>Comment: for +3 all three agree (1.7321). For −3, <code>sqrt</code> and <code>^</code> give 1.7321i, and <code>nthroot</code> refuses.</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq1-trig">
+  <div class="fam-top"><h3>Trig: radians, degrees and inverse functions</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q11</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">(a) sin(2θ) for θ = 3π; (b) cos(θ) for 0 ≤ θ ≤ 2π in steps of 0.2π; (c) sin⁻¹(1); (d) cos⁻¹(x) for −1 ≤ x ≤ 1 in steps of 0.2; (e) cos of 45°: convert to radians and use cos, then use cosd; (f) the angle whose sine is 0.5. Degrees or radians?</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Inverse functions are <code>asin</code>, <code>acos</code> (answers in radians) or <code>asind</code>, <code>acosd</code> (answers in degrees).</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">a = sin(2*3*pi)            % should be 0
+theta = 0:0.2*pi:2*pi;
+b = cos(theta)
+c = asin(1)                % radians
+x = -1:0.2:1;
+d = acos(x)
+e1 = cos(45*pi/180)        % degrees -> radians first
+e2 = cosd(45)              % or the degree version
+f1 = asin(0.5)             % radians
+f2 = asind(0.5)            % degrees</pre>
+      <pre class="out">a = -7.3479e-16          (this is 0 with a tiny rounding error)
+b = 1.0000 0.8090 0.3090 -0.3090 -0.8090 -1.0000 -0.8090 -0.3090 0.3090 0.8090 1.0000
+c = 1.5708               (= 90 degrees)
+d = 3.1416 2.4981 2.2143 1.9823 1.7722 1.5708 1.3694 1.1593 0.9273 0.6435 0
+e1 = 0.7071    e2 = 0.7071
+f1 = 0.5236    (radians)     f2 = 30    (degrees)</pre></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq1-stats">
+  <div class="fam-top"><h3>Matrix statistics: max, mean, median, mode, sort, sortrows</h3>
+    <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 1 Q12–16</span> Midterm 2020 Q1 · Midterm 2024/25 Q3</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">For x = [4 90 85 75; 2 55 65 75; 3 78 82 79; 1 84 92 93]: the maximum of each column and its row; the maximum of each row and its column; the maximum of the whole table; the mean, median and mode of each column and each row; the mean of the whole matrix; sort x, sort descending, sortrows, sortrows by column 3; the size. Q12f: make y with random values 0–100 and find the larger of x and y at each position.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>These functions work <b>down each column</b>. For rows, transpose first with <code>'</code>. For the whole table, apply it twice: <code>max(max(x))</code>.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">clear all, clc
+x = [4 90 85 75 ; 2 55 65 75 ; 3 78 82 79 ; 1 84 92 93];
+[colmax, row] = max(x)        % max of each column and the row it is in
+[rowmax, col] = max(x')       % ' turns rows into columns
+total_max = max(max(x))
+mean(x)                       % mean of each column
+median(x)
+mean(x')                      % mean of each row
+median(x')
+mode(x)                       % most frequent value (the smallest if all differ)
+mean(mean(x))                 % mean of the whole matrix
+sort(x)                       % each column sorted on its own
+sort(x,'descend')
+sortrows(x)                   % whole rows moved, by column 1
+sortrows(x,3)                 % whole rows moved, by column 3
+[r, c] = size(x)
+y = 100*rand(4);              % Q12f: random 0-100, same size
+z = max(x,y)                  % the larger at each position</pre>
+      <pre class="out">colmax =  4  90  92  93       row =  1  1  4  4
+rowmax = 90  75  82  93       col =  2  4  3  4
+total_max = 93
+mean   (columns) =  2.5000  76.7500  81.0000  80.5000
+median (columns) =  2.5000  81.0000  83.5000  77.0000
+mean   (rows)    = 63.5000  49.2500  60.5000  67.5000
+median (rows)    = 80.0000  60.0000  78.5000  88.0000
+mode = 1  55  65  75
+mean(mean(x)) = 60.1875
+sort(x) =            sort(x,'descend') =
+  1  55  65  75        4  90  92  93
+  2  78  82  75        3  84  85  79
+  3  84  85  79        2  78  82  75
+  4  90  92  93        1  55  65  75
+sortrows(x) =        sortrows(x,3) =
+  1  84  92  93        2  55  65  75
+  2  55  65  75        3  78  82  79
+  3  78  82  79        4  90  85  75
+  4  90  85  75        1  84  92  93
+r = 4    c = 4</pre>
+      <div class="note trap"><b>SORT VS SORTROWS</b><code>sort</code> sorts each column separately, so rows get mixed up. <code>sortrows</code> keeps each row together.</div></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq1-rand">
+  <div class="fam-top"><h3>Random numbers: rand vs randn</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 1 Q17</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Create 3×3 and 100×5 matrices of evenly distributed and of normally distributed random numbers. For each 100×5 matrix find the max, standard deviation, variance and mean of each column. Explain why the results differ.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p><code>rand</code>: evenly spread between 0 and 1 (mean about 0.5). <code>randn</code>: normal (bell curve) with mean 0 and standard deviation 1; it can be negative or above 1.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">A3 = rand(3)                 % 3x3 even
+B3 = randn(3)                % 3x3 normal
+A = rand(100,5);             % ; because 500 numbers would fill the screen
+B = randn(100,5);
+max(A), std(A), var(A), mean(A)
+max(B), std(B), var(B), mean(B)</pre>
+      <p>The numbers change every run. In one Octave run the column means were about 0.46–0.55 for rand and −0.37–0.05 for randn, and the standard deviations about 0.29 and 1.0. Explanation: rand is spread evenly between 0 and 1 (mean 0.5, std 0.29); randn is a bell curve around 0 (mean 0, std 1).</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq1-complex">
+  <div class="fam-top"><h3>Complex numbers: abs, angle, conj, transpose</h3>
+    <div class="meta"><span class="pill warm">midterm 2025</span><span class="pill src">Sheet 1 Q18</span> Midterm 16-11-2025 Q1</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">(a) Create A = 1 + i, B = 2 − 3i, C = 8 + 2i. (b) Create D with real parts 2, 4, 6 and imaginary parts −3, 8, −16. (c) Find the magnitudes. (d) Find the angles. (e) The conjugate of D. (f) Use the transpose operator for the conjugate of D. (g) Multiply A by its conjugate and take the square root. Compare with abs(A).</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p><code>complex(re, im)</code> builds complex numbers from two lists. The apostrophe <code>'</code> both transposes and conjugates (flips the sign of the imaginary part).</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">A = 1 + i,  B = 2 - 3i,  C = 8 + 2i
+D = complex([2 4 6], [-3 8 -16])
+magA = abs(A), magB = abs(B), magC = abs(C), magD = abs(D)
+angA = angle(A), angB = angle(B), angC = angle(C), angD = angle(D)   % radians
+Dconj = conj(D)
+Dt = D'                       % conjugate AND turned into a column
+G = sqrt(A*conj(A))           % same as abs(A)</pre>
+      <pre class="out">D =
+   2.0000 - 3.0000i   4.0000 + 8.0000i   6.0000 -16.0000i
+magA = 1.4142    magB = 3.6056    magC = 8.2462
+magD = 3.6056    8.9443   17.0880
+angA = 0.7854    angB = -0.9828   angC = 0.2450
+angD = -0.9828   1.1071   -1.2120
+Dconj =
+   2.0000 + 3.0000i   4.0000 - 8.0000i   6.0000 +16.0000i
+Dt =
+   2.0000 + 3.0000i
+   4.0000 - 8.0000i
+   6.0000 +16.0000i
+G = 1.4142</pre>
+      <p>(g): A × conj(A) = |A|², so its square root equals abs(A) = 1.4142.</p></li>
+  </ol>
+</article>

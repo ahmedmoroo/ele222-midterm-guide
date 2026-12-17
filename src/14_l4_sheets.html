@@ -1,0 +1,90 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">Every other question from Sheet 4&amp;5. The sine series (Q2–3) was used in two midterms.</p>
+
+<article class="fam sq" id="sq4-simple">
+  <div class="fam-top"><h3>Three simple functions: x², e<sup>1/x</sup>, sin x</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 4&amp;5 Q1</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Create functions for (a) y = x² (fun4a.m, main4a.m: x = 10, then x = 1:10), (b) y = e<sup>1/x</sup> (fun4b.m: x = 10, then x = 10:10:100), (c) y = sin(x) (fun4c.m: x = π, then x = 0:0.1π:2π). Each function needs its own main program.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Use <code>.^</code> and <code>./</code> inside the function, so the same function works for one number and for a whole vector.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">%% fun4a.m
+function y = fun4a(x)
+y = x.^2;              % .^ so a vector also works
+end
+%% main4a.m
+clear all, clc
+y1 = fun4a(10)
+y2 = fun4a(1:10)
+
+%% fun4b.m
+function y = fun4b(x)
+y = exp(1./x);         % ./ for the same reason
+end
+%% main4b.m
+y1 = fun4b(10)
+y2 = fun4b(10:10:100)
+
+%% fun4c.m
+function y = fun4c(x)
+y = sin(x);
+end
+%% main4c.m
+y1 = fun4c(pi)
+y2 = fun4c(0:0.1*pi:2*pi)</pre>
+      <pre class="out">y1 = 100
+y2 = 1  4  9  16  25  36  49  64  81  100
+y1 = 1.1052
+y2 = 1.1052  1.0513  1.0339  1.0253  1.0202  1.0168  1.0144  1.0126  1.0112  1.0101
+y1 = 1.2246e-16     (this is 0: sin(pi) with a tiny rounding error)</pre></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq4-series">
+  <div class="fam-top"><h3>The sine series as a function: 3, 6, 20 terms vs built-in sin</h3>
+    <div class="meta"><span class="pill warm">midterms: twice</span><span class="pill src">Sheet 4&amp;5 Q2–5 (also Sheet 7 Q8)</span> solved in Lecture 5</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">sin x = x − x³/3! + x⁵/5! − x⁷/7! + … = Σ (−1)ⁿ x<sup>2n+1</sup>/(2n+1)!. Q2: write a function for at least 10 terms (not named "sin"), test with x = π and x = 0:0.1π:2π. Q3: functions with 3, 6 and 20 terms; a main program compares them with the built-in sin and prints "The sin of angle x using 3-terms only = …" for x = π and x = 0:0.25π:2π. Q4, Q5: the same for cos x = Σ (−1)ⁿ x<sup>2n</sup>/(2n)! and eˣ = Σ xⁿ/n!.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>A <code>for</code> loop adds one term per pass. Giving the number of terms N as a second input lets <b>one</b> function do 3, 6, 10 or 20 terms. (The sheet asks for three separate files; this is the same idea with less writing. Both are accepted.)</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">%% sinN.m
+function y = sinN(x, N)
+y = 0;                                         % start the sum at 0
+for n = 0:N-1                                  % N terms: n = 0, 1, ..., N-1
+   y = y + (-1)^n * x.^(2*n+1) / factorial(2*n+1);
+end
+end
+%% main4Q3.m
+clear all, clc
+x = pi;
+fprintf('The sin of angle x using 3-terms only  = %8.4f\n', sinN(x,3))
+fprintf('The sin of angle x using 6-terms only  = %8.4f\n', sinN(x,6))
+fprintf('The sin of angle x using 20-terms only = %8.4f\n', sinN(x,20))
+fprintf('The sin of angle x using built in function = %8.4f\n', sin(x))
+x = 0:0.25*pi:2*pi;
+Table = [x' sinN(x,3)' sinN(x,6)' sinN(x,20)' sin(x)']</pre>
+      <pre class="out">The sin of angle x using 3-terms only  =   0.5240
+The sin of angle x using 6-terms only  =  -0.0004
+The sin of angle x using 20-terms only =   0.0000
+The sin of angle x using built in function =   0.0000
+Table =
+         x   3-terms   6-terms  20-terms  built-in
+    0.0000    0.0000    0.0000    0.0000    0.0000
+    0.7854    0.7071    0.7071    0.7071    0.7071
+    1.5708    1.0045    1.0000    1.0000    1.0000
+    2.3562    0.7812    0.7071    0.7071    0.7071
+    3.1416    0.5240   -0.0004    0.0000    0.0000
+    3.9270    1.6163   -0.7150   -0.7071   -0.7071
+    4.7124    6.6367   -1.0819   -1.0000   -1.0000
+    5.4978   19.6581   -1.2933   -0.7071   -0.7071
+    6.2832   46.5467   -3.1951    0.0000   -0.0000</pre>
+      <div class="note tip"><b>THE OBSERVATION THEY WANT</b>Few terms are accurate only for small x. The bigger x is, the more terms you need. 20 terms match the built-in sin over the whole cycle.</div>
+      <pre class="code">%% Q4, Q5: change only the term line
+y = y + (-1)^n * x.^(2*n) / factorial(2*n);   % cos series  -> cosN(pi,20) = -1.0000
+y = y + x.^n / factorial(n);                   % e^x series  -> expN(1,20)  =  2.7183</pre></li>
+  </ol>
+</article>

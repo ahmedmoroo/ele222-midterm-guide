@@ -1,0 +1,37 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">The last question from Sheet 4&amp;5, solved in Lecture 5.</p>
+
+<article class="fam sq" id="sq5-flow">
+  <div class="fam-top"><h3>Power flow between two buses (function + fprintf)</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 4&amp;5 Q6</span> solved in Lecture 5</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/n_s45q6.jpg" alt="Sheet 4&5 Q6: two-bus system with the Pij and Qij formulas and four cases" style="margin-top:4px">
+      <blockquote class="exam">P<sub>ij</sub> = (|V<sub>i</sub>|/|Z<sub>ij</sub>|)[|V<sub>i</sub>|cos θ<sub>ij</sub> − |V<sub>j</sub>|cos(δ<sub>j</sub> − δ<sub>i</sub> − θ<sub>ij</sub>)], Q<sub>ij</sub> = (|V<sub>i</sub>|/|Z<sub>ij</sub>|)[|V<sub>i</sub>|sin θ<sub>ij</sub> + |V<sub>j</sub>|sin(δ<sub>j</sub> − δ<sub>i</sub> − θ<sub>ij</sub>)]. Write fun4Q6.m and main4Q6.m for: (a) V1 = 1∠0, V2 = 1∠0; (b) V1 = 1∠90°, V2 = 1∠0; (c) V1 = 1∠0, V2 = 1∠90°; (d) V1 = 1∠0, V2 = 1.1∠−10°; all with Z12 = 0.05 + j0.4. Print the results and write your observations.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>One function holds the two formulas. The main program lists the four cases, calls it four times, and prints each with fprintf. θ<sub>ij</sub> is the angle of Z<sub>12</sub>; angles go into cos/sin in radians.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">%% fun4Q6.m
+function [P, Q] = fun4Q6(V1, d1, V2, d2, Z12, Th12)
+P = (V1/Z12)*(V1*cos(Th12) - V2*cos(d2-d1-Th12));
+Q = (V1/Z12)*(V1*sin(Th12) + V2*sin(d2-d1-Th12));
+end
+%% main4Q6.m
+clear all, clc
+z12 = 0.05 + j*0.4;
+Z12 = abs(z12);   Th12 = angle(z12);            % size and angle of the line impedance
+[P12a, Q12a] = fun4Q6(1, 0,        1,   0,         Z12, Th12);
+[P12b, Q12b] = fun4Q6(1, 90*pi/180, 1,  0,         Z12, Th12);
+[P12c, Q12c] = fun4Q6(1, 0,        1,   90*pi/180, Z12, Th12);
+[P12d, Q12d] = fun4Q6(1, 0,        1.1, -10*pi/180, Z12, Th12);
+fprintf('case a: P12 = %8.4f   Q12 = %8.4f\n', P12a, Q12a)
+fprintf('case b: P12 = %8.4f   Q12 = %8.4f\n', P12b, Q12b)
+fprintf('case c: P12 = %8.4f   Q12 = %8.4f\n', P12c, Q12c)
+fprintf('case d: P12 = %8.4f   Q12 = %8.4f\n', P12d, Q12d)</pre>
+      <pre class="out">case a: P12 =   0.0000   Q12 =   0.0000
+case b: P12 =   2.7692   Q12 =   2.1538
+case c: P12 =  -2.1538   Q12 =   2.7692
+case d: P12 =   0.4446   Q12 =  -0.2638</pre>
+      <div class="note tip"><b>OBSERVATIONS</b>(a) Equal voltages and angles: no power flows. (b) Bus 1 leads: active power flows 1 → 2. (c) Bus 2 leads: P12 is negative, so power flows 2 → 1. Active power follows the <b>angle</b> difference; reactive power follows the <b>voltage size</b> difference (d: V2 bigger, so Q12 is negative).</div></li>
+  </ol>
+</article>

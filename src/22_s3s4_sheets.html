@@ -1,0 +1,31 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">The two worked equations from the Simulink guide. Good warm-ups before Van der Pol.</p>
+
+<article class="fam sq" id="sqs-alg">
+  <div class="fam-top"><h3>An algebraic equation: y(t) = 2 sin(t) + 5 sin(2t) − 10</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink guide ch 18</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Build a model for y(t) = 2 sin(t) + 5 sin(2t) − 10 and show it on a Scope.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>One block per term: two Sine Waves (the amplitude and frequency hold the 2, 5 and the t, 2t), a Constant for the 10, then Add and Subtract.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <div class="chain"><span class="blk">Sine: A=2, ω=1</span><span class="blk">Sine: A=5, ω=2</span><span class="to">→</span><span class="blk">Add ++</span><span class="to">→</span><span class="blk">Subtract +− (with Constant 10)</span><span class="to">→</span><span class="blk">Scope</span></div>
+      <p>The Scope shows a wave that swings around −10 (between about −16.5 and −3.5).</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sqs-ode1">
+  <div class="fam-top"><h3>A first-order differential equation: dy/dt = 4 sin(2t) − 10y</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink guide ch 19</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Solve dy/dt = 4 sin(2t) − 10y with Simulink and show y(t).</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>The <a href="#s3">4-step recipe</a> with only one Integrator: its input is dy/dt, its output is y. Build the right-hand side and feed it back.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <div class="chain"><span class="blk">Sine: A=4, ω=2</span><span class="to">→ +</span><span class="blk">Sum +−</span><span class="to">→ dy/dt →</span><span class="blk">Integrator 1/s</span><span class="to">→ y →</span><span class="blk">Scope</span></div>
+      <div class="chain"><span class="blk">y</span><span class="to">→</span><span class="blk">Gain 10</span><span class="to">→ − input of the Sum (feedback)</span></div>
+      <p>The output settles into a small sine wave (about 0.39 peak): the −10y term keeps y small.</p></li>
+  </ol>
+</article>

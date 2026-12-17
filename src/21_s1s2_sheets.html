@@ -1,0 +1,64 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">The Simulink exercises not covered by the exam questions, plus one chapter of the Simulink guide.</p>
+
+<article class="fam sq" id="sqs-ifelse">
+  <div class="fam-top"><h3>Exercise 1: if-else with a Switch block</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink Exercise 1 (guide ch 10)</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/sim_ex1.jpg" alt="Switch block with Constant 50 on top, Constant 1 (rain) in the middle with criterion u2 ~= 0, Constant 100 at the bottom, into a Display showing 50" style="margin-top:4px;width:460px"></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>A Switch is Simulink's <code>if … else</code>: if the middle input meets the criterion, pass the top input; otherwise pass the bottom one.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <div class="chain"><span class="blk">Constant 50 (if true)</span><span class="to">→ top</span><span class="blk">Switch: u2 ~= 0</span><span class="to">→</span><span class="blk">Display</span></div>
+      <div class="chain"><span class="blk">Constant 1 (rain)</span><span class="to">→ middle;</span><span class="blk">Constant 100 (else)</span><span class="to">→ bottom</span></div>
+      <p>Rain = 1 → the Display shows 50. Change rain to 0 → it shows 100. In words: "if it rains, 50; otherwise 100".</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sqs-subsystem">
+  <div class="fam-top"><h3>Exercise 2: three branches on one Scope, then a Subsystem</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink Exercise 2 (guide ch 14)</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/sim_ex2.jpg" alt="Sine Wave into Gain 2, Constant 90 into Sign, Step into Sqrt, all three into a 3-input Scope" style="margin-top:4px;width:460px">
+      <blockquote class="exam">Apply this circuit and show the output, then convert it to a subsystem.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Work out each branch on its own, then select the middle blocks and press Ctrl+G (right-click → Create Subsystem) to group them into one block.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <ul><li>Branch 1: Sine Wave × Gain 2 → <b>2 sin(t)</b>.</li><li>Branch 2: Constant 90 → Sign → <b>+1</b> (a flat line, because 90 is positive).</li><li>Branch 3: Step → Sqrt → <b>0 before t = 1 s, then √1 = 1</b>.</li></ul>
+      <p>Subsystem: select Gain, Sign and Sqrt → Create Subsystem. They become one block with three In ports and three Out ports; the Scope output does not change.</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sqs-demux">
+  <div class="fam-top"><h3>Exercise 5: Mux/Demux vs Mux/Selector</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink Exercise 5</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/sim_ex5.jpg" alt="(a) four sources into a Mux, a Demux splitting them again to a Scope; (b) Constant, Ramp, Step into a Mux, then a Selector, then a Scope" style="margin-top:4px;width:460px">
+      <blockquote class="exam">Apply the demultiplexer and the selector as shown, then compare the outputs.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>A Mux bundles signals into one wire. A Demux splits the bundle into <b>all</b> its signals again. A Selector picks <b>only the ones you choose</b>.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <div class="chain"><span class="blk">Sine, Step, Constant, Ramp</span><span class="to">→</span><span class="blk">Mux (4)</span><span class="to">→</span><span class="blk">Demux (4)</span><span class="to">→ 4 separate signals →</span><span class="blk">Scope</span></div>
+      <div class="chain"><span class="blk">Constant, Ramp, Step</span><span class="to">→</span><span class="blk">Mux (3)</span><span class="to">→</span><span class="blk">Selector: Index = [2]</span><span class="to">→ only the Ramp →</span><span class="blk">Scope</span></div>
+      <p>Comparison: Demux gives back every signal; Selector passes only the chosen element(s), set by the index (e.g. [1 3] for the 1st and 3rd).</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sqs-deriv">
+  <div class="fam-top"><h3>Differentiate and integrate a sine wave on one Scope</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Simulink guide ch 12</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Show a sine wave, its derivative and its integral on one Scope.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>The Derivative block (du/dt) differentiates; the Integrator (1/s) integrates. A Scope with 3 input ports shows all three.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <div class="chain"><span class="blk">Sine Wave</span><span class="to">→</span><span class="blk">Scope input 1</span></div>
+      <div class="chain"><span class="blk">Sine Wave</span><span class="to">→</span><span class="blk">Derivative du/dt</span><span class="to">→</span><span class="blk">Scope input 2</span></div>
+      <div class="chain"><span class="blk">Sine Wave</span><span class="to">→</span><span class="blk">Integrator 1/s</span><span class="to">→</span><span class="blk">Scope input 3</span></div>
+      <p>The Scope shows sin(t), cos(t) (the derivative) and 1 − cos(t) (the integral, starting from 0).</p></li>
+  </ol>
+</article>

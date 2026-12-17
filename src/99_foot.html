@@ -19,7 +19,7 @@
     });
     Object.keys(secs).forEach(function(id){
       var p=document.querySelector('[data-prog="'+id+'"]');
-      if(p) p.textContent=secs[id].d+' of '+secs[id].n+' questions done';
+      if(p) p.textContent=secs[id].d+' of '+secs[id].n+(secs[id].n===1?' question':' questions')+' done';
       var b=document.querySelector('.bar a[data-sec="'+id+'"]');
       if(b) b.classList.toggle('done',secs[id].n>0&&secs[id].d===secs[id].n);
     });

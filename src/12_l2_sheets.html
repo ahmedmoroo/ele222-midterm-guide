@@ -1,0 +1,201 @@
+<div class="part-title">MORE FROM THE SHEETS · not asked in a final yet</div>
+<p class="part-note">Every other Sheet 2 question. The midterms used Q12–14, and the circuits here are the same family as the exam's mesh questions.</p>
+
+<article class="fam sq" id="sq2-build">
+  <div class="fam-top"><h3>Build new matrices from old ones</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q1 (e–h)</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">a = [12 17 3 6], b = [5 8 3; 1 2 3; 2 4 6], c = [22; 17; 4]. (e) x5 = first three values of a as row 1, then all of b. (f) x6 = c as column 1, b as columns 2–4, a as the last row. (g) x7 = element 8 of b with a single index. (h) Turn b into a column x8.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Glue matrices with <code>[ ]</code>: a space puts them side by side, <code>;</code> stacks them. A single index counts <b>down the columns</b>: 5, 1, 2, then 8, 2, 4, then 3, 3, 6. <code>b(:)</code> lists every element as one column.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">x5 = [a(1:3) ; b]      % a(1:3) = elements 1 to 3
+x6 = [c b ; a]         % c beside b, then a underneath
+x7 = b(8)              % 8th element counting down the columns
+x8 = b(:)              % one long column</pre>
+      <pre class="out">x5 =                    x6 =
+    12    17     3          22     5     8     3
+     5     8     3          17     1     2     3
+     1     2     3           4     2     4     6
+     2     4     6          12    17     3     6
+x7 = 3
+x8' = 5  1  2  8  2  4  3  3  6</pre></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq2-meshgrid">
+  <div class="fam-top"><h3>Two variables at once: rectangle areas and cylinder volumes</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q2, Q3</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Q2: areas of rectangles with lengths 1, 3, 5 cm and widths 2, 4, 6, 8 cm (12 answers). Q3: volume πr²h for radius 0 to 12 m (step 3) and height 10 to 20 m (step 2).</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p><code>[L, W] = meshgrid(lengths, widths)</code> makes two tables that hold <b>every pair</b> of values, so one element-by-element line gives all the answers.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">[L, W] = meshgrid([1 3 5], [2 4 6 8]);   % every length with every width
+Area = L.*W                              % 4 rows (widths) x 3 columns (lengths)
+[R, H] = meshgrid(0:3:12, 10:2:20);
+Volume = pi*R.^2.*H                      % 6 heights x 5 radii</pre>
+      <pre class="out">Area =
+     2     6    10
+     4    12    20
+     6    18    30
+     8    24    40
+Volume (first and last rows) =
+     0   282.74  1130.97  2544.69  4523.89     (h = 10)
+     0   565.49  2261.95  5089.38  9047.79     (h = 20)</pre></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq2-special">
+  <div class="fam-top"><h3>Special matrices: zeros, ones, diag</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q4</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Create a 3×3 and a 3×4 matrix of zeros, a 3×3 and a 5×3 matrix of ones, a 4×6 matrix where every element is π, and use diag for a matrix whose diagonal is 1, 2, 3.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p><code>zeros(r,c)</code> and <code>ones(r,c)</code> make r×c tables; one number means square. Any value = that value × <code>ones</code>.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">a = zeros(3)        % 3x3 zeros
+b = zeros(3,4)      % 3 rows, 4 columns
+c = ones(3)
+d = ones(5,3)
+e = pi*ones(4,6)    % every element = 3.1416
+f = diag([1 2 3])</pre>
+      <pre class="out">f =
+     1     0     0
+     0     2     0
+     0     0     3</pre></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq2-dc">
+  <div class="fam-top"><h3>Variable DC source and variable load: min, average, max current</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q5</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">A DC source can be set between 100 and 110 V and feeds a resistive load from 10 kΩ to 100 kΩ in steps of 10 kΩ. Calculate every expected current and load power. Find the minimum, average and maximum current. Draw the circuit and the flowchart.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Two variables at once again, so <code>meshgrid</code>. Assume 1 V steps. I = V/R and P = V·I element by element.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">[V, R] = meshgrid(100:1:110, 10e3:10e3:100e3);   % 10e3 = 10 000 ohm
+I = V./R;                    % every current
+P = V.*I;                    % every power
+Imin = min(min(I))
+Iavg = mean(mean(I))
+Imax = max(max(I))</pre>
+      <pre class="out">Imin = 1.0000e-03    (100 V on 100 kOhm)
+Iavg = 3.0754e-03
+Imax = 0.0110        (110 V on 10 kOhm)</pre>
+      <p>Flowchart: Start → define V and R → calculate I and P → find min, mean, max → print → End.</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq2-pv">
+  <div class="fam-top"><h3>Solar cell (PV): I-V and P-V curves, maximum power point</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q6, Q7 (also Sheet 3 Q10, Sheet 7 Q9–10)</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Q6: read the voltage and current table of a PV cell, calculate the power, draw the I-V and P-V curves in the same figure, and identify the maximum power point (MPP). Q7: the same for two irradiations (200 and 600 W/m²), each I-V on one figure and each P-V on another.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>P = V.*I. The MPP is where P is largest: <code>[Pmax, k] = max(P)</code>, and the voltage and current there are V(k) and I(k). Two y-axes (amps and watts) need <code>plotyy</code>.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">clear all, clc
+V = [0.0 0.624 1.248 1.872 2.497 3.121 3.745 4.369 4.7 4.934 5.165 5.336 ...
+     5.566 5.927 6.07 6.113 6.137 6.210 6.294 6.373 6.389 6.407];
+I = [0.124 0.122 0.120 0.118 0.116 0.114 0.112 0.110 0.103 0.10 0.091 0.085 ...
+     0.078 0.057 0.045 0.037 0.034 0.025 0.02 0.004 0.002 0.0];
+P = V.*I;                           % power at each point
+[P_max, k] = max(P)                 % the MPP and its position
+V_mpp = V(k), I_mpp = I(k)
+a = plotyy(V,I,V,P);                % I-V on the left axis, P-V on the right
+xlabel('Voltage (V)'), ylabel(a(1),'Current (A)'), ylabel(a(2),'Power (W)')
+title('I-V, PV characteristics of solar cell')
+text(V(k), I(k), 'MPP')             % mark the point</pre>
+      <pre class="out">P_max = 0.4934
+k = 10
+V_mpp = 4.9340
+I_mpp = 0.1000</pre>
+      <p>Q7 (two irradiations, same method for each table): at 200 W/m² the MPP is 33.0 W at 33 V, 1.0 A; at 600 W/m² it is 115.6 W at 34 V, 3.4 A. More light means much more current, so more power, at nearly the same voltage.</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq2-branch">
+  <div class="fam-top"><h3>Branch-current method, damaged resistors, sweeping E3 without loops</h3>
+    <div class="meta"><span class="pill cool">sheet only</span><span class="pill src">Sheet 2 Q8, Q9, Q10</span></div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <blockquote class="exam">Q8: compute the current in the 4 Ω resistor (the same circuit as the mesh example above) using the <b>Branch-Current</b> method, matrices only (answer 1.4 A). Q9: if each resistor is rated 3 W, which will be damaged? Q10: E3 changes from −20 V to 20 V in steps of 10 V. Using matrices only (no loop), find I<sub>R3</sub> for each E3 and give a two-column result [E3, I<sub>R3</sub>].</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Three unknowns: the real branch currents I1 (R1), I2 (R2, downwards), I3 (R3). Three equations: KCL at node c (I1 = I2 + I3) and KVL around each loop. For Q10, put one column per E3 value in B; <code>A\B</code> solves all columns at once.</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">R1 = 2;  R2 = 2;  R3 = 4;  E1 = 6;  E2 = 4;  E3 = 2;
+%  KCL at c:   I1 - I2 - I3 = 0
+%  loop 1:     R1*I1 + R2*I2 = E1 - E2
+%  loop 2:    -R2*I2 + R3*I3 = E2 + E3
+A = [1 -1 -1 ; R1 R2 0 ; 0 -R2 R3];
+B = [0 ; E1-E2 ; E2+E3];
+I = A\B                         % I(3) is the current in the 4-ohm resistor
+%% Q9: power in each resistor
+P = [R1 R2 R3].*(I').^2         % I^2 * R
+damaged = find(P > 3)           % which resistor is over 3 W
+%% Q10: E3 = -20 ... 20, matrix only
+E3v = -20:10:20;
+Bm = [zeros(1,5) ; (E1-E2)*ones(1,5) ; E2+E3v];   % one column per E3
+Im = A\Bm;                      % solves all 5 at once
+Result = [E3v' Im(3,:)']        % column 1: E3, column 2: I in R3</pre>
+      <pre class="out">I =
+    1.2000
+   -0.2000
+    1.4000
+P =
+    2.8800    0.0800    7.8400
+damaged = 3                      (R3 takes 7.84 W > 3 W)
+Result =
+   -20    -3
+   -10    -1
+     0     1
+    10     3
+    20     5</pre>
+      <p>Same answer as the mesh method (I1 = 1.2, I3 = I2<sub>mesh</sub> = 1.4). The −0.2 A means R2's current really flows upwards.</p></li>
+  </ol>
+</article>
+
+<article class="fam sq" id="sq2-nodal">
+  <div class="fam-top"><h3>Nodal analysis: DC circuit and AC circuit</h3>
+    <div class="meta"><span class="pill warm">midterm 2025</span><span class="pill src">Sheet 2 Q12, Q14</span> Midterm 16-11-2025 Q3 (Q14)</div></div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>The question</div>
+      <img src="guide-img/n_s2q12.jpg" alt="Sheet 2 Q12: 10 V with 5 kOhm, 3 mA source, 3 kOhm, 4 kOhm between nodes, 2 mA source, 2 kOhm" style="margin-top:4px">
+      <img src="guide-img/s2_q14.jpg" alt="Sheet 2 Q14: 1 A at 40 degrees source, R1 = 3 ohm, XC = 2 ohm, XL = 4 ohm, R2 = 6 ohm, E2 = 12 V at 0 degrees" style="margin-top:8px;width:420px">
+      <blockquote class="exam">Q12: compute the current in the 4 kΩ resistor using Nodal Analysis. Q14: determine the voltage V (across X<sub>L</sub>) using Nodal Analysis.</blockquote></li>
+    <li><div class="st"><span class="sn">2</span>The idea</div>
+      <p>Nodal is the mirror of mesh: the unknowns are node voltages, the matrix holds <b>conductances</b> (1/R): diagonal = sum of 1/R touching that node, off-diagonal = minus 1/R between the two nodes. The right side = currents pushed into each node (a voltage source E in series with R counts as E/R).</p></li>
+    <li><div class="st"><span class="sn">3</span>The answer</div>
+      <pre class="code">%% Q12: DC nodal. Node 1 = left top, node 2 = right top
+R1 = 5e3;  R2 = 3e3;  R3 = 4e3;  R4 = 2e3;
+E = 10;  I2 = 3e-3;  I4 = 2e-3;            % 3 mA leaves node 1, 2 mA enters node 2
+Y = [1/R1+1/R2+1/R3   -1/R3 ;
+     -1/R3            1/R3+1/R4];
+I = [E/R1 - I2 ; I4];
+V = Y\I                                    % node voltages
+IR3 = (V(1) - V(2))/R3                     % current from node 1 to node 2
+%% Q14: AC nodal. Node 1 = top left, node 2 = between XC, XL and R2
+I1 = 1*(cosd(40) + j*sind(40));            % 1 A at 40 degrees
+E2 = 12;  R1 = 3;  R2 = 6;  ZC = -2j;  ZL = 4j;
+Y = [1/R1+1/ZC   -1/ZC ;
+     -1/ZC       1/ZC+1/ZL+1/R2];
+Vn = Y\[I1 ; E2/R2];
+V = Vn(2)
+fprintf('V = %.4f %+.4fj = %.4f V at %.2f deg\n', real(V), imag(V), abs(V), angle(V)*180/pi)</pre>
+      <pre class="out">V =
+   -0.4762
+    2.5079
+IR3 = -7.4603e-04         (0.746 mA, flowing from node 2 to node 1)
+V =
+   4.8502 + 3.1827i
+V = 4.8502 +3.1827j = 5.8012 V at 33.27 deg</pre>
+      <div class="note tip"><b>CAPACITOR AND COIL AS IMPEDANCES</b>X<sub>C</sub> = 2 Ω → Z = −2j. X<sub>L</sub> = 4 Ω → Z = +4j. Then treat them exactly like resistors.</div></li>
+  </ol>
+</article>
