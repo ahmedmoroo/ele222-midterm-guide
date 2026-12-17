@@ -1,0 +1,113 @@
+<section class="lec" id="l4">
+<div class="lec-head">
+  <div class="num">Lecture 4</div>
+  <h2>Writing your own functions</h2>
+  <p>In the exam: <code>plossfun.m</code> in every mesh question (3 finals), and the user-defined function in the PF question (Lecture 6).</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>user-defined function</dt><dd>A function you write yourself, saved in its own M-file. Then you use it like <code>sqrt</code>.</dd>
+    <dt>input argument</dt><dd>A value you give to the function, inside the round brackets: <code>plossfun(I1, I2, R1, R2, R3)</code>.</dd>
+    <dt>output</dt><dd>A value the function gives back, on the left of <code>=</code>.</dd>
+    <dt>call</dt><dd>To use a function from another program. "The main program calls plossfun."</dd>
+    <dt>main program</dt><dd>The script you run (for example <code>mainQ2.m</code>). It calls the function file.</dd>
+    <dt>function file</dt><dd>An M-file that starts with the word <code>function</code>. Its <b>file name must equal the function name</b>.</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+
+  <div class="cmd">
+    <h4><code>function [out1, out2] = name(in1, in2)</code> · the first line of a function file</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Says: this file is a function called <i>name</i>; it takes <i>in1, in2</i> and gives back <i>out1, out2</i>. The lines below compute the outputs. Finish with <code>end</code>.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">%% saved as  powerS.m   (file name = function name)
+function [S, pf] = powerS(P, Q)
+S  = sqrt(P.^2 + Q.^2);      % apparent power
+pf = P./S;                   % power factor
+end</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Write each file under its own heading on paper, for example "File 1: plossfun.m" and "File 2: mainQ2.m".</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>[a, b] = name(x, y)</code> · call a function from the main program</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Sends x and y in, and puts the two answers into a and b. The names in the main program don't have to match the names inside the function; only the <b>order</b> matters.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">%% main.m
+clear all, clc
+[S, pf] = powerS(1370e3, 550e3)     % hour 1 of the feeder</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">S =
+   1.4763e+06
+pf =
+    0.9280</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Inside a loop, store each answer with an index: <code>[P1(k), P2(k), P3(k)] = plossfun(…)</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="note trap"><b>THE THREE RULES THAT COST MARKS</b>1) The file name must be the function name (<code>plossfun.m</code> holds <code>function … = plossfun(…)</code>). 2) The function file and the main program must be in the same folder. 3) A function can't see the main program's variables. Anything it needs must go in through the brackets.</div>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-plossfun">
+  <div class="fam-top">
+    <h3>The plossfun.m function (losses in three resistors)</h3>
+    <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Midterm 2020 Q2 model answer</span> part of Final 2021 Q2, 2022 Q2, 2024 Q5 · the full question is in <a href="#q-mesh">Lecture 7</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2021, 2022, 2024</span>…at each value of the supply voltage calculate the power losses in the three resistances (PlossR1, PlossR2 and PlossR3). The power losses in the three resistances should be calculated in a <mark>user defined function M-file named (plossfun.m)</mark> while the remaining calculations are executed in the main program named (mainQ2.m).</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Power lost in a resistor = I² × R. R1 carries I1, R3 carries I2, and the shared R2 carries I1 − I2 (from the <a href="#l2">mesh method</a>). The function takes the two loop currents and three resistances, and gives back three losses.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>First line: 3 outputs, 5 inputs.</li><li>One line per loss.</li><li>Test it from a main program with I1 = 1.2 A, I2 = 1.4 A (the Lecture 2 answer).</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">%% File 1: plossfun.m
+function [PlossR1, PlossR2, PlossR3] = plossfun(I1, I2, R1, R2, R3)
+PlossR1 = I1^2 * R1;           % R1 carries loop current I1
+PlossR2 = (I1-I2)^2 * R2;      % R2 is shared: it carries I1 - I2
+PlossR3 = I2^2 * R3;           % R3 carries loop current I2
+end</pre>
+      <pre class="code">%% File 2: mainQ2.m  (a quick test)
+clear all, clc
+R1 = 2;  R2 = 2;  R3 = 4;
+I1 = 1.2;  I2 = 1.4;           % from the Lecture 2 mesh example
+[P1, P2, P3] = plossfun(I1, I2, R1, R2, R3)</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave):</p>
+      <pre class="out">P1 =
+    2.8800
+P2 =
+    0.0800
+P3 =
+    7.8400</pre>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Always called from inside a loop that sweeps a source voltage. See <a href="#q-mesh">Lecture 7</a>.</li><li>The main program may be named <code>mainQ2.m</code> or <code>mainploss.m</code>. Use the name the question gives.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Quiz (Ch 4 &amp; 5): write a function <code>deltay.m</code> that converts a delta of R1, R2, R3 to star (RA = R1R3/ΣR, RB = R1R2/ΣR, RC = R2R3/ΣR). Call it with 10, 20, 30 Ω.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">%% deltay.m
+function [RA, RB, RC] = deltay(R1, R2, R3)
+S  = R1 + R2 + R3;             % sum of the three
+RA = R1*R3/S;
+RB = R1*R2/S;
+RC = R2*R3/S;
+end
+
+%% mainDeltay.m
+clear all, clc
+[RA, RB, RC] = deltay(10, 20, 30)</pre>
+        <pre class="out">RA = 5      RB = 3.3333      RC = 10</pre>
+      </div></details>
+    </li>
+  </ol>
+</article>
+</section>

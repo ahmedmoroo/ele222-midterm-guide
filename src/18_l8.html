@@ -1,0 +1,97 @@
+<section class="lec" id="l8">
+<div class="lec-head">
+  <div class="num">Lecture 8</div>
+  <h2>Interpolation and curve fitting (short)</h2>
+  <p>In the exam: <b>never asked in a final so far</b> (2021–2024). It was in Midterm 2020 Q3. Spend 20 minutes here at most, after everything else.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>interpolation</dt><dd>Estimating a value <b>between</b> measured points. "What is y at x = 15 if I measured at 10 and 20?"</dd>
+    <dt>linear</dt><dd>Joining the points with straight lines.</dd>
+    <dt>spline</dt><dd>Joining the points with a smooth curve instead.</dd>
+    <dt>curve fitting</dt><dd>Finding one formula (a polynomial) that passes close to all the points.</dd>
+    <dt>polynomial</dt><dd>A formula like a·x + b (1st order) or a·x³ + b·x² + c·x + d (3rd order).</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+  <div class="cmd">
+    <h4><code>interp1(x, y, xnew, 'linear')</code> / <code>'spline'</code> · estimate between points</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Given measured x and y, gives y at a new x. <code>'linear'</code> (the default) uses straight lines; <code>'spline'</code> uses a smooth curve.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">x = 10:10:100;
+y = [23 45 60 82 111 140 167 198 200 220];
+Fa = interp1(x, y, 15, 'linear')     % halfway between 23 and 45
+Fb = interp1(x, y, 15, 'spline')</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">Fa =
+    34
+Fb =
+   35.9547</pre></div>
+    </div>
+  </div>
+  <div class="cmd">
+    <h4><code>p = polyfit(x, y, n)</code>, <code>polyval(p, xnew)</code> · fit a polynomial</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p><code>polyfit</code> finds the coefficients of the best polynomial of order n, highest power first. <code>polyval</code> uses those coefficients to compute y at any x.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">d = polyfit(x, y, 1)         % straight line: y = d(1)*x + d(2)
+y75 = polyval(d, 75)         % the line's value at x = 75</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">d =
+    2.3224   -3.1333
+y75 =
+  171.0467</pre></div>
+      <div class="k">Read it</div><div class="v"><p>The best line is y = 2.3224·x − 3.1333.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="part-title">EXAM QUESTION (MIDTERM ONLY)</div>
+
+<article class="fam" id="q-fit">
+  <div class="fam-top">
+    <h3>Interpolation and curve fitting on a data table</h3>
+    <div class="meta"><span class="pill cool">0 of 4 finals</span><span class="pill src">Lecture 8 example</span> Midterm 2020 Q3</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/l8_mid20_q3.jpg" alt="Midterm 2020 Q3: data table and parts a to f" style="margin-top:4px">
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Parts (a)–(c): estimate y at x = 15 two ways and plot them. Parts (d)–(f): fit a 1st and a 3rd order polynomial and plot both against the data.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Type x and y.</li><li><code>interp1</code> twice (linear, spline).</li><li><code>polyfit</code> with n = 1 and n = 3, <code>polyval</code> on a fine x grid, <code>plot</code>.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+x = 10:10:100;
+y = [23, 45, 60, 82, 111, 140, 167, 198, 200, 220];
+%% (a)-(c) interpolation at x = 15
+Fa = interp1(x, y, 15, 'linear')
+Fb = interp1(x, y, 15, 'spline')
+plot(x, y, '--o', 15, Fa, 'x', 15, Fb, '*'), grid on
+legend('original data', 'linear', 'spline')
+%% (d)-(f) 1st and 3rd order fits
+d = polyfit(x, y, 1)
+e = polyfit(x, y, 3)
+xx = 10:5:100;                       % finer x for smooth curves
+figure
+plot(x, y, 'o', xx, polyval(d,xx), '--', xx, polyval(e,xx), ':'), grid on
+legend('original data', '1st order fit', '3rd order fit')</pre>
+      <pre class="out">Fa = 34
+Fb = 35.9547
+d =  2.3224   -3.1333
+e = -0.0003    0.0525    0.0503   20.2667</pre>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists</div>
+      <ul class="tw"><li>None in finals yet. If it comes, it will look like this question.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Using the 1st order fit d, estimate y at x = 75.</p>
+      <details><summary>Show the answer</summary><div class="in"><pre class="code">polyval(d, 75)     % 171.0467</pre></div></details>
+    </li>
+  </ol>
+</article>
+</section>

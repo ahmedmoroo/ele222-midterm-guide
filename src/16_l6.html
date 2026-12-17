@@ -1,0 +1,423 @@
+<section class="lec" id="l6">
+<div class="lec-head">
+  <div class="num">Lecture 6</div>
+  <h2>Making decisions: if, switch, logic and find</h2>
+  <p>In the exam: truth tables (every final has one), the PF / lead / lag detector (2 finals), and two rectifier questions that use <code>find</code>.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>condition</dt><dd>A question with a yes/no answer, like <code>x > 10</code>. MATLAB answers 1 for true (yes) and 0 for false (no).</dd>
+    <dt>== ~= &lt; &gt; &lt;= &gt;=</dt><dd>Equal, not equal, less, greater, less or equal, greater or equal. Note: <code>==</code> compares, a single <code>=</code> stores.</dd>
+    <dt>&amp; | ~</dt><dd>AND, OR, NOT. <code>a &amp; b</code> is 1 only if both are 1. <code>a | b</code> is 1 if either is 1. <code>~a</code> flips 1↔0.</dd>
+    <dt>&amp;&amp; ||</dt><dd>The same as &amp; and |, but for single values inside <code>if</code> and <code>while</code>. The doctor uses both.</dd>
+    <dt>Boolean function</dt><dd>A logic formula. x' (x with a dash) means NOT x, xy means x AND y, x+y means x OR y. In MATLAB: <code>~x</code>, <code>x&amp;y</code>, <code>x|y</code>.</dd>
+    <dt>truth table</dt><dd>A table of the output for every possible combination of inputs. 2 inputs → 4 rows, 3 inputs → 8 rows.</dd>
+    <dt>flowchart</dt><dd>A drawing of a program's steps. Oval = start/end, parallelogram = input/output, rectangle = calculation, diamond = decision (yes/no).</dd>
+    <dt>power factor</dt><dd>PF = cos θ, θ = angle between voltage and current. Current ahead of voltage = leading; behind = lagging; θ = 0 = unity (UPF).</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+
+  <div class="cmd">
+    <h4><code>x &gt; 10</code>, <code>a &amp; b</code> · comparisons give 1s and 0s</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Compares element by element and gives 1 where it's true, 0 where it's false.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">a = [1 2 3 4 5];
+b = [-2 0 2 4 6];
+a < b                 % is each element of a smaller than b?</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">ans =
+     0     0     0     0     1</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Logic gates: <code>F = (x&amp;y) | (x&amp;~y) | (~y&amp;z)</code> is F = xy + xy' + y'z.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>find(condition)</code> · where is it true?</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Gives the <b>positions</b> where the condition is true. To get the <b>values</b> there, put the condition inside the brackets: <code>x(x &gt; 10)</code>.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">current = [8 11 9 13 12 15 14];
+reject = find(current >= 10)       % positions of currents of 10 A or more
+vals = current(reject)             % the currents themselves</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">reject =
+     2     4     5     6     7
+vals =
+    11    13    12    15    14</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Rectifiers "using find, loops not allowed": find the points where the diode conducts and set only those. Also "no value found" checks: <code>if isempty(find(…))</code>. <code>isempty</code> is 1 if the list is empty.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>if … elseif … else … end</code> · choose what to do</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Runs the first block whose condition is true and skips the rest. <code>else</code> catches "none of the above". Every <code>if</code> needs an <code>end</code>.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">theta = 30;
+if theta == 0                  % first question
+   disp('UPF')
+elseif theta > 0               % otherwise, second question
+   disp('current leads')
+else                           % otherwise
+   disp('current lags')
+end</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">current leads</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Input checking ("if the user enters a value not 1 or 0, warn and let them re-enter") and the UPF / lead / lag decision.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>switch … case … otherwise … end</code> · choose by value</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Looks at one variable and runs the <code>case</code> that matches its value. <code>otherwise</code> is like <code>else</code>.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">c = 2;
+switch c
+   case 1
+      disp('in phase')
+   case 2
+      disp('current leads')
+   case 3
+      disp('current lags')
+   otherwise
+      disp('not a valid case')
+end</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">current leads</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Final 2023: "the three cases can be entered using switch-case… case 1 for UPF, case 2 for leads, case 3 for lags".</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>return</code> · stop the program here</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Ends the program immediately. Nothing after it runs.</p></div>
+      <div class="k">In the exam</div><div class="v"><p>"If the user enters a wrong value again, the program should be breaked": print the message, then <code>return</code>.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-truth">
+  <div class="fam-top">
+    <h3>Truth table of F = xy + xy' + y'z with input checking + flowchart</h3>
+    <div class="meta"><span class="pill hot">truth tables: 4 of 4 finals</span><span class="pill src">Sheet 6 Q8 (+ Q2 input check), word for word</span> Final 2022 Q3 · Midterm 2025 Q4 · the 5-NAND version is in <a href="#q-nand">Lecture 7</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2022 · Q3</span>For the following Boolean function write a MATLAB M-file program to display the complete truth table of the function. The output should be computed as given in the Boolean function. The three inputs x, y and z should be entered by the user and should be <mark>either 1 or 0, otherwise the program breaked</mark>. <mark>Draw the flowchart.</mark> &nbsp; F = xy + xy' + y'z</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Three jobs: (1) read x, y, z and check each one is 1 or 0 (one second chance, then stop); (2) compute F for the entered values; (3) print all 8 rows of the truth table. For the table, list all 8 combinations as columns and compute F for all of them in one line.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Input-check block for x. Copy it for y and z (only the letter changes).</li><li>Translate F: xy → <code>x&amp;y</code>, y' → <code>~y</code>, + → <code>|</code>.</li><li>Columns X, Y, Z = the binary counting 000 to 111.</li><li>Print with a <code>disp</code> heading and <code>fprintf</code>.</li><li>Draw the flowchart.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+disp('Enter the values of the three inputs x, y and z (1 or 0)')
+%% ---- input x ----
+x = input('The value of variable x = ');
+if x~=1 && x~=0                                 % not 1 and not 0 means wrong
+   disp('Not allowed value, please re-enter a correct value of x (1 or 0)')
+   x = input('The value of variable x = ');     % second chance
+   if x~=1 && x~=0                              % still wrong
+      disp('Not allowed value, the program should be breaked')
+      return                                    % stop the program
+   end
+end
+%% ---- input y (same block, letter y) ----
+y = input('The value of variable y = ');
+if y~=1 && y~=0
+   disp('Not allowed value, please re-enter a correct value of y (1 or 0)')
+   y = input('The value of variable y = ');
+   if y~=1 && y~=0
+      disp('Not allowed value, the program should be breaked')
+      return
+   end
+end
+%% ---- input z (same block, letter z) ----
+z = input('The value of variable z = ');
+if z~=1 && z~=0
+   disp('Not allowed value, please re-enter a correct value of z (1 or 0)')
+   z = input('The value of variable z = ');
+   if z~=1 && z~=0
+      disp('Not allowed value, the program should be breaked')
+      return
+   end
+end
+%% ---- output for the entered values ----
+F = (x&y) | (x&~y) | (~y&z);                    % F = xy + xy' + y'z
+fprintf('x=%d  y=%d  z=%d   -->   F=%d\n', x, y, z, F)
+%% ---- complete truth table ----
+X = [0;0;0;0;1;1;1;1];                          % all 8 combinations, as columns
+Y = [0;0;1;1;0;0;1;1];
+Z = [0;1;0;1;0;1;0;1];
+FT = (X&Y) | (X&~Y) | (~Y&Z);                   % F for all 8 rows at once
+disp('   x   y   z   ||   F')
+fprintf('%4d%4d%4d   ||%4d\n', [X Y Z FT]')</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave). A normal run:</p>
+      <pre class="out">Enter the values of the three inputs x, y and z (1 or 0)
+The value of variable x = 1
+The value of variable y = 0
+The value of variable z = 1
+x=1  y=0  z=1   -->   F=1
+   x   y   z   ||   F
+   0   0   0   ||   0
+   0   0   1   ||   1
+   0   1   0   ||   0
+   0   1   1   ||   0
+   1   0   0   ||   1
+   1   0   1   ||   1
+   1   1   0   ||   1
+   1   1   1   ||   1</pre>
+      <p>A run with wrong values:</p>
+      <pre class="out">The value of variable x = 5
+Not allowed value, please re-enter a correct value of x (1 or 0)
+The value of variable x = 1
+The value of variable y = 1
+The value of variable z = 3
+Not allowed value, please re-enter a correct value of z (1 or 0)
+The value of variable z = 3
+Not allowed value, the program should be breaked</pre>
+      <p><b>The flowchart</b> (draw this on paper):</p>
+      <div class="fc">
+        <div class="n t">Start</div><div class="ar">↓</div>
+        <div class="n io"><span>Input x</span></div><div class="ar">↓</div>
+        <div class="n d">Is x 1 or 0?</div>
+        <div class="side">No → print warning, input x again → still not 1 or 0? → print "program breaked" → End</div>
+        <div class="ar">↓ yes</div>
+        <div class="n proc">Repeat the same for y and z</div><div class="ar">↓</div>
+        <div class="n proc">F = xy + xy' + y'z</div><div class="ar">↓</div>
+        <div class="n io"><span>Print F and the truth table</span></div><div class="ar">↓</div>
+        <div class="n t">End</div>
+      </div>
+      <div class="note tip"><b>HOW TO WRITE 000 TO 111 FAST</b>Column z alternates 0 1 0 1…, column y goes in pairs 0 0 1 1…, column x in fours 0 0 0 0 1 1 1 1. That is binary counting from 0 to 7.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>The checking can be "one second chance then break" (this one, with <code>if</code>) or "keep asking until correct" (with <code>while</code>, in <a href="#q-nand">Lecture 7</a>).</li><li>Different functions: XOR F = A'B + AB' (2022, 2023 Simulink), the 5-NAND circuit (2021, 2024).</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Final 2021 Simulink Q4 uses F = x(x + y' + z). Write the one line for its truth table column. What do you notice?</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">F2 = X & (X | ~Y | Z)          % x AND (x OR y' OR z)</pre>
+        <pre class="out">F2 = 0 0 0 0 1 1 1 1</pre>
+        <p>F2 is the same as x. If x = 1 the bracket is already 1; if x = 0 the AND gives 0. The function simplifies to F = x.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-pf">
+  <div class="fam-top">
+    <h3>Power factor detector: UPF, leading or lagging from v(t) and i(t)</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">New in 2023, repeated in 2024</span> Final 2023 Q1b–d · Final 2024 Q6</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_23_q1b.jpg" alt="Three cases: current in phase, current leads by theta, current lags by theta" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2023 · Q1b</span>Write a MATLAB M-file to accept any two vectors of random values of V and I with time (for example t = 0:pi/10<sup>6</sup>:4*pi, V = 10*sin(t) and I = 5*sin(t ± θ)), which are accepted from a <mark>user defined function</mark> M-file named Q1b_VI_values_with_time.m. Then the main program can identify the angle between voltage and current and the case (UPF, Leads, Lags). The three cases are entered using <mark>switch-case</mark> (case 1 for UPF, case 2 for Leads, case 3 for Lags). The user selects the case when the main program asks. Use input and fprintf.</blockquote>
+      <blockquote class="exam"><span class="yr">Final 2023 · Q1c and Q1d</span>(c) If the voltage is measured from a practical circuit of <mark>unknown frequency</mark> (a pure sine wave), add the commands to identify and print the supply frequency. (d) Now the voltage is <mark>distorted</mark> (like 10 sin ωt − 4 sin 2ωt − 3 sin 4ωt). How can its frequency be measured? Add the needed commands.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Look at the first cycle and find where V reaches its peak and where I reaches its peak. The time difference between the two peaks is the phase shift θ. If I peaks <b>earlier</b>, the current leads; if later, it lags; if at the same moment, UPF. You must <b>not</b> use the θ that made the data. The program has to measure it.</p>
+      <img src="guide-img/pl_pf.png" alt="V and I in phase, I leading (peaks first), I lagging (peaks later)">
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>File 1, a function: given a case number c, return t, V, I. Use <code>switch</code> to make I in phase, leading or lagging.</li><li>File 2, the main program: ask for c with <code>input</code>, call the function.</li><li>Keep the first cycle: <code>k = find(t &lt;= 2*pi)</code>. Peaks: <code>[Vm, a] = max(V(k))</code>, <code>[Im, b] = max(I(k))</code>.</li><li>θ = (t(a) − t(b)) in degrees; PF = cos θ; <code>if/elseif/else</code> picks the case.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">%% File 1: Q1b_VI_values_with_time.m  (user defined function)
+function [t, V, I] = Q1b_VI_values_with_time(c)
+t = 0:pi/10^6:4*pi;            % two cycles
+theta = pi/6;                  % assumed angle: 30 degrees
+V = 10*sin(t);
+switch c
+   case 1
+      I = 5*sin(t);            % in phase (UPF)
+   case 2
+      I = 5*sin(t+theta);      % current leads
+   case 3
+      I = 5*sin(t-theta);      % current lags
+end
+end</pre>
+      <pre class="code">%% File 2: Q1b_main.m  (main program)
+clear all, clc
+c = input('Select the case (1 for UPF, 2 for Leads, 3 for Lags) = ');
+[t, V, I] = Q1b_VI_values_with_time(c);   % load t, V and I for that case
+k = find(t <= 2*pi);                      % samples in the first cycle only
+[Vm, a] = max(V(k));                      % a = position of the peak of V
+[Im, b] = max(I(k));                      % b = position of the peak of I
+theta = (t(a) - t(b))*180/pi;             % shift of I relative to V, in degrees
+PF = cos(theta*pi/180);
+if abs(theta) < 0.1                       % about zero: in phase
+   disp('Case 1: the current is in phase with the voltage (UPF)')
+   fprintf('Phase shift = %5.2f degree,  PF = %5.3f\n', theta, PF)
+elseif theta > 0                          % I peaked first: leading
+   disp('Case 2: the current leads the voltage')
+   fprintf('Phase shift = %5.2f degree,  PF = %5.3f leading\n', theta, PF)
+else                                      % I peaked later: lagging
+   disp('Case 3: the current lags the voltage')
+   fprintf('Phase shift = %5.2f degree,  PF = %5.3f lagging\n', abs(theta), PF)
+end</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave, cases 2 and 3):</p>
+      <pre class="out">Select the case (1 for UPF, 2 for Leads, 3 for Lags) = 2
+Case 2: the current leads the voltage
+Phase shift = 30.00 degree,  PF = 0.866 leading
+
+Select the case (1 for UPF, 2 for Leads, 3 for Lags) = 3
+Case 3: the current lags the voltage
+Phase shift = 30.00 degree,  PF = 0.866 lagging</pre>
+      <p><b>(c) Unknown frequency, pure sine.</b> One period = the time between two upward zero crossings (where V goes from negative to zero or positive). Here t is in seconds:</p>
+      <pre class="code">k = find(V(1:end-1) < 0 & V(2:end) >= 0);   % points where V rises through zero
+T = t(k(2)) - t(k(1));                      % one period (s)
+f = 1/T;
+fprintf('The supply frequency = %6.2f Hz\n', f)</pre>
+      <p><b>(d) Distorted wave.</b> A distorted wave can cross zero several times per cycle, so use the <b>highest peaks</b> instead. They happen once per cycle:</p>
+      <pre class="code">k = find(V >= 0.999*max(V));     % samples at the highest peak of every cycle
+p = k(1);                        % first peak
+for n = 2:length(k)
+   if k(n) - k(n-1) > 1          % a jump in position = the next cycle's peak
+      p = [p k(n)];              % add it to the list
+   end
+end
+T = t(p(2)) - t(p(1));           % time between two highest peaks = one period
+f = 1/T;
+fprintf('The voltage frequency = %6.2f Hz\n', f)</pre>
+      <pre class="out">The supply frequency =  50.00 Hz        (tested with a 50 Hz sine)
+The voltage frequency =  60.02 Hz       (tested with the distorted 60 Hz wave)</pre>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>2024 Q6: there is no function file. The <b>first program</b> asks the user for t, Vmax, Imax and θ with <code>input</code> and plots v and i. The <b>second program</b> reads t, v, i and finds the PF and its type without using θ. Programs run one after the other share the same variables, so program 2 simply uses t, v, i.</li></ul>
+      <pre class="code">%% 2024 first program
+t = input('Enter the time vector t = ');          % e.g. 0:pi/10^6:4*pi
+Vmax = input('Enter the maximum voltage Vmax = ');
+Imax = input('Enter the maximum current Imax = ');
+theta = input('Enter the angle theta (degree, + leads, - lags) = ');
+v = Vmax*sin(t);
+i = Imax*sin(t + theta*pi/180);
+plot(t,v,t,i,'--'), grid on, legend('v','i')
+%% 2024 second program: the same lines as Q1b_main.m from "k = find(...)" down,
+%% using v and i instead of V and I (and never using theta)</pre>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>If the current lags by 45°, what does the program print? Which line decides "lagging"?</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="out">Case 3: the current lags the voltage
+Phase shift = 45.00 degree,  PF = 0.707 lagging</pre>
+        <p>The current peaks later, so t(b) &gt; t(a) and theta is negative (−45, checked in Octave). The <code>else</code> branch runs.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-diode">
+  <div class="fam-top">
+    <h3>Practical half-wave rectifier (0.7 V diode) using find, no loops</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2022</span> Final 2022 Q5</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_22_q5.jpg" alt="Half-wave rectifier: one diode in series with load R; input vi = Vm sin wt" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2022 · Q5</span>A simple uncontrolled half-wave rectifier. The diode is an open circuit in reverse bias and a closed circuit with a <mark>series battery of 0.7 V</mark> in forward bias. Write a MATLAB M-file to draw the input voltage, output voltage and load current for 4 cycles (calculation not required). Use subplot to show the three waveforms in the same figure. If needed assume any data. <mark>Solve using find, repetition loops not allowed.</mark></blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>The diode conducts only when vi is above 0.7 V. Then vo = vi − 0.7. Otherwise vo = 0. Start with vo all zeros, use <code>find</code> to get the points where vi &gt; 0.7, and fill only those.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Assume Vm = 10 V, f = 50 Hz, R = 100 Ω ("assume any data").</li><li>t for 4 cycles: 0 to 4T.</li><li><code>vo = zeros(…)</code>, <code>k = find(vi &gt; 0.7)</code>, <code>vo(k) = vi(k) − 0.7</code>.</li><li>iL = vo/R, then 3 subplots.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+Vm = 10;  f = 50;  R = 100;            % assumed data
+T  = 1/f;                              % one period = 0.02 s
+t  = 0:T/500:4*T;                      % 4 cycles, 500 points per cycle
+vi = Vm*sin(2*pi*f*t);                 % input voltage
+vo = zeros(1, length(t));              % start: diode off everywhere (vo = 0)
+k  = find(vi > 0.7);                   % points where the diode is forward biased
+vo(k) = vi(k) - 0.7;                   % there: input minus the 0.7 V drop
+iL = vo/R;                             % load current
+subplot(3,1,1), plot(t,vi), grid on, title('Input voltage vi')
+subplot(3,1,2), plot(t,vo), grid on, title('Output voltage vo')
+subplot(3,1,3), plot(t,iL), grid on, title('Load current iL'), xlabel('t (s)')</pre>
+      <p><code>zeros(1,n)</code> makes a row of n zeros. Peak output = 10 − 0.7 = 9.3 V, peak current = 0.093 A (checked in Octave).</p>
+      <img src="guide-img/pl_diode.png" alt="Input sine; output only positive halves reduced by 0.7 V; current same shape">
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>"Loops not allowed" is the key rule. A <code>for</code> with <code>if</code> would lose marks even though it works.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Make it a full-wave rectifier (both half-cycles conduct, each with a 0.7 V drop), still without loops.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">vo = zeros(1, length(t));
+k  = find(abs(vi) > 0.7);              % conducts on both halves
+vo(k) = abs(vi(k)) - 0.7;              % output is always positive</pre>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-bridge">
+  <div class="fam-top">
+    <h3>3-phase full-bridge rectifier waveforms (MATLAB)</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2021, later solved in Lecture 7</span> Final 2021 Q6 · the Simulink version is in <a href="#q-sim-bridge">Simulink 4</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/sim_q3_rect3.jpg" alt="3-phase bridge of six diodes D1 to D6 feeding a load, with source and output waveforms" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2021 · Q6</span>The three-phase full-bridge rectifier has a balanced three-phase source with phase sequence a-b-c; source and diodes are ideal. Write a MATLAB M-file to draw the input voltage, output voltage and the current of phase a (<mark>calculation not required</mark>). Use subplot to display the three figures in the same window. One complete cycle is enough. If needed assume any data.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>At every moment, the bridge connects the load to the <b>largest line-to-line voltage</b>. So vo = the biggest of |vab|, |vbc|, |vca|. Phase a's current: when phase a is the highest phase, its top diode (D1) carries +io; when it is the lowest phase, its bottom diode (D4) carries −io; otherwise zero.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Assume Vm = 100 V, R = 10 Ω, one cycle wt = 0 to 2π.</li><li>Three phase voltages 120° apart; three line voltages.</li><li><code>vo = max(abs([vab; vbc; vca]))</code>: max of each column = the largest at each moment.</li><li>Find which phase is highest/lowest at each moment and build ia.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+Vm = 100;  R = 10;                          % assumed data
+wt = 0:0.001:2*pi;                          % one cycle (angle in radians)
+van = Vm*sin(wt);
+vbn = Vm*sin(wt - 2*pi/3);                  % 120 degrees behind
+vcn = Vm*sin(wt + 2*pi/3);                  % 120 degrees ahead
+vab = van - vbn;   vbc = vbn - vcn;   vca = vcn - van;   % line voltages
+vo  = max(abs([vab; vbc; vca]));            % largest line voltage at each moment
+io  = vo/R;                                 % load current
+Vph = [van; vbn; vcn];                      % 3 rows: phases a, b, c
+[~, top] = max(Vph);                        % which phase is highest (1, 2 or 3)
+[~, bot] = min(Vph);                        % which phase is lowest
+ia = zeros(size(wt));
+ia(top==1) =  io(top==1);                   % a is highest: D1 conducts, +io
+ia(bot==1) = -io(bot==1);                   % a is lowest:  D4 conducts, -io
+subplot(3,1,1), plot(wt,van,wt,vbn,wt,vcn), grid on, title('Input phase voltages')
+subplot(3,1,2), plot(wt,vo), grid on, title('Output voltage vo')
+subplot(3,1,3), plot(wt,ia), grid on, title('Current of phase a'), xlabel('wt (rad)')</pre>
+      <p><code>[~, top] = max(…)</code>: the <code>~</code> means "I don't need the first answer (the value), only the second (the position)". Checked in Octave: vo ripples between 150 and 173.2 V (√3 × 100); ia is ±17.32 A and zero one third of the time.</p>
+      <img src="guide-img/pl_bridge.png" alt="Three phase voltages; output with six ripples per cycle; phase a current: positive block, zero, negative block, zero">
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Final 2022 asked the same circuit in Simulink with more outputs (all six line voltages and all diode currents). See <a href="#q-sim-bridge">Simulink 4</a>.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>What is the peak of ia if R = 20 Ω? How many ripples does vo have per cycle?</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <p>Peak ia = 173.2/20 = 8.66 A. vo has <b>6 ripples</b> per cycle (one per line-voltage peak), which is why it's called a six-pulse rectifier.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<div class="check">
+  <h3>Check yourself before Lecture 7</h3>
+  <p style="margin:4px 0 0">Sheet 6 Q1: <code>x = [1 10 42 6 ; 5 8 78 23 ; 56 45 9 13 ; 23 22 8 9]</code>. Find (a) the positions of the elements greater than 10, (c) their values, (f) the values between 10 and 40.</p>
+  <details><summary>Show the answer</summary><div class="in">
+    <pre class="code">k  = find(x > 10)'              % positions, counted down each column
+v  = x(x > 10)'                 % the values
+v2 = x(x > 10 & x < 40)'        % between 10 and 40</pre>
+    <pre class="out">k  =   3   4   7   8   9  10  14  15
+v  =  56  23  45  22  42  78  23  13
+v2 =  23  22  23  13</pre>
+    <p>Positions count down column 1 first (1, 2, 3, 4), then column 2 (5…8), and so on.</p>
+  </div></details>
+</div>
+</section>

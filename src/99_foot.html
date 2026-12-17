@@ -1,0 +1,46 @@
+<footer>
+  <p>ELE222 Finals Guide · built from Lectures 1–8, Sheets 1–7, the Simulink exercises and the finals of 2020/21 – 2023/24.<br>
+  All MATLAB answers were run in Octave to check the printed results. Plots are drawn from the same formulas.<br>
+  <a href="old-guide.html">Previous version of the guide</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  var KEY='ele222-done-v2';
+  var done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+  function refresh(){
+    var secs={};
+    document.querySelectorAll('.fam').forEach(function(f){
+      var s=f.closest('section.lec'); if(!s) return;
+      var id=s.id; secs[id]=secs[id]||{n:0,d:0}; secs[id].n++;
+      if(done[f.id]){secs[id].d++; f.classList.add('is-done');} else f.classList.remove('is-done');
+    });
+    Object.keys(secs).forEach(function(id){
+      var p=document.querySelector('[data-prog="'+id+'"]');
+      if(p) p.textContent=secs[id].d+' of '+secs[id].n+' questions done';
+      var b=document.querySelector('.bar a[data-sec="'+id+'"]');
+      if(b) b.classList.toggle('done',secs[id].n>0&&secs[id].d===secs[id].n);
+    });
+  }
+  document.querySelectorAll('.fam').forEach(function(f){
+    var row=document.createElement('label'); row.className='done-row';
+    var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!done[f.id];
+    cb.addEventListener('change',function(){ if(cb.checked) done[f.id]=1; else delete done[f.id]; save(); refresh(); });
+    row.appendChild(cb); row.appendChild(document.createTextNode(' I can do this without looking'));
+    f.appendChild(row);
+  });
+  document.querySelectorAll('pre.code').forEach(function(p){
+    var b=document.createElement('button'); b.className='copy'; b.type='button'; b.textContent='Copy';
+    b.addEventListener('click',function(){
+      if(navigator.clipboard) navigator.clipboard.writeText(p.textContent).then(function(){b.textContent='Copied'; setTimeout(function(){b.textContent='Copy';},1200);});
+    });
+    var w=document.createElement('div'); w.className='copywrap';
+    w.appendChild(b); p.parentNode.insertBefore(w,p);
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

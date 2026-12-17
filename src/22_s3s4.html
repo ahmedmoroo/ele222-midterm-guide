@@ -1,0 +1,262 @@
+<section class="lec" id="s3">
+<div class="lec-head">
+  <div class="num">Simulink 3</div>
+  <h2>Equations: sine waves, differential equations, complex numbers</h2>
+  <p>In the exam: v1 + v2 sine waves (2021), the Van der Pol equation (2023), adding complex currents (2024).</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>differential equation</dt><dd>An equation with derivatives, like y'' + y = 0. y' = dy/dt (rate of change), y'' = the derivative of y'.</dd>
+    <dt>Integrator 1/s</dt><dd>Input y'' → output y'. Another integrator: y' → y. A chain of integrators "undoes" the derivatives.</dd>
+    <dt>feedback</dt><dd>Taking an output and sending it back to an earlier block. Needed because the equation uses y to compute y''.</dd>
+    <dt>initial condition</dt><dd>The starting value an Integrator outputs at t = 0. Set inside the block.</dd>
+    <dt>rms</dt><dd>Root-mean-square, the "effective" AC value. For a sine, rms = peak/√2.</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The 4-step recipe for any differential equation</h3>
+  <ol style="margin:4px 0 0;padding-left:22px">
+    <li><b>Isolate the highest derivative</b> on the left: y'' = (everything else).</li>
+    <li><b>Draw a chain of Integrators</b>: y'' → [1/s] → y' → [1/s] → y.</li>
+    <li><b>Build the right-hand side</b> from y and y' with Gain, Product, Add/Subtract, Constant.</li>
+    <li><b>Feed it back</b> into the input of the first Integrator (that wire IS y''). Use Goto/From if the wires get messy.</li>
+  </ol>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-sim-harm">
+  <div class="fam-top">
+    <h3>Two sine waves v1, v2 and their sum on two Scopes</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 9 Q1, word for word</span> Final 2021 Part 2 Q1 · the MATLAB version is in <a href="#q-harm">Lecture 3</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q1</span>Two sine waves v1 = v1max sin(t) and v2 = v2max sin(3t) are created and plotted. The sum of the two waves is drawn in another figure with the two waves, to show the resulting odd-harmonic wave shape. Implement this from the blocks shown, connect the blocks correctly and write your notes on the block parameters. The two figures can be displayed on two measurement devices.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Two Sine Wave blocks (frequency 1 and 3 rad/s), an Add block for the sum, and two Scopes: one shows v1 and v2, the other shows v1, v2 and v1+v2. A Mux puts several signals on one Scope.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Sine 1: amplitude 100, frequency 1 rad/s. Sine 2: amplitude 100, frequency 3 rad/s.</li><li>Add (++) → v1+v2.</li><li>Mux(2) → Scope 1. Mux(3) → Scope 2. Stop time 4π.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <div class="chain"><span class="blk">Sine Wave: A=100, ω=1 rad/s</span><span class="to">→ v1</span></div>
+      <div class="chain"><span class="blk">Sine Wave: A=100, ω=3 rad/s</span><span class="to">→ v2</span></div>
+      <div class="chain"><span class="blk">v1</span><span class="blk">v2</span><span class="to">→</span><span class="blk">Add, signs ++</span><span class="to">→ v1+v2</span></div>
+      <div class="chain"><span class="blk">v1</span><span class="blk">v2</span><span class="to">→</span><span class="blk">Mux (2)</span><span class="to">→</span><span class="blk">Scope 1</span></div>
+      <div class="chain"><span class="blk">v1</span><span class="blk">v2</span><span class="blk">v1+v2</span><span class="to">→</span><span class="blk">Mux (3)</span><span class="to">→</span><span class="blk">Scope 2</span></div>
+      <p><b>Parameters to write:</b> Sine Wave "Sine type: time based, Amplitude = 100, Frequency = 1 (and 3) rad/s, Phase = 0". Add "List of signs = ++". Mux "Number of inputs = 2 (and 3)". Stop time = 4*pi (2 cycles of v1). Scope 2 looks like figure 2 in <a href="#q-harm">Lecture 3</a>.</p>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Followed by "show how To Workspace can be used" (<a href="#q-toworkspace">Simulink 1</a>).</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>How do you show 100 sin(t) + 30 sin(3t + π/2)?</p>
+      <details><summary>Show the answer</summary><div class="in"><p>Sine 2 with Amplitude = 30, Frequency = 3 rad/s, <b>Phase = pi/2</b>. The rest is the same.</p></div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-vdp">
+  <div class="fam-top">
+    <h3>Van der Pol equation y'' + μ(y² − 1)y' + y = 0 with Goto/From</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 8 + Exercise 6</span> Final 2023 Q3c</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2023 · Q3c</span>The following equation represents a second-order differential equation of a control circuit: y'' + μ(y² − 1)y' + y = 0. Implement this equation using MATLAB Simulink. Display on <mark>one scope the three signals y'', y' and y</mark>. Store the values of y on <mark>workspace</mark>. Use <mark>From and Goto</mark> to implement the feedback signal.</blockquote>
+      <img src="guide-img/sim_ex8.jpg" alt="Exercise 8 model: two integrators, product blocks for y squared times y dot, gain mu, subtract blocks feeding back" style="margin-top:8px">
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Step 1: y'' = −μ(y² − 1)y' − y. Two Integrators give y' and y. Build (y² − 1)·y' with two Product blocks and a Subtract, multiply by μ (Gain), and subtract it and y from zero to get y''.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Integrator 1: y'' → y'. Integrator 2: y' → y (initial condition 2, not 0, or nothing moves).</li><li>Goto [Y] after y; From [Y] wherever y is needed.</li><li>Product (y·y) → Subtract Constant 1 → Product with y' → Gain μ.</li><li>Sum with signs <code>--</code> of μ(y²−1)y' and y → this is y'' → back into Integrator 1.</li><li>Mux(3) of y'', y', y → Scope. y → To Workspace.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <div class="chain"><span class="blk">Sum (--)</span><span class="to">→ y'' →</span><span class="blk">Integrator 1/s</span><span class="to">→ y' →</span><span class="blk">Integrator 1/s (IC = 2)</span><span class="to">→ y →</span><span class="blk">Goto [Y]</span></div>
+      <div class="chain"><span class="blk">From [Y]</span><span class="blk">From [Y]</span><span class="to">→</span><span class="blk">Product (y·y)</span><span class="to">→</span><span class="blk">Subtract (+-) with Constant 1</span><span class="to">→ y²−1</span></div>
+      <div class="chain"><span class="blk">y²−1</span><span class="blk">y'</span><span class="to">→</span><span class="blk">Product</span><span class="to">→</span><span class="blk">Gain μ = 1</span><span class="to">→ 1st input of Sum (--)</span></div>
+      <div class="chain"><span class="blk">From [Y]</span><span class="to">→ 2nd input of Sum (--)</span></div>
+      <div class="chain"><span class="blk">y''</span><span class="blk">y'</span><span class="blk">y</span><span class="to">→</span><span class="blk">Mux (3)</span><span class="to">→</span><span class="blk">Scope</span></div>
+      <div class="chain"><span class="blk">From [Y]</span><span class="to">→</span><span class="blk">To Workspace: y_out, Array</span></div>
+      <p><b>Parameters to write:</b> Gain μ = 1 (assumed: "assume missing parameters"). Integrator 1 initial condition y'(0) = 0; Integrator 2 initial condition y(0) = 2. Sum: List of signs = <code>--</code> (it computes −μ(y²−1)y' − y). Goto and From: the same tag, [Y]. Scope: one input (the Mux), or 3 input ports.</p>
+      <div class="note trap"><b>TRAP</b>If both initial conditions are 0, y stays 0 forever and the Scope shows flat lines. Give y(0) a non-zero value.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Goto/From is required for the feedback. Using wires only loses that mark.</li><li>The first-order version from the guide: dy/dt = 4 sin(2t) − 10y uses one Integrator, a Sine Wave (A = 4, ω = 2) and a Gain 10 fed back with a minus sign.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>How would you change the model for y'' + 3y' + 2y = 0?</p>
+      <details><summary>Show the answer</summary><div class="in"><p>y'' = −3y' − 2y. Keep the two Integrators. Replace the product part with Gain 3 on y' and Gain 2 on y, both into the Sum with signs <code>--</code>.</p></div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-complex">
+  <div class="fam-top">
+    <h3>Add two complex currents and give the rms value</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2024</span> Final 2024 Q8 · 5 marks</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2024 · Q8</span>Two complex vector currents are given as i<sub>1</sub> = 10 + j20 and i<sub>2</sub> = 30∠−45°. Implement using MATLAB Simulink a circuit to add the two vectors and give the rms value of the total current.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Put each current in a Constant block as a complex number, add them, take the magnitude, divide by √2 for rms (if they're peak values), and show the result.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Constant 1 = <code>10+20i</code>. Constant 2 = <code>30*exp(-1i*45*pi/180)</code> (that is 30∠−45°).</li><li>Add (++).</li><li>Complex to Magnitude-Angle (or Abs) → magnitude.</li><li>Gain 1/sqrt(2) → rms → Display (or Scope).</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <div class="chain"><span class="blk">Constant: 10+20i</span><span class="blk">Constant: 30*exp(-1i*pi/4)</span><span class="to">→</span><span class="blk">Add ++</span><span class="to">→</span><span class="blk">Complex to Magnitude-Angle</span><span class="to">→ |i| →</span><span class="blk">Gain 1/sqrt(2)</span><span class="to">→</span><span class="blk">Display / Scope</span></div>
+      <p><b>Check the numbers</b> (computed in Octave):</p>
+      <pre class="out">i2      = 21.2132 - 21.2132i
+i_total = 31.2132 -  1.2132i
+|i_total| = 31.237 A,  angle = -2.23 degrees
+I_rms   = 31.237 / sqrt(2) = 22.088 A</pre>
+      <div class="note tip"><b>STATE YOUR ASSUMPTION</b>If i1 and i2 are peak values, I<sub>rms</sub> = 22.09 A. If they are already rms, the answer is 31.24 A and you leave out the 1/√2 gain. Write which one you assume.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Using the Complex to Real-Imag block to also show the real and imaginary parts of the total.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>What would i<sub>2</sub> = 30∠−45° be in real + imaginary form?</p>
+      <details><summary>Show the answer</summary><div class="in"><p>30·cos(−45°) + j·30·sin(−45°) = 21.21 − j21.21.</p></div></details>
+    </li>
+  </ol>
+</article>
+</section>
+
+<section class="lec" id="s4">
+<div class="lec-head">
+  <div class="num">Simulink 4</div>
+  <h2>Power electronics and control</h2>
+  <p>In the exam: SCR gate control (2023 and 2024), the 3-phase rectifier (2022), analysing a PID loop (2024).</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>SCR / thyristor</dt><dd>A diode that only turns on when it gets a gate pulse. It turns off when the current reaches zero.</dd>
+    <dt>firing angle α</dt><dd>The angle (0°–180°) in each cycle where the gate pulse turns the SCR on. Bigger α = less output.</dd>
+    <dt>rem(u, 360)</dt><dd>The remainder after dividing by 360. It turns an ever-growing angle into 0–360° for each cycle.</dd>
+    <dt>feedback loop</dt><dd>Output is measured and subtracted from the reference (the error) to correct the system.</dd>
+    <dt>step response</dt><dd>How a system's output reacts when its input suddenly jumps (a Step).</dd>
+  </dl>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-scr">
+  <div class="fam-top">
+    <h3>Half-wave SCR rectifier: gate control with a firing angle</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Exercise 9 (a), word for word</span> Final 2023 Q3b · Final 2024 Q9 (with a phase shift)</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/sim_q4_scr.jpg" alt="Half-wave SCR rectifier with gate control; supply and output waveforms with firing angle alpha" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2023 · Q3b</span>A half-wave controlled rectifier supplies a resistor load. The source is a pure sine wave. The thyristor is represented by a <mark>controlled switch</mark>, controlled by a gate control circuit which accepts a <mark>firing angle from 0 to 180</mark> and controls the output voltage. Implement using Simulink the gate control circuit. It accepts a firing angle and gives a control signal to the switch to connect or disconnect the resistor load to the supply.</blockquote>
+      <blockquote class="exam"><span class="yr">Final 2024 · Q9</span>The same, but the source is a sine wave <mark>with any shifting angle</mark>, and the input and output voltages must be displayed like the figure. Draw your Simulink model.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>The SCR conducts from α to 180° in every cycle. So: work out the angle of the supply right now (0–360°), and switch the sine through to the load only while α ≤ angle ≤ 180°. Otherwise the load gets 0.</p>
+      <img src="guide-img/pl_scr.png" alt="Supply sine, and load voltage that starts at alpha = 60 degrees in each positive half-cycle">
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Angle now: Clock (t) → Gain 360·f (degrees per second) → Math Function rem(u, 360).</li><li>Constant α (the firing angle input).</li><li>Mux[angle, α] → Fcn <code>(u(1)&gt;=u(2))&amp;&amp;(u(1)&lt;=180)</code> → 1 = ON, 0 = OFF.</li><li>Switch: top = sine, middle = gate signal, bottom = Constant 0.</li><li>Mux[vs, vo] → Scope with 2 sub-windows.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <div class="chain"><span class="blk">Clock</span><span class="to">→</span><span class="blk">Gain 360*50</span><span class="to">→</span><span class="blk">Math Function: rem, 2nd input Constant 360</span><span class="to">→ angle (0–360°)</span></div>
+      <div class="chain"><span class="blk">angle</span><span class="blk">Constant α (e.g. 60)</span><span class="to">→</span><span class="blk">Mux (2)</span><span class="to">→</span><span class="blk">Fcn: (u(1)&gt;=u(2))&amp;&amp;(u(1)&lt;=180)</span><span class="to">→ gate</span></div>
+      <div class="chain"><span class="blk">Sine Wave: A=100, ω=2*pi*50</span><span class="to">→ top</span><span class="blk">Switch (middle = gate, u2 &gt;= 0.5)</span><span class="to">← bottom</span><span class="blk">Constant 0</span></div>
+      <div class="chain"><span class="blk">Switch output = vo</span><span class="blk">vs</span><span class="to">→</span><span class="blk">Scope: 2 inputs, 2 sub-windows</span></div>
+      <p><b>Parameters to write:</b> Sine Wave amplitude 100, frequency 2π·50 = 314.16 rad/s. Gain = 360·50 = 18000 (degrees per second). Math Function set to rem. Constant α between 0 and 180. Switch: criteria <code>u2 &gt;= Threshold</code>, threshold 0.5. Stop time 0.04 s (2 cycles).</p>
+      <p><b>2024, with a phase shift φ</b>: the supply is Vm·sin(ωt + φ). Add a Constant φ (in degrees) to the Gain output <b>before</b> the rem block, so the angle is measured from the supply's own zero crossing. Set the Sine Wave's Phase to φ in radians.</p>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>2023: pure sine. 2024: sine with a phase shift, and you must also draw the model on the exam paper.</li><li>"Thyristor device not required to be used anyway": a Switch block is the SCR.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>What does the output look like for α = 0° and for α = 180°?</p>
+      <details><summary>Show the answer</summary><div class="in"><p>α = 0°: an ordinary half-wave rectifier (full positive halves). α = 180°: the SCR never conducts, so vo = 0.</p></div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-sim-bridge">
+  <div class="fam-top">
+    <h3>3-phase full-bridge rectifier in Simulink (no diode blocks)</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 9 Q3, word for word</span> Final 2022 Q8 · the MATLAB version is in <a href="#q-bridge">Lecture 6</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2022 · Q8</span>The three-phase full-bridge rectifier has a balanced source, sequence a-b-c, peak 100 V. Using Simulink, display v<sub>an</sub>, v<sub>bn</sub>, v<sub>cn</sub> on Scope-1. Find and display the line voltages v<sub>ab</sub>, v<sub>ac</sub>, v<sub>bc</sub>, v<sub>ba</sub>, v<sub>ca</sub>, v<sub>cb</sub> and the output voltage v<sub>o</sub> on Scope-2. With a 200 Ω resistive load, display the current i<sub>D</sub> on Scope-3. Finally, try to display the diode currents i<sub>D1</sub>…i<sub>D6</sub> and the phase-a current i<sub>a</sub>. Calculation not required.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Same idea as the MATLAB version: v<sub>o</sub> = the largest line voltage at each moment. The block chart has no "max" block, so build "the larger of two" with a Subtract and a Switch, and use it twice.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>3 Sine Waves, 120° apart → Mux → Scope-1.</li><li>3 Subtract blocks: vab, vbc, vca. Gain −1 gives vba, vcb, vac. All 6 + vo → Mux → Scope-2.</li><li>Abs of vab, vbc, vca, then two "max of two" cells → vo.</li><li>Gain 1/200 → iD → Scope-3.</li><li>Diode currents with Fcn + Product (the "try" part).</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <div class="chain"><span class="blk">Sine: A=100, ω=314.16, phase 0</span><span class="blk">phase −2*pi/3</span><span class="blk">phase +2*pi/3</span><span class="to">→ van, vbn, vcn →</span><span class="blk">Mux (3)</span><span class="to">→</span><span class="blk">Scope-1</span></div>
+      <div class="chain"><span class="blk">Subtract: van−vbn</span><span class="to">→ vab,</span><span class="blk">vbn−vcn</span><span class="to">→ vbc,</span><span class="blk">vcn−van</span><span class="to">→ vca;</span><span class="blk">Gain −1</span><span class="to">on each → vba, vcb, vac</span></div>
+      <p><b>"Max of two" cell</b> (a and b in, the larger out):</p>
+      <div class="chain"><span class="blk">Subtract a − b</span><span class="to">→ middle of</span><span class="blk">Switch (u2 &gt;= 0): top = a, bottom = b</span><span class="to">→ larger of a, b</span></div>
+      <div class="chain"><span class="blk">Abs(vab)</span><span class="blk">Abs(vbc)</span><span class="to">→</span><span class="blk">max cell</span><span class="to">→</span><span class="blk">max cell with Abs(vca)</span><span class="to">→ vo →</span><span class="blk">Gain 1/200</span><span class="to">→ iD →</span><span class="blk">Scope-3</span></div>
+      <p><b>Diode currents</b> (the "try" part): D1 conducts when van is the highest phase.</p>
+      <div class="chain"><span class="blk">Mux [van, vbn, vcn]</span><span class="to">→</span><span class="blk">Fcn: (u(1)&gt;=u(2))&amp;&amp;(u(1)&gt;=u(3))</span><span class="to">→</span><span class="blk">Product with iD</span><span class="to">→ iD1</span></div>
+      <p>D4 conducts when van is the lowest: Fcn <code>(u(1)&lt;=u(2))&amp;&amp;(u(1)&lt;=u(3))</code> → Product with iD → iD4. D3/D6 use vbn, D5/D2 use vcn the same way. Phase current: Subtract → i<sub>a</sub> = i<sub>D1</sub> − i<sub>D4</sub>.</p>
+      <p>The waveforms are the same as the MATLAB version in <a href="#q-bridge">Lecture 6</a> (vo between 150 and 173 V; here iD peaks at 173.2/200 = 0.87 A).</p>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>"Diodes not required": the circuit must be built from basic blocks, as above.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Why can we use only the three absolute values |vab|, |vbc|, |vca| instead of all six line voltages?</p>
+      <details><summary>Show the answer</summary><div class="in"><p>Because vba = −vab, vcb = −vbc, vac = −vca. The largest of the six is the largest of the three absolute values.</p></div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-pid">
+  <div class="fam-top">
+    <h3>Analyse a given PID feedback model and its output</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Exercise 7 (feedback loop) adapted</span> Final 2024 Q7 · 6 marks</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_24_q7.jpg" alt="Model: Step into a subtractor, Gain 20, PID, transfer function 1/(s^2+2s+4), Scope, with feedback from the output to the subtractor; output plot oscillates then settles" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2024 · Q7</span>The figure shows a simple Simulink model with the output shown. (a) Define the used blocks and the function of each. (b) From the output, identify the settings of the input source. (c) What happens if you change the subtractor to an adder? (d) Redraw the model with a modification that allows displaying the input and the output on the scope.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>No building, only reading. Know what each block does, read the Step settings from the graph, know that positive feedback makes a system unstable, and use a Mux to show two signals on one Scope.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>(a) One sentence per block.</li><li>(b) Look where the output starts rising (step time) and where it settles (final value).</li><li>(c) Negative → positive feedback.</li><li>(d) Mux [Step, output] → Scope.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <ul>
+        <li><b>(a)</b> Step: the reference input, jumps from an initial to a final value at the step time. Subtractor (+−): error = reference − output (negative feedback). Gain 20: multiplies the error by 20. PID: proportional-integral-derivative controller that corrects the error. Transfer Fcn 1/(s² + 2s + 4): the plant (the system being controlled). Scope: displays the output.</li>
+        <li><b>(b)</b> The output is flat at 0 and then jumps, so: Initial value = 0, Step time = the time where the jump starts (default 1 s), Final value = the level where the output settles (e.g. 1).</li>
+        <li><b>(c)</b> The feedback becomes <b>positive</b>: the error grows instead of shrinking, so the output grows without limit or oscillates more and more. The system becomes <b>unstable</b>.</li>
+        <li><b>(d)</b> Take the Step output and the system output into a Mux (2 inputs) and connect the Mux to the Scope:</li>
+      </ul>
+      <div class="chain"><span class="blk">Step</span><span class="to">→</span><span class="blk">Sum (+−)</span><span class="to">→</span><span class="blk">Gain 20</span><span class="to">→</span><span class="blk">PID</span><span class="to">→</span><span class="blk">1/(s²+2s+4)</span><span class="to">→ y</span></div>
+      <div class="chain"><span class="blk">Step</span><span class="blk">y</span><span class="to">→</span><span class="blk">Mux (2)</span><span class="to">→</span><span class="blk">Scope</span><span class="to">(and y back to the − input of the Sum)</span></div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Exercise 7 has a similar loop with Saturation and three Transfer Fcns. Transfer Fcn parameters are written in descending powers of s: 1/(s²+2s+4) → Numerator [1], Denominator [1 2 4].</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Write the Numerator and Denominator for (23.5s + 3.234)/(70s).</p>
+      <details><summary>Show the answer</summary><div class="in"><p>Numerator = [23.5 3.234], Denominator = [70 0]. The 0 is the s⁰ term; don't forget it.</p></div></details>
+    </li>
+  </ol>
+</article>
+</section>

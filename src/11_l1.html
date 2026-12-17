@@ -1,0 +1,204 @@
+<section class="lec" id="l1">
+<div class="lec-head">
+  <div class="num">Lecture 1</div>
+  <h2>Basics: numbers, lists of numbers and built-in functions</h2>
+  <p>In the exam: the "x = −9 to 12" question (2 finals), and every other question uses these basics.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>vector</dt><dd>A list of numbers in one row, like <code>[1 2 3]</code>. Also called an array.</dd>
+    <dt>element</dt><dd>One number inside a vector. In <code>[4 7 9]</code> the 2nd element is 7.</dd>
+    <dt>[ ]</dt><dd>Square brackets build a vector or matrix. Numbers inside are separated by spaces or commas.</dd>
+    <dt>function</dt><dd>A ready-made command that takes a value and gives an answer back, written <code>name(value)</code>. Example: <code>sqrt(9)</code> gives 3.</dd>
+    <dt>pi</dt><dd>The number π = 3.1416. Type it as <code>pi</code>.</dd>
+    <dt>radians</dt><dd>MATLAB's unit for angles. 180° = π radians. <code>sin</code> and <code>cos</code> expect radians.</dd>
+    <dt>i or j</dt><dd>The imaginary unit √−1. Engineers write <code>j</code>. <code>3+4j</code> is a complex number.</dd>
+    <dt>+ − * / ^</dt><dd>Add, subtract, multiply, divide, power. <code>2^3</code> = 8.</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+
+  <div class="cmd">
+    <h4><code>start:step:end</code> · make a list of evenly spaced numbers</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Counts from <i>start</i> to <i>end</i>, jumping by <i>step</i> each time. The <code>:</code> is called the colon operator.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">x = -9:3:12      % start at -9, add 3 each time, stop at 12</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">x =
+    -9    -6    -3     0     3     6     9    12</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Every sweep: time <code>t = 0:0.005:4*pi</code>, voltage <code>E2 = 0:0.1:20</code>, frequency <code>f = 25:1:250</code>. If you leave out the step, MATLAB uses 1: <code>1:5</code> is <code>1 2 3 4 5</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>x/2</code>, <code>x*3</code>, <code>x+1</code> · maths on every element at once</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Applies the same operation to every element. No loop needed.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">x = [2 4 6];
+y = x/2          % divide every element by 2</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">y =
+     1     2     3</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Part (a) of the x question. Careful with two vectors: to multiply them element by element you need a dot, <code>.*</code> (see Lecture 2).</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>rem(x,2)</code> · remainder after dividing</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Gives what is left over when x is divided by 2. The answer keeps the sign of x.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">rem(7,2)         % 7 = 3*2 + 1, so the remainder is 1
+rem(-9,2)        % -9 = -4*2 - 1, so the remainder is -1</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">ans =
+     1
+ans =
+    -1</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Part (b) of the x question. Also used to test "is it a multiple of 3?": <code>rem(x,3) == 0</code>. <code>ans</code> is the name MATLAB gives a result you didn't name.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>exp(x)</code>, <code>log(x)</code>, <code>log10(x)</code> · e to the power, natural log, log base 10</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>exp(x)</code> = e<sup>x</sup> (e = 2.718)</li><li><code>log(x)</code> = ln(x), the natural log. In MATLAB <code>log</code> means ln, not log base 10.</li><li><code>log10(x)</code> = log base 10.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">exp(1)           % e^1
+log(exp(2))      % ln(e^2) = 2
+log10(1000)      % 10^3 = 1000, so the answer is 3</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">ans =
+    2.7183
+ans =
+     2
+ans =
+     3</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Parts (c)–(e). The question asks you to <b>explain</b> the results for negative numbers. See the trap below.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>sign(x)</code> · is it positive, negative or zero?</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Gives <code>1</code> for a positive number, <code>-1</code> for negative, <code>0</code> for zero.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">sign([-5 0 8])</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">ans =
+    -1     0     1</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Part (f): "use the sign function to determine which elements are positive". The positive ones are where you see 1.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>sin</code>, <code>cos</code>, <code>sind</code>, <code>cosd</code>, <code>sqrt</code>, <code>abs</code> · everyday functions</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>sin(x)</code>, <code>cos(x)</code>: x in radians.</li><li><code>sind(x)</code>, <code>cosd(x)</code>: the same but x in degrees (the d means degrees).</li><li><code>sqrt(x)</code>: square root.</li><li><code>abs(x)</code>: size of a number without its sign. For a complex number it gives the magnitude.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">cosd(60)         % cos of 60 degrees
+cos(pi/3)        % the same angle in radians
+abs(-4)          % size of -4</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">ans =
+    0.5000
+ans =
+    0.5000
+ans =
+     4</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Waveforms use <code>sin(t)</code>. Phasors like 120∠60° use <code>cosd(60)</code> and <code>sind(60)</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>3+4j</code>, <code>abs</code>, <code>angle</code>, <code>real</code>, <code>imag</code> · complex numbers</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>abs(z)</code>: magnitude |z|.</li><li><code>angle(z)</code>: angle in radians. Multiply by <code>180/pi</code> for degrees.</li><li><code>real(z)</code>, <code>imag(z)</code>: the real part and the imaginary part.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">z = 3 + 4j;              % ; so nothing is printed
+m = abs(z)               % magnitude
+a = angle(z)*180/pi      % angle in degrees
+V = 120*(cosd(60) + j*sind(60))   % the phasor 120 at 60 degrees</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">m =
+     5
+a =
+   53.1301
+V =
+  60.0000 +103.9230i</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Every AC circuit: impedance <code>Z = R + j*w*L</code>, and printing results as <code>real</code> and <code>imag</code>. MATLAB always prints the imaginary unit as <code>i</code>, even if you typed <code>j</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>max</code>, <code>min</code>, <code>mean</code>, <code>sum</code>, <code>length</code> · summaries of a vector</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>max(x)</code> / <code>min(x)</code>: biggest / smallest element.</li><li><code>[m, k] = max(x)</code>: two answers at once. <code>m</code> is the biggest value, <code>k</code> is its position.</li><li><code>mean(x)</code>: average. <code>sum(x)</code>: total. <code>length(x)</code>: how many elements.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">P = [5 9 2 7];
+[Pmax, hr] = max(P)     % biggest value and where it is
+avg = mean(P)
+n = length(P)</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">Pmax =
+     9
+hr =
+     2
+avg =
+    5.7500
+n =
+     4</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>The feeder question: "find the maximum loading and the corresponding hour" is exactly <code>[Smax, hr] = max(S)</code>.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-xvector">
+  <div class="fam-top">
+    <h3>Vector maths on x = −9 to 12</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 1 Q10, word for word</span> Final 2023 Q1a · Final 2024 Q1 (a–f)</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2023 · Q1a</span>Create a MATLAB M-file to create a vector x from −9 to 12 with an increment of <mark>3</mark>. Then do the following and write the answer of the program (input, disp and fprintf not needed): find x divided by 2; the remainder of x divided by 2; e<sup>x</sup>; ln(x); log10(x); use the sign function to determine which elements are positive.</blockquote>
+      <blockquote class="exam"><span class="yr">Final 2024 · Q1</span>The same, but with an increment of <mark>0.2</mark>, and each answer saved in a variable named a, b, c, d, e, f. Parts (g)–(i) add a <code>for</code> loop. That part is in <a href="#q-mult3">Lecture 7</a>.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Make the list with the colon operator, then apply one function per line. Each function works on the whole list at once. "Write the answer" means writing what MATLAB prints.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Build <code>x</code> with <code>-9:3:12</code>.</li><li>One line per part, a to f. Name each answer as the question says.</li><li>Write the printed results under the code.</li><li>Explain the negative and zero cases for ln and log10.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+x = -9:3:12          % vector from -9 to 12, step 3
+a = x/2              % (a) every element divided by 2
+b = rem(x,2)         % (b) remainder after dividing by 2
+c = exp(x)           % (c) e to the power x
+d = log(x)           % (d) natural log ln(x)
+e = log10(x)         % (e) log base 10
+f = sign(x)          % (f) 1 = positive, -1 = negative, 0 = zero</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave):</p>
+      <pre class="out">x =
+    -9    -6    -3     0     3     6     9    12
+a =
+   -4.5000   -3.0000   -1.5000         0    1.5000    3.0000    4.5000    6.0000
+b =
+    -1     0    -1     0     1     0     1     0
+c = 0.0001  0.0025  0.0498  1.0000  20.0855  403.4288  8103.0839  162754.7914
+d = 2.1972+3.1416i  1.7918+3.1416i  1.0986+3.1416i  -Inf  1.0986  1.7918  2.1972  2.4849
+e = 0.9542+1.3644i  0.7782+1.3644i  0.4771+1.3644i  -Inf  0.4771  0.7782  0.9542  1.0792
+f =
+    -1    -1    -1     0     1     1     1     1</pre>
+      <div class="note trap"><b>EXPLAIN YOUR RESULTS (the question asks)</b>ln and log10 of a <b>negative</b> number don't exist as real numbers, so MATLAB gives a complex answer (the <code>+3.1416i</code> part is π). ln(0) and log10(0) give <code>-Inf</code> (minus infinity). Only the positive elements give normal answers.</div>
+      <div class="note tip"><b>ON PAPER</b>For <code>c</code>, MATLAB really prints <code>1.0e+05 *</code> and then small numbers. That means "multiply every number by 100000". Writing the values as above is clearer and is fine.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Step 3 (2023) or step 0.2 (2024). With 0.2 there are 106 elements, so you don't write them all out. Just say what each part does.</li><li>"Use variable a as the output…": name each line <code>a = …</code>, <code>b = …</code> exactly as asked.</li><li>2024 adds a <code>for</code> loop for multiples of 3 and a flowchart. See <a href="#q-mult3">Lecture 7</a>.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Sheet 1 Q8: create x = −2 to 2 in steps of 1. Find (a) the absolute value of each element, (b) the square root of each element, (c) the size of x.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">x = -2:1:2       % -2 -1 0 1 2
+a = abs(x)       % 2 1 0 1 2
+b = sqrt(x)      % complex for the negatives: 0+1.4142i  0+1i  0  1  1.4142
+c = size(x)      % 1 5  (1 row, 5 columns)</pre>
+        <p><code>size</code> gives two numbers: rows, then columns.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+</section>

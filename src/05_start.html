@@ -1,0 +1,65 @@
+<header class="lec" style="margin-top:24px">
+  <div class="lec-head">
+    <h1>ELE222 Finals Guide</h1>
+    <p>Computer Applications · Damietta University. Lecture by lecture, with every past final question (2021–2024) placed where you can first solve it.</p>
+  </div>
+</header>
+
+<section class="block">
+  <h3>How to use this guide</h3>
+  <ol style="margin:6px 0 0;padding-left:22px">
+    <li>Go through the lectures <b>in order</b>: L1 → L7, then Simulink 1 → 4. Each one builds on the one before.</li>
+    <li>In each lecture, read <b>Words you need</b> first, then the commands. Every command has the same four parts: what it does, a tiny example, what MATLAB prints, and where the exam uses it.</li>
+    <li>Then do the <b>exam questions</b> for that lecture. Every one has the same six steps. Try step 6 yourself before you open the answer.</li>
+    <li>Tick <b>I can do this</b> at the bottom of each question. Your progress is saved in this browser and shows in the map below.</li>
+  </ol>
+</section>
+
+<section class="block">
+  <h3>What the final looks like</h3>
+  <ul style="margin:6px 0 0;padding-left:22px">
+    <li>3 hours, 80–100 marks, written on paper (no computer). You write the code by hand.</li>
+    <li>About <b>75% MATLAB</b> (Lectures 1–7) and <b>25% Simulink</b>. You draw the Simulink models by hand.</li>
+    <li>Most questions say "Write a MATLAB M-file…" and sometimes ask you to also write <b>what MATLAB prints</b> or <b>sketch the plot</b>.</li>
+    <li>About 80% of each final is questions from the sheets or from earlier finals. Those are all in this guide.</li>
+  </ul>
+  <p style="margin:10px 0 0">Badges on each question:
+    <span class="pill hot">3–4 of 4 finals</span> learn first
+    <span class="pill warm">2 of 4 finals</span> learn next
+    <span class="pill cool">1 of 4 finals</span> if you have time
+  </p>
+</section>
+
+<section class="block">
+  <h3>The map</h3>
+  <p style="margin:4px 0 0;color:var(--muted);font-size:15px">Each lecture and the exam questions you can solve after it.</p>
+  <div class="map">
+    <a href="#l1"><div class="mt">L1 · Basics</div><div class="ms">Vector maths: x = −9:3:12</div><div class="prog" data-prog="l1"></div></a>
+    <a href="#l2"><div class="mt">L2 · Matrices and circuits</div><div class="ms">Feeder 24-h table · 3-phase IbB and VAN</div><div class="prog" data-prog="l2"></div></a>
+    <a href="#l3"><div class="mt">L3 · Plotting</div><div class="ms">Harmonics v1, v2 · RLC resonance · transmission line drawing</div><div class="prog" data-prog="l3"></div></a>
+    <a href="#l4"><div class="mt">L4 · Functions</div><div class="ms">plossfun.m and how a function file works</div><div class="prog" data-prog="l4"></div></a>
+    <a href="#l5"><div class="mt">L5 · Input and output</div><div class="ms">3-phase frequency sweep + printed table</div><div class="prog" data-prog="l5"></div></a>
+    <a href="#l6"><div class="mt">L6 · Decisions and find</div><div class="ms">Truth table · PF / lead / lag · two rectifiers</div><div class="prog" data-prog="l6"></div></a>
+    <a href="#l7"><div class="mt">L7 · Loops</div><div class="ms">Mesh sweep + plossfun · 5-NAND · flowcharts · multiples of 3</div><div class="prog" data-prog="l7"></div></a>
+    <a href="#l8"><div class="mt">L8 · Curve fitting</div><div class="ms">Short. Never asked in a final so far</div><div class="prog" data-prog="l8"></div></a>
+    <a href="#s1"><div class="mt">Simulink 1 · Blocks</div><div class="ms">Block functions · To Workspace</div><div class="prog" data-prog="s1"></div></a>
+    <a href="#s2"><div class="mt">Simulink 2 · Logic</div><div class="ms">XOR / 5-NAND timing · Fcn + TruthTable</div><div class="prog" data-prog="s2"></div></a>
+    <a href="#s3"><div class="mt">Simulink 3 · Equations</div><div class="ms">Sine waves · Van der Pol · complex currents</div><div class="prog" data-prog="s3"></div></a>
+    <a href="#s4"><div class="mt">Simulink 4 · Power and control</div><div class="ms">SCR gate · 3-phase rectifier · PID loop</div><div class="prog" data-prog="s4"></div></a>
+  </div>
+</section>
+
+<section class="words">
+  <h3>Words you need everywhere</h3>
+  <dl>
+    <dt>MATLAB</dt><dd>The program you write code in. Octave is a free copy that runs the same code.</dd>
+    <dt>M-file</dt><dd>A text file ending in <code>.m</code> that holds your code. "Write a MATLAB M-file" means "write the program".</dd>
+    <dt>script</dt><dd>An M-file that runs from top to bottom when you press Run. The "main program" is a script.</dd>
+    <dt>variable</dt><dd>A named box that holds a value. <code>R1 = 2</code> puts 2 in a box called R1.</dd>
+    <dt>Command Window</dt><dd>The part of MATLAB where results are printed.</dd>
+    <dt>%</dt><dd>Starts a comment. MATLAB ignores everything after <code>%</code> on that line. Use it to explain your code.</dd>
+    <dt>%%</dt><dd>A section title inside the code, like <code>%% Part (a)</code>. The doctor uses it to split answers into parts.</dd>
+    <dt>;</dt><dd>At the end of a line: run it but <b>don't print</b> the result. No <code>;</code> means the result is printed.</dd>
+    <dt>clear all, clc</dt><dd><code>clear all</code> deletes all old variables. <code>clc</code> clears the Command Window. Start every program with both.</dd>
+  </dl>
+</section>

@@ -1,0 +1,454 @@
+<section class="lec" id="l7">
+<div class="lec-head">
+  <div class="num">Lecture 7</div>
+  <h2>Repeating with for and while</h2>
+  <p>In the exam: the mesh sweep + plossfun (3 finals), the 5-NAND truth table with while (2), flowcharts (2), multiples of 3 (1). The biggest marks are here.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>loop</dt><dd>Code that runs again and again. The lines between <code>for</code> (or <code>while</code>) and <code>end</code> are the loop body.</dd>
+    <dt>iteration</dt><dd>One run through the loop body.</dd>
+    <dt>counter</dt><dd>A variable that counts, usually <code>k</code>. Start it at 0 or 1 and add 1 each time: <code>k = k + 1</code>.</dd>
+    <dt>k = k + 1</dt><dd>Not algebra! It means "take the old k, add 1, store it back in k".</dd>
+    <dt>store with an index</dt><dd><code>E2(k) = …</code> puts the value in position k, so after the loop E2 holds all the values.</dd>
+    <dt>cumulative sum</dt><dd>A running total: 1, 1+2, 1+2+3… <code>cumsum([1 2 3])</code> gives <code>1 3 6</code>.</dd>
+    <dt>nested loop</dt><dd>A loop inside another loop. For each value of the outer one, the inner one runs completely.</dd>
+    <dt>tolerance</dt><dd>Computers store decimals with tiny errors (10 can come out as 9.9999999999). So instead of <code>I == 0</code> test <code>abs(I) &lt; 1e-6</code>, "close enough to zero".</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+
+  <div class="cmd">
+    <h4><code>for k = 1:n … end</code> · repeat a fixed number of times</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>k takes the values 1, 2, …, n one after the other, and the body runs once for each.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">for k = 1:4          % k = 1, then 2, then 3, then 4
+   s(k) = k^2;       % store the square in position k
+end
+s</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">s =
+     1     4     9    16</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>"Use for function": sweeping E1, E3 or f, and checking each element of x.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>while condition … end</code> · repeat while something is true</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Checks the condition; if true, runs the body and checks again. Stops the first time it's false. You must change something inside, or it never stops.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">n = 0;
+while n < 3          % is n still below 3?
+   n = n + 1         % no ; so each new n is printed
+end</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">n =
+     1
+n =
+     2
+n =
+     3</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>"Use while statement" in the mesh question (2021), input checking until the value is correct, and reading flowcharts.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4>Counter and running sum · the two loop patterns</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>A <b>counter</b> starts at 0 and adds 1 when something happens. A <b>running sum</b> starts at 0 and adds each value.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">x = [345 23 17 34 85 334];
+k = 0;                        % counter starts at 0
+s = 0;                        % running sum starts at 0
+for m = 1:length(x)           % m = 1 ... 6
+   if x(m) > 30
+      k = k + 1;              % one more value above 30
+   end
+   s = s + x(m);              % add this element
+end
+k, s</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">k =
+     4
+s =
+   838</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Counting cases found (the mesh question's "none of the values…" message), finding multiples of 3.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>break</code>, nested <code>for</code> · leave early, loop in a loop</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>break</code>: jump out of the loop immediately.</li><li>Nested: the inner loop runs fully for each value of the outer one. 101 × 101 values = 10 201 iterations.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">for E1 = 0:10:20             % outer: 0, 10, 20
+   for E3 = 0:10:20          % inner: 0, 10, 20 for each E1
+      fprintf('%d %d\n', E1, E3)
+   end
+end</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">0 0
+0 10
+0 20
+10 0
+...
+20 20</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Two variable sources E1 and E3 (Finals 2022 and 2024).</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-mesh">
+  <div class="fam-top">
+    <h3>Mesh sweep: find the voltage that gives zero current + plossfun.m</h3>
+    <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Sheet 7 Q11–12 + Midterm 2020 Q2</span> Final 2021 Q2 · Final 2022 Q2 · Final 2024 Q5 · about 15 marks</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_21_mesh.jpg" alt="2021 circuit: E1 = 6 V, E2 = 4 V variable in the middle branch, E3 = 2 V" style="margin-top:4px;width:480px">
+      <blockquote class="exam"><span class="yr">Final 2021 · Q2</span>The second voltage source <mark>E2</mark> can be varied from 0 to 20 V in a step of <mark>0.1</mark> V. Write a MATLAB M-file to identify the value of E2 that leads to zero current in <mark>R1</mark> using Mesh (Loop) analysis. At each value of E2 calculate the power losses in the three resistances in a user defined function plossfun.m; the rest is in mainQ2.m. If no value gives zero current, display "none of the values of E2 give zero current through R1". Put E2, I1, I2 and the three losses in a table and print it using disp and fprintf. Finally, if the current through R1 is nearly zero at E2 = 10 V, draw (not to scale) E2 vs PlossR1 and E2 vs the current through R1 as you predict. <mark>(Use while functions)</mark></blockquote>
+      <img src="guide-img/fin_22_mesh2.jpg" alt="2022 and 2024 circuit: E1 and E3 are both variable, E2 = 4 V fixed" style="margin-top:8px;width:480px">
+      <blockquote class="exam"><span class="yr">Final 2022 Q2 and Final 2024 Q5</span>The two voltage sources <mark>E1 and E3</mark> are variable from 0 to 20 V in a step of 0.1 V (2022) / <mark>0.2 V</mark> (2024). Identify the possible values of E1 and E3 that lead to zero current in <mark>R2</mark> using Mesh analysis <mark>(Use for function)</mark>. If none, display "none of the possible values of the supplies voltages E1 and E3 give zero current through R2". At each value calculate the power losses in plossfun.m; the main program is mainQ2.m (2022) / mainploss.m (2024).</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>It's the <a href="#l2">Lecture 2 mesh method</a> inside a loop. For every value of the variable source, rebuild the source vector, solve for I1 and I2, and call <a href="#q-plossfun">plossfun</a>. Then check which value made the wanted current zero. The current in R1 is I1; the current in R2 is I1 − I2.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Data and the resistance matrix <code>z</code>. It doesn't change, so it goes before the loop.</li><li>Loop over the source (<code>while</code> in 2021, two nested <code>for</code> in 2022/2024).</li><li>Inside: source vector → <code>I = z\E</code> → store I1, I2 → call plossfun.</li><li>After the loop (2021): <code>find(abs(I1) &lt; 1e-6)</code>; if empty, print the "none" message.</li><li>Print the table: <code>disp</code> heading + <code>fprintf</code>.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer (2021: E2 varies, while)</div>
+      <pre class="code">%% File 1: plossfun.m   (from Lecture 4)
+function [PlossR1, PlossR2, PlossR3] = plossfun(I1, I2, R1, R2, R3)
+PlossR1 = I1^2 * R1;
+PlossR2 = (I1-I2)^2 * R2;
+PlossR3 = I2^2 * R3;
+end</pre>
+      <pre class="code">%% File 2: mainQ2.m
+clear all, clc
+R1 = 2;  R2 = 2;  R3 = 4;                 % ohm
+E1 = 6;  E3 = 2;                          % fixed sources (V)
+z  = [R1+R2  -R2 ; -R2  R2+R3];           % resistance matrix (same for every E2)
+k = 1;                                    % counter = position in the vectors
+while k <= 201                            % 0, 0.1, ..., 20 is 201 values
+   E2(k) = (k-1)*0.1;                     % this step's E2
+   Ematrix = [E1-E2(k) ; E2(k)+E3];       % source vector (doctor's signs: 6-E2 ; 2+E2)
+   Imatrix = z\Ematrix;                   % solve the two loop currents
+   I1(k) = Imatrix(1);
+   I2(k) = Imatrix(2);
+   [PlossR1(k), PlossR2(k), PlossR3(k)] = plossfun(I1(k), I2(k), R1, R2, R3);
+   k = k + 1;                             % next step
+end
+%% which E2 gives zero current in R1 (R1 carries I1)?
+b = find(abs(I1) < 1e-6);                 % "close to zero", not I1 == 0
+if isempty(b)
+   disp('none of the values of E2 give zero current through R1')
+else
+   fprintf('The current through R1 = 0 at E2 = %5.2f V\n', E2(b))
+end
+%% table
+Table = [E2' I1' I2' PlossR1' PlossR2' PlossR3'];
+disp('    E2       I1       I2   PlossR1  PlossR2  PlossR3')
+fprintf('%6.2f %8.4f %8.4f %8.4f %8.4f %8.4f\n', Table')</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave):</p>
+      <pre class="out">The current through R1 = 0 at E2 = 10.00 V
+    E2       I1       I2   PlossR1  PlossR2  PlossR3
+  0.00   2.0000   1.0000   8.0000   2.0000   4.0000
+  0.10   1.9800   1.0100   7.8408   1.8818   4.0804
+  0.20   1.9600   1.0200   7.6832   1.7672   4.1616
+   ...
+ 10.00   0.0000   2.0000   0.0000   8.0000  16.0000
+   ...
+ 20.00  -2.0000   3.0000   8.0000  50.0000  36.0000</pre>
+      <p><b>The sketch</b> they ask for: I1 falls in a straight line (2 A → 0 at 10 V → −2 A). PlossR1 = I1²·R1 is a U shape that touches zero at 10 V:</p>
+      <img src="guide-img/pl_mesh.png" alt="PlossR1 is a U-shaped curve with zero at E2 = 10 V; current through R1 is a falling straight line crossing zero at 10 V">
+      <div class="note tip"><b>WHY E2(k) = (k-1)*0.1 AND NOT E2 = E2 + 0.1</b>Adding 0.1 a hundred times gives 9.99999999999998, not exactly 10, because of tiny rounding errors. Computing it fresh from k avoids that. This is also why the check is <code>abs(I1) &lt; 1e-6</code>, not <code>I1 == 0</code>. (The doctor's model answer uses <code>for E = 0:0.5:20</code>, which is fine when the question allows <code>for</code>.)</div>
+      <p><b>2022 / 2024 version (E1 and E3 vary, for)</b>:</p>
+      <pre class="code">%% File 2: mainploss.m   (plossfun.m is the same file as above)
+clear all, clc
+R1 = 2;  R2 = 2;  R3 = 4;  E2 = 4;
+z  = [R1+R2  -R2 ; -R2  R2+R3];
+found = 0;                                % counter of cases found
+for E1 = 0:0.2:20                         % outer loop: E1
+   for E3 = 0:0.2:20                      % inner loop: every E3 for this E1
+      Imatrix = z\[E1-E2 ; E2+E3];        % same signs as the 2021 circuit
+      I1 = Imatrix(1);
+      I2 = Imatrix(2);
+      [PlossR1, PlossR2, PlossR3] = plossfun(I1, I2, R1, R2, R3);
+      if abs(I1-I2) < 1e-6                % current in R2 = I1 - I2 = 0
+         found = found + 1;
+         fprintf('E1=%5.2f  E3=%5.2f  IR2=0  PlossR1=%6.2f  PlossR3=%6.2f\n', E1, E3, PlossR1, PlossR3)
+      end
+   end
+end
+if found == 0
+   disp('none of the possible values of the supplies voltages E1 and E3 give zero current through R2')
+end</pre>
+      <pre class="out">E1= 6.00  E3= 0.00  IR2=0  PlossR1=  2.00  PlossR3=  4.00
+E1= 6.20  E3= 0.40  IR2=0  PlossR1=  2.42  PlossR3=  4.84
+E1= 6.40  E3= 0.80  IR2=0  PlossR1=  2.88  PlossR3=  5.76
+   ...  (51 lines in total)
+E1=16.00  E3=20.00  IR2=0  PlossR1= 72.00  PlossR3=144.00</pre>
+      <div class="note tip"><b>READ THE RESULT</b>Every answer satisfies E3 = 2·E1 − 12. With the step 0.1 of 2022 there are 101 answers instead of 51.</div>
+      <div class="note trap"><b>WATCH THE SIGNS</b>The source vector must match the circuit's polarities. For this circuit the doctor's own model answer uses <code>[6-E2 ; 2+E2]</code>, so loop 2 is <code>E2+E3</code>, not <code>E2-E3</code>. With the wrong sign you get a different (wrong) set of answers.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Which source varies: E2 (2021) or E1 and E3 (2022, 2024).</li><li>Which current must be zero: R1 → test I1; R2 → test I1 − I2.</li><li><code>while</code> (2021) vs <code>for</code> (2022, 2024). Step 0.1, 0.2 or 0.5.</li><li>Midterm 2020 also asked: "which is better, matrix or loop, and why?" Answer: the matrix method, because it needs less calculation time.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Sheet 7 Q12: E2 varies from 0 to 16 V in steps of 0.5 V. Use a <code>while</code> loop that <b>stops</b> as soon as the current in R1 is zero, and print that E2.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">z  = [4 -2 ; -2 6];
+E2 = 0;
+I  = z\[6-E2 ; 2+E2];
+while abs(I(1)) > 1e-6 && E2 < 16      % keep going while I1 is not zero
+   E2 = E2 + 0.5;
+   I  = z\[6-E2 ; 2+E2];
+end
+fprintf('I_R1 = 0 at E2 = %.1f V\n', E2)</pre>
+        <pre class="out">I_R1 = 0 at E2 = 10.0 V</pre>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-nand">
+  <div class="fam-top">
+    <h3>5-NAND circuit: truth table with a while input check + flowchart</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">New in 2021, repeated in 2024</span> Final 2021 Q4 · Final 2024 Q3 · the Simulink version is in <a href="#q-sim-logic">Simulink 2</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/sim_q2_nand.jpg" alt="Five 2-input NAND gates: A and B in, C out; with a timing diagram for A and B" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2021 Q4 and Final 2024 Q3</span>For the logic diagram, write a MATLAB M-file to calculate the output C for all probabilities of A and B. The two inputs are entered by asking the user, where A and B should be either 1 or 0 <mark>using while</mark>. Display the truth table of A, B and C. What is the function of this circuit? (2021: draw the timing diagram of C. 2024: display it as <code>a b || C</code> / <code>1 1 || result!!!</code> and <mark>draw the flowchart</mark>.)</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Write one line per gate. A NAND gate is NOT(AND): <code>~(p &amp; q)</code>. A NAND with both inputs tied together is a NOT gate. Follow the gates from left to right.</p>
+      <ul><li>G1 = NAND(A, A) = A'</li><li>G2 = NAND(B, B) = B'</li><li>G3 = NAND(G1, B) = (A'B)'</li><li>G4 = NAND(A, G2) = (AB')'</li><li>C = NAND(G3, G4) = A'B + AB' = <b>XOR</b>: C is 1 when A and B are different.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Read A; <code>while</code> it's not 1 or 0, warn and read again. Same for B.</li><li>Five gate lines.</li><li>Print the entered row, then the 4-row truth table.</li><li>Answer "what is the function": XOR. Draw the flowchart.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+A = input('Enter A (1 or 0) = ');
+while A~=1 && A~=0                       % keep asking until A is 1 or 0
+   disp('Not allowed value, A must be 1 or 0')
+   A = input('Enter A (1 or 0) = ');
+end
+B = input('Enter B (1 or 0) = ');
+while B~=1 && B~=0
+   disp('Not allowed value, B must be 1 or 0')
+   B = input('Enter B (1 or 0) = ');
+end
+G1 = ~(A & A);                           % NAND with tied inputs = NOT A
+G2 = ~(B & B);                           % NOT B
+G3 = ~(G1 & B);
+G4 = ~(A & G2);
+C  = ~(G3 & G4);                         % output
+disp('  a   b   ||   C')
+fprintf('%3d %3d   || %3d   result!!!\n', A, B, C)
+%% truth table for all probabilities
+a = [0;0;1;1];   b = [0;1;0;1];
+c = ~( ~(~(a&a) & b) & ~(a & ~(b&b)) );  % the five gates in one line
+disp('Truth table')
+disp('  a   b   ||   C')
+fprintf('%3d %3d   || %3d\n', [a b c]')
+disp('The circuit is an XOR gate: C = 1 when A and B are different')</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave, with a wrong first entry):</p>
+      <pre class="out">Enter A (1 or 0) = 2
+Not allowed value, A must be 1 or 0
+Enter A (1 or 0) = 1
+Enter B (1 or 0) = 0
+  a   b   ||   C
+  1   0   ||   1   result!!!
+Truth table
+  a   b   ||   C
+  0   0   ||   0
+  0   1   ||   1
+  1   0   ||   1
+  1   1   ||   0
+The circuit is an XOR gate: C = 1 when A and B are different</pre>
+      <p><b>The flowchart</b>:</p>
+      <div class="fc">
+        <div class="n t">Start</div><div class="ar">↓</div>
+        <div class="n io"><span>Input A</span></div><div class="ar">↓</div>
+        <div class="n d">Is A 1 or 0?</div>
+        <div class="side">No → print "Not allowed value" → back to "Input A"</div>
+        <div class="ar">↓ yes</div>
+        <div class="n io"><span>Input B (same check as A)</span></div><div class="ar">↓</div>
+        <div class="n proc">G1 … G4, C = NAND(G3, G4)</div><div class="ar">↓</div>
+        <div class="n io"><span>Print A, B, C and the truth table</span></div><div class="ar">↓</div>
+        <div class="n t">End</div>
+      </div>
+      <p><b>The timing diagram</b> (2021): C is high exactly where A and B differ.</p>
+      <img src="guide-img/pl_xor.png" alt="Timing diagram: A, B and F = A xor B as square waves">
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li><code>while</code> check (keeps asking) instead of the <code>if</code> check in <a href="#q-truth">Lecture 6</a>.</li><li>The exact output format "a b || C / 1 1 || result!!!" in 2024.</li><li>The same circuit in Simulink with 3 subplots (2021) and as XOR (2022, 2023).</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>If the last gate were an AND instead of a NAND, what would the truth table column be, and what gate is that?</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">c2 = ~(~(a&a) & b) & ~(a & ~(b&b));    % remove the outer ~</pre>
+        <pre class="out">c2 = 1 0 0 1</pre>
+        <p>That is XNOR: 1 when A and B are equal (the opposite of XOR).</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-flow">
+  <div class="fam-top">
+    <h3>Flowcharts to code: fact2 and the ln 2 series (with a hand trace)</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 7 Q6, word for word</span> Final 2021 Q5 · Final 2023 Q2b · Midterm 2020 Q4 · solved in Lecture 7</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_23_flowcharts.jpg" alt="Left: fact2 flowchart with a while k less than x loop. Right: the alternating series flowchart that approximates ln 2" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2023 · Q2b (Sheet 7 Q6)</span>Read the following flowcharts and implement them using a suitable MATLAB program. <mark>What is the function of each?</mark></blockquote>
+      <blockquote class="exam"><span class="yr">Final 2021 · Q5</span>Execute the right flowchart and <mark>display the outputs for each case k = 2, 3, 4, 5 and 6</mark>. Then write a MATLAB M-file to solve the flowchart <mark>(using matrix form only)</mark>.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Each box becomes one line of code. Diamond with "while…" → <code>while</code>; rectangle → a calculation; parallelogram → <code>disp</code>/<code>fprintf</code>.</p>
+      <ul><li><b>Left (fact2)</b>: a = 1·2·3·…·x. It computes the <b>factorial</b> x! for a single number, and rejects a vector.</li><li><b>Right</b>: adds 1 − 1/2 + 1/3 − 1/4 + … until two running totals differ by less than 0.001. The total approaches <b>ln 2 = 0.6931</b>. (The alternating harmonic series.)</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>fact2: a function file. "Check if x is a scalar" → <code>if length(x) &gt; 1</code>.</li><li>Right flowchart: set y(1), y(2), total(1), total(2), k = 3, then the <code>while</code> loop exactly as drawn.</li><li>Hand trace: fill a table of k, y(k), total(k).</li><li>Matrix form: no loop. Build y for all k at once with <code>.^</code> and <code>./</code>, then <code>cumsum</code>.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">%% Left flowchart: fact2.m
+function output = fact2(x)
+if length(x) > 1                       % "check to see if x is a scalar"
+   disp('Input must be a positive integer')
+   output = [];                        % [] = empty, nothing returned
+else
+   a = 1;                              % initialize a to 1 and k to 1
+   k = 1;
+   while k < x
+      k = k + 1;
+      a = a*k;                         % multiply by the next number
+   end
+   output = a;                         % output to the main program
+end
+end</pre>
+      <pre class="out">>> fact2(5)
+ans = 120
+>> fact2([2 3])
+Input must be a positive integer</pre>
+      <pre class="code">%% Right flowchart: while loop, box by box
+clear all, clc
+y(1) = 1;   y(2) = -1/2;                       % first two members
+total(1) = y(1);                               % first two cumulative totals
+total(2) = total(1) + y(2);
+k = 3;                                         % starting index
+while abs(total(k-1) - total(k-2)) > 0.001     % adjacent totals still far apart?
+   y(k) = (-1)^(k+1)/k;                        % next member of the sequence
+   total(k) = total(k-1) + y(k);               % next cumulative sum
+   k = k + 1;                                  % increment the counter
+end
+fprintf('Final element = %f\n', y(end))        % end = the last position
+fprintf('Cumulative sum = %f\n', total(end))
+fprintf('ln(2) = %f\n', log(2))
+plot(total), grid on                           % plot the results</pre>
+      <pre class="out">Final element = 0.000999
+Cumulative sum = 0.693646
+ln(2) = 0.693147</pre>
+      <p><b>Hand trace for k = 2 … 6</b> (what "execute the flowchart" means):</p>
+      <table class="t"><tr><th>k</th><th>y(k) = (−1)<sup>k+1</sup>/k</th><th>total(k)</th></tr>
+        <tr><td>2</td><td>−1/2 = −0.5000</td><td>0.5000</td></tr>
+        <tr><td>3</td><td>+1/3 = 0.3333</td><td>0.8333</td></tr>
+        <tr><td>4</td><td>−1/4 = −0.2500</td><td>0.5833</td></tr>
+        <tr><td>5</td><td>+1/5 = 0.2000</td><td>0.7833</td></tr>
+        <tr><td>6</td><td>−1/6 = −0.1667</td><td>0.6167</td></tr></table>
+      <pre class="code">%% Matrix form only (Final 2021): no loop
+k = 1:1000;                       % all the k values at once
+y = (-1).^(k+1)./k;               % .^ and ./ work element by element
+total = cumsum(y);                % all the running totals at once
+fprintf('final element = %f, sum = %f, ln(2) = %f\n', y(end), total(end), log(2))
+plot(k,total), title('Using matrix'), grid on</pre>
+      <img src="guide-img/pl_ln2.png" alt="The running total jumps up and down and settles at ln 2 = 0.6931">
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>"What is the function of each?" Say it in words: factorial, and an approximation of ln 2.</li><li>"Display the outputs for k = 2…6": the trace table.</li><li>"Matrix form only": <code>cumsum</code>, no loop.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Trace fact2(4) by hand: write k and a after each pass of the while loop.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <table class="t"><tr><th>check k &lt; 4?</th><th>k</th><th>a</th></tr>
+          <tr><td>start</td><td>1</td><td>1</td></tr>
+          <tr><td>1 &lt; 4 yes</td><td>2</td><td>2</td></tr>
+          <tr><td>2 &lt; 4 yes</td><td>3</td><td>6</td></tr>
+          <tr><td>3 &lt; 4 yes</td><td>4</td><td>24</td></tr>
+          <tr><td>4 &lt; 4 no → stop</td><td></td><td>output = 24</td></tr></table>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-mult3">
+  <div class="fam-top">
+    <h3>Find the positive multiples of 3 in x with a for loop + flowchart</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 7 Q4 style (counter)</span> Final 2024 Q1 (g–i) · parts a–f are in <a href="#q-xvector">Lecture 1</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2024 · Q1 (g)–(i)</span>(g) Using closed loop (<mark>for</mark> function) find the positive numbers and multiple of 3 and their location in vector x (x = −9:0.2:12). (h) Draw a flowchart of the previous questions, all in one flowchart. (i) Write the displayed results on the command window of question (g).</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Visit every element of x with a <code>for</code> loop. If it is positive AND divides by 3 with no remainder, keep the value and its position (a counter tells you where to store it).</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li><code>for k = 1:length(x)</code>.</li><li>Test: <code>x(k) &gt; 0 &amp;&amp; abs(rem(x(k),3)) &lt; 1e-6</code>. Use a tolerance because 0.2 steps carry tiny errors.</li><li>Counter m; store <code>value(m)</code> and <code>location(m) = k</code>.</li><li>Print, then draw the flowchart.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+x = -9:0.2:12;
+a = x/2;  b = rem(x,2);  c = exp(x);  d = log(x);  e = log10(x);  f = sign(x);   % (a)-(f)
+%% (g) positive multiples of 3 and their locations
+m = 0;                                        % counter of numbers found
+for k = 1:length(x)                           % visit every element
+   if x(k) > 0 && abs(rem(x(k),3)) < 1e-6     % positive AND remainder 0
+      m = m + 1;
+      value(m) = x(k);                        % keep the number
+      location(m) = k;                        % keep its position
+   end
+end
+value
+location</pre>
+      <p><b>(i) What MATLAB prints</b> (checked in Octave):</p>
+      <pre class="out">value =
+     3     6     9    12
+location =
+    61    76    91   106</pre>
+      <p>Check: x(61) = −9 + 60×0.2 = 3 ✓.</p>
+      <p><b>(h) The flowchart</b>:</p>
+      <div class="fc">
+        <div class="n t">Start</div><div class="ar">↓</div>
+        <div class="n proc">x = −9:0.2:12</div><div class="ar">↓</div>
+        <div class="n proc">a = x/2, b = rem(x,2), c = eˣ, d = ln x, e = log10 x, f = sign x</div><div class="ar">↓</div>
+        <div class="n proc">m = 0, k = 1</div><div class="ar">↓</div>
+        <div class="n d">k ≤ length(x)?</div>
+        <div class="side">No → go to "Print value and location"</div>
+        <div class="ar">↓ yes</div>
+        <div class="n d">x(k) &gt; 0 and rem(x(k),3) = 0?</div>
+        <div class="side">Yes → m = m + 1, value(m) = x(k), location(m) = k</div>
+        <div class="ar">↓</div>
+        <div class="n proc">k = k + 1, back to "k ≤ length(x)?"</div><div class="ar">↓</div>
+        <div class="n io"><span>Print value and location</span></div><div class="ar">↓</div>
+        <div class="n t">End</div>
+      </div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>"All in one flowchart": parts a–f are plain calculation boxes, the loop is the diamond part.</li><li>Without the tolerance, <code>rem(x(k),3) == 0</code> can miss values like 6.000000000000001.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Do part (g) again <b>without a loop</b>, using <code>find</code>.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">location = find(x > 0 & abs(rem(x,3)) < 1e-6)
+value = x(location)</pre>
+        <p>Same answer: 3 6 9 12 at 61 76 91 106.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+</section>

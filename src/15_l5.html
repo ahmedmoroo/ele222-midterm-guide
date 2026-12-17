@@ -1,0 +1,157 @@
+<section class="lec" id="l5">
+<div class="lec-head">
+  <div class="num">Lecture 5</div>
+  <h2>Asking the user and printing results</h2>
+  <p>In the exam: "use disp and fprintf to display the results" appears in almost every question. Exam question: the 3-phase frequency sweep (2 finals).</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>prompt</dt><dd>The message shown to the user when the program asks for a value.</dd>
+    <dt>format</dt><dd>How a number is printed: how many decimals, how wide.</dd>
+    <dt>%f %d %e</dt><dd>Placeholders inside an fprintf string. Each one is replaced by a number: <code>%f</code> decimal, <code>%d</code> whole number, <code>%e</code> with ×10 power.</dd>
+    <dt>%8.3f</dt><dd>Use 8 characters of space, with 3 digits after the decimal point.</dd>
+    <dt>\n</dt><dd>Inside fprintf: go to a new line. Without it, the next print continues on the same line.</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+
+  <div class="cmd">
+    <h4><code>x = input('message ')</code> · ask the user for a number</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Shows the message, waits for the user to type something and press Enter, and stores it in x. For text instead of a number, add <code>'s'</code>: <code>input('unit: ','s')</code>.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">R = input('Enter the resistance R = ');</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">Enter the resistance R = 10</pre><p>(the user typed 10, so R is now 10)</p></div>
+      <div class="k">In the exam</div><div class="v"><p>Truth tables ("inputs entered by asking the user"), the transmission line, the PF question in 2024.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>disp(...)</code> · print text or a value</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Prints text in quotes, or the value of a variable without its name. To mix text and numbers, turn the number into text with <code>num2str</code> and join them with square brackets.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">disp('   E2      I1      I2')       % table heading
+P = 2.5;
+disp(['P = ' num2str(P) ' W'])      % join three pieces of text</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">   E2      I1      I2
+P = 2.5 W</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Headings above tables, and messages like <code>disp('none of the values of E2 give zero current through R1')</code>.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>fprintf('text %f\n', x)</code> · print with a format</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Prints the text, replacing each <code>%…</code> with the next value in the list.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">fprintf('%d %5.2f %8.3f\n', 7, pi, pi)
+fprintf('There are %f ampere\n', 5)</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">7  3.14    3.142
+There are 5.000000 ampere</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Every result line. For a complex number print the parts: <code>fprintf('%f %+fj\n', real(z), imag(z))</code>. <code>%+f</code> always shows the sign.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>fprintf(format, Table')</code> · print a whole table</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>If the format has 3 placeholders and a <code>\n</code>, fprintf repeats it until the numbers run out, one row per line. Give it the table <b>transposed</b> (<code>Table'</code>) so it reads row by row.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">feet = 1:3;  inches = feet*12;
+Table = [feet' inches'];            % 3 rows, 2 columns
+fprintf('%4.0f %7.2f\n', Table')</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">   1   12.00
+   2   24.00
+   3   36.00</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>"Put E2, I1, I2 and the losses in a table and print it using disp and fprintf": a <code>disp</code> heading, then this.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-sweep">
+  <div class="fam-top">
+    <h3>3-phase circuit: frequency sweep 25–250 Hz, table and powers</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 2 Q13 + new parts, solved in Lecture 5</span> Final 2022 Q4(b, c) · Final 2023 Q2a(ii, iii) · part (a) is in <a href="#q-3ph">Lecture 2</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2022 · Q4 (b) and (c)</span>(b) If the supply frequency f changes from 25 to 250 Hz in a step of 1 Hz, find using matrix representation the equivalent line impedance ZaA and load impedance ZAN over the frequency range. Then <mark>using for</mark> calculate I<sub>bB</sub> and V<sub>AN</sub> for each frequency. Put f, I<sub>bB</sub> and V<sub>AN</sub> in a table and print it using disp and fprintf. (c) Repeat (b) <mark>without repetition</mark> (only matrix representation). Also calculate the total load power, total power losses in the transmission and total power generated at each frequency.</blockquote>
+      <blockquote class="exam"><span class="yr">Final 2023 · Q2a (iii)</span>Plot the current I<sub>bB</sub> with frequency and the power losses with frequency on the same figure, <mark>each with its suitable scale</mark>. Add x and y labels and a title.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Part (a) solved the circuit at one frequency. Now repeat it for 226 frequencies. With a <code>for</code> loop you solve the 2×2 matrix once per frequency. "Without repetition" uses a shortcut: the circuit is balanced, so one phase is enough, I<sub>aA</sub> = V<sub>an</sub>/(Z<sub>aA</sub>+Z<sub>AN</sub>), and <code>./</code> does all frequencies at once. "Each with its suitable scale" means two y-axes: <code>plotyy</code>.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>f = 25:1:250.</li><li>(b) <code>for k = 1:length(f)</code>: impedances at f(k), the same matrix as Lecture 2, solve, store IbB(k) and VAN(k).</li><li>Table with real and imaginary parts; print with disp + fprintf.</li><li>(c) Vectors with <code>./</code> and <code>.*</code>. Powers: P = 3·|I|²·R (3 phases).</li><li>(iii) <code>plotyy(f, abs(IbB), f, Ploss)</code>.</li></ol>
+      <p>For loops, see <a href="#l7">Lecture 7</a>. The idea: the lines between <code>for</code> and <code>end</code> run once for each value of k.</p>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+van = 120*(cosd(60)  + j*sind(60));
+vbn = 120*(cosd(-60) + j*sind(-60));
+vcn = 120*(cosd(180) + j*sind(180));
+f = 25:1:250;                                  % 226 frequencies
+%% (b) using for
+for k = 1:length(f)
+   zaA = 2 + j*2*pi*f(k)*1.6e-3;   zbB = zaA;  zcC = zaA;    % line impedance at this f
+   zAN = 10 + j*2*pi*f(k)*10e-3;   zBN = zAN;  zCN = zAN;    % load impedance at this f
+   A = [zaA+zAN+zBN+zbB   -(zBN+zbB) ;
+        -(zBN+zbB)        zcC+zCN+zBN+zbB];
+   B = [van-vbn ; vbn-vcn];
+   I = A\B;
+   IbB(k) = I(2) - I(1);                       % store the answer for this f
+   VAN(k) = I(1)*zAN;
+end
+Table = [f' real(IbB)' imag(IbB)' real(VAN)' imag(VAN)'];
+disp('   f         IbB (A)                 VAN (V)')
+fprintf('%5.0f  %9.4f %+9.4fj   %9.4f %+9.4fj\n', Table')
+%% (c) matrix only, no loop
+zaA = 2 + j*2*pi*f*1.6e-3;                     % now a vector: one value per f
+zAN = 10 + j*2*pi*f*10e-3;
+IaA = van./(zaA + zAN);                        % balanced: one phase is enough
+IbB = IaA*(cosd(-120) + j*sind(-120));         % phase b is 120 degrees behind phase a
+VAN = IaA.*zAN;
+Pload = 3*abs(IaA).^2*10;                      % 3 phases x I^2 x R_load
+Ploss = 3*abs(IaA).^2*2;                       % 3 lines  x I^2 x R_line
+Pgen  = Pload + Ploss;                         % generated = used + lost
+T2 = [f' Pload' Ploss' Pgen'];
+disp('   f     Pload(W)   Ploss(W)    Pgen(W)')
+fprintf('%5.0f %10.2f %10.2f %10.2f\n', T2')
+%% (iii) IbB and losses, each with its own scale
+plotyy(f, abs(IbB), f, Ploss), grid on
+xlabel('f (Hz)'), title('|IbB| and power losses versus frequency')</pre>
+      <p><b>What MATLAB prints</b> (some rows; checked in Octave, and (b) and (c) give the same currents):</p>
+      <pre class="out">   f         IbB (A)                 VAN (V)
+   25     3.6019   -9.2072j     49.5956  +86.9257j
+   26     3.5440   -9.2199j     49.5818  +86.9408j
+   ...
+  100    -0.1899   -8.5449j     49.1396  +88.1723j
+   ...
+  250    -2.4655   -4.9166j     49.8308  +89.4774j
+
+   f     Pload(W)   Ploss(W)    Pgen(W)
+   25    2932.39     586.48    3518.87
+   ...
+  100    2191.53     438.31    2629.84
+   ...
+  250     907.54     181.51    1089.04</pre>
+      <div class="note tip"><b>CHECK YOUR ANSWER</b>The row at f = 100 Hz must match part (a): IbB = −0.1899 − 8.5449j. It does.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>(b) with <code>for</code> and (c) without. Know both and why: the matrix way is shorter and faster.</li><li>2023 asked only "over the given range" (either way is fine) and added the <code>plotyy</code> plot.</li><li>A midterm used 50 to 25000 Hz. Only the <code>f = …</code> line changes.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Using the results of (c), print the frequency where |IbB| is largest, and its value, in one fprintf line.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">[Imax, k] = max(abs(IbB));                     % value and position
+fprintf('Largest |IbB| = %.4f A at f = %d Hz\n', Imax, f(k))</pre>
+        <pre class="out">Largest |IbB| = 9.8867 A at f = 25 Hz</pre>
+        <p>As f goes up, jωL grows, so the current falls. The largest current is at the lowest frequency.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+</section>

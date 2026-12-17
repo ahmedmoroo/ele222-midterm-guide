@@ -1,0 +1,313 @@
+<section class="lec" id="l3">
+<div class="lec-head">
+  <div class="num">Lecture 3</div>
+  <h2>Drawing graphs</h2>
+  <p>In the exam: harmonics plots (2 finals), RLC resonance (1), the transmission line drawing (1). Plots also appear inside most other questions.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>figure</dt><dd>A window that holds a graph. <code>figure</code> opens a new one; <code>figure(2)</code> opens window number 2.</dd>
+    <dt>axis / axes</dt><dd>The x (horizontal) and y (vertical) scales of a graph.</dd>
+    <dt>label</dt><dd>The text under the x-axis or beside the y-axis that says what is plotted.</dd>
+    <dt>legend</dt><dd>The small box that says which line is which.</dd>
+    <dt>grid</dt><dd>Light lines across the graph so values are easy to read.</dd>
+    <dt>subplot</dt><dd>Several small graphs in one window, arranged in rows and columns.</dd>
+    <dt>harmonic</dt><dd>A sine wave at a whole multiple of the main (fundamental) frequency. sin(3t) is the 3rd harmonic of sin(t).</dd>
+    <dt>string</dt><dd>Text inside single quotes, like <code>'time'</code>.</dd>
+    <dt>log scale</dt><dd>An axis where each step is ×10 (10, 100, 1000…) instead of +10. Used when values cover a huge range.</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+
+  <div class="cmd">
+    <h4><code>plot(x,y)</code> · draw a line graph</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Joins the points (x₁,y₁), (x₂,y₂)… with a line. x and y must have the same length. Several pairs in one call draw several lines: <code>plot(t,v1,t,v2)</code>.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">t = 0:0.01:2*pi;             % one cycle
+plot(t, sin(t), t, cos(t))   % two lines on the same axes</pre></div>
+      <div class="k">MATLAB shows</div><div class="v"><p>A window with a blue sine and an orange cosine. Nothing is printed in the Command Window.</p></div>
+      <div class="k">In the exam</div><div class="v"><p>Almost every question ends with "plot…" or "draw…".</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>':b'</code>, <code>'--r'</code>, <code>'-*'</code> · line style and colour</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>A short string after x, y that sets the look:</p>
+        <table class="t"><tr><th>Line</th><th>Colour</th><th>Point marker</th></tr>
+        <tr><td><code>-</code> solid<br><code>--</code> dashed<br><code>:</code> dotted<br><code>-.</code> dash-dot</td><td><code>b</code> blue · <code>r</code> red<br><code>g</code> green · <code>k</code> black<br><code>m</code> magenta · <code>y</code> yellow</td><td><code>*</code> star · <code>o</code> circle<br><code>+</code> plus · <code>x</code> cross<br><code>s</code> square · <code>d</code> diamond</td></tr></table></div>
+      <div class="k">Example</div><div class="v"><pre class="code">plot(t, v1, ':b', t, v2, '--r', t, v1+v2, '-*')   % dotted blue, dashed red, solid with stars</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Final 2022 Q1 asked for exactly this: "v1 dotted and blue, v2 dashed and red, v1+v2 solid with star points".</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>title</code>, <code>xlabel</code>, <code>ylabel</code>, <code>legend</code>, <code>grid on</code> · label the graph</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Each takes a string. <code>legend</code> takes one string per line, in the same order you plotted them.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">title('Voltages v1 & v2 versus time')
+xlabel('time'), ylabel('voltage')    % a comma lets you put two commands on one line
+legend('v1', 'v2')
+grid on</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>If the question gives a title or labels, write them exactly. Marks are given for them.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>figure</code>, <code>subplot(m,n,p)</code>, <code>hold on</code> · more than one graph</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>figure(2)</code>: draw in a new window number 2 instead of replacing the old graph.</li><li><code>subplot(3,1,2)</code>: split the window into 3 rows × 1 column and draw in box number 2. Boxes are counted along the rows.</li><li><code>hold on</code>: keep the current graph and add the next plot on top. <code>hold off</code> stops that.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">subplot(3,1,1), plot(t, vi), title('Input voltage')
+subplot(3,1,2), plot(t, vo), title('Output voltage')
+subplot(3,1,3), plot(t, iL), title('Load current')</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>"Use subplot to display the three waveforms in the same figure" (rectifier questions, Lecture 6).</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>plotyy(x,y1,x,y2)</code> · two y-axes on one graph</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Draws y1 with a scale on the left and y2 with its own scale on the right. Use it when the two curves have very different sizes (volts vs amps).</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">plotyy(t, v, t, i)       % v on the left axis, i on the right axis</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Final 2022 Q1: "plot t-v1 and t-v2 with two y-axis scaling". Also the feeder part (g). (Newer MATLAB also has <code>yyaxis</code>, but the doctor uses <code>plotyy</code>.)</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>semilogx(x,y)</code> · log scale on the x-axis</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Same as <code>plot</code> but the x-axis goes 10, 100, 1000… Good for frequency from very small to very large.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">f = linspace(100, 1e6, 2000);   % 2000 points from 100 Hz to 1 MHz
+semilogx(f, Z)</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>RLC: "draw the total impedance versus frequency using semilog plot for the frequency axis". <code>linspace(a,b,n)</code> makes n evenly spaced points from a to b. <code>1e6</code> means 1 × 10⁶.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>text(x,y,'words')</code>, <code>num2str</code>, <code>axis</code> · write on the graph</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>text(2, 5, 'a')</code>: writes the letter a at the point (2, 5).</li><li><code>num2str(9)</code>: turns the number 9 into the text <code>'9'</code>, so it can be joined to other text: <code>[num2str(9) ' m']</code> gives <code>'9 m'</code>.</li><li><code>axis([xmin xmax ymin ymax])</code>: sets the visible range. <code>axis equal</code>: same scale on x and y, so distances look right.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">D = 9;
+plot(0, 0, 'ko')                        % a black circle at (0,0)
+text(0.5, 0, 'a')                       % label it
+text(4, 1, [num2str(D) ' m'])           % prints 9 m on the graph</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>The transmission line drawing (below).</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-harm">
+  <div class="fam-top">
+    <h3>Table and plots of v1 and v2 (odd harmonics, two y-axes)</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 1 Q7 + Sheet 3 Q1, Q5</span> Final 2021 Q1 · Final 2022 Q1 · also Simulink in <a href="#q-sim-harm">Simulink 3</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2021 · Q1</span>Create a MATLAB M-file to print a table of time and voltages v1 and v2, where time t = 0 : 4π with a step of 0.005, v1 = v1max sin(t) and v2 = v2max <mark>sin(3t)</mark>. The maximum voltage of both waves is 100 V. Plot in figure1 the curves t-v1 and t-v2. In figure2, plot t-v1, t-v2 and t-(v1+v2). Then draw figure2 in your answer sheet (not to scale). (Use matrix representation)</blockquote>
+      <blockquote class="exam"><span class="yr">Final 2022 · Q1</span>t = 0 : 4π with a step of 0.01π, v1 = 100 sin(t + 90) and v2 = 50 + 50 sin(2t). Plot in figure1 t-v1 and t-v2 <mark>with two y-axis scaling and grid on</mark>; title "Voltages v1 &amp; v2 versus time", x-label "time", y-label "voltage". In figure2 plot t-v1, t-v2 and t-(v1+v2): <mark>v1 dotted blue, v2 dashed red, v1+v2 solid with star points</mark>. Draw figure2 on your answer sheet.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>"Matrix representation" means no loop: make t as a vector, and v1, v2 come out as vectors too. The "table" is a matrix with t, v1, v2 as its three columns.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li><code>t = 0:0.005:4*pi</code>, then v1 and v2 in one line each.</li><li>Table = <code>[t' v1' v2']</code>; print it with <code>disp</code> (headings) and <code>fprintf</code> (rows).</li><li><code>figure(1)</code>: two curves. <code>figure(2)</code>: three curves.</li><li>Sketch figure 2 by hand.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer (2021 version)</div>
+      <pre class="code">clear all, clc
+t = 0:0.005:4*pi;           % time from 0 to 4*pi, step 0.005
+v1max = 100;  v2max = 100;  % peak values (V)
+v1 = v1max*sin(t);          % fundamental
+v2 = v2max*sin(3*t);        % 3rd harmonic
+Table = [t' v1' v2'];       % ' makes columns: t | v1 | v2
+disp('     t        v1        v2')
+fprintf('%8.3f %9.3f %9.3f\n', Table')   % prints every row
+figure(1)
+plot(t,v1,t,v2), grid on
+figure(2)
+plot(t,v1,t,v2,t,v1+v2), grid on</pre>
+      <p><b>What MATLAB prints</b> (first rows; there are 2514 rows in total):</p>
+      <pre class="out">     t        v1        v2
+   0.000     0.000     0.000
+   0.005     0.500     1.500
+   0.010     1.000     3.000
+   0.015     1.500     4.498
+   ...</pre>
+      <p><b>On paper</b>, figure 2 looks like this. The sum v1+v2 has flattened, "squarer" tops:</p>
+      <img src="guide-img/pl_harm.png" alt="Figure 1: v1 and v2. Figure 2: v1, v2 and their sum with flattened peaks">
+      <div class="note tip"><b>WHY Table' IN fprintf</b>fprintf reads numbers column by column. Transposing the table with <code>'</code> makes it read t, v1, v2 of row 1, then row 2, and so on. Without the <code>'</code> the numbers come out in the wrong order.</div>
+      <div class="note tip"><b>WHAT THE SHAPE MEANS (for "write your observations")</b>Adding odd harmonics (3rd, 5th…) keeps the positive and negative half-cycles identical in shape (half-wave symmetry). With the 3rd harmonic in phase, the peaks flatten and the wave looks more like a square wave.</div>
+      <p><b>2022 version</b> (two y-axes and line styles):</p>
+      <pre class="code">clear all, clc
+t  = 0:0.01*pi:4*pi;
+v1 = 100*sin(t+pi/2);           % "+90" means +90 degrees = +pi/2 radians
+v2 = 50+50*sin(2*t);
+Table = [t' v1' v2'];
+disp('     t        v1        v2')
+fprintf('%8.4f %9.3f %9.3f\n', Table')
+figure(1)
+plotyy(t,v1,t,v2), grid on      % two y-axes
+title('Voltages v1 & v2 versus time'), xlabel('time'), ylabel('voltage')
+figure(2)
+plot(t,v1,':b', t,v2,'--r', t,v1+v2,'-*'), grid on
+title('Voltages v1 & v2 versus time'), xlabel('time'), ylabel('voltage')</pre>
+      <pre class="out">     t        v1        v2
+  0.0000   100.000    50.000
+  0.0314    99.951    53.140
+  0.0628    99.803    56.267
+  ...</pre>
+      <div class="note trap"><b>TRAP</b>sin works in radians. "sin(t + 90)" in the question means 90 degrees, so write <code>sin(t+pi/2)</code>, or use <code>sind</code> with t in degrees. Writing <code>sin(t+90)</code> adds 90 radians.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>sin(3t) (2021) vs sin(2t) + offset (2022).</li><li>Two y-axes with <code>plotyy</code>, and line styles in figure 2.</li><li>The same v1 + v2 question is asked again in Simulink (Final 2021 Part 2 Q1).</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Sheet 3 Q5: for wt from 0 to 2π (step 0.001π), plot in one figure with subplot(3,1,…): va = 100 sin(wt) + 30 sin(3wt), vb = va + 20 sin(5wt), and vc = 100 sin(wt) + 30 sin(3wt + π/2).</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">t  = 0:0.001*pi:2*pi;
+va = 100*sin(t) + 30*sin(3*t);
+vb = va + 20*sin(5*t);
+vc = 100*sin(t) + 30*sin(3*t + pi/2);
+subplot(3,1,1), plot(t,va), grid on, title('fundamental + 3rd')
+subplot(3,1,2), plot(t,vb), grid on, title('fundamental + 3rd + 5th')
+subplot(3,1,3), plot(t,vc), grid on, title('3rd shifted by 90 degrees')</pre>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-rlc">
+  <div class="fam-top">
+    <h3>Series RLC resonance + semilog plot</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 3 Q11 (a–f), word for word</span> Final 2021 Q3</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_21_rlc.jpg" alt="Series circuit: 16 sin wt source, RG = 50 ohm, coil Rcoil = 5 ohm and L = 2.2 mH, C = 0.044 uF" style="margin-top:4px;width:420px">
+      <blockquote class="exam"><span class="yr">Final 2021 · Q3</span>At the resonance frequency the inductive reactance cancels the capacitive reactance and the impedance is the total resistance only. Write a MATLAB M-file to: (a) find the resonant frequency in rad/s and Hz; (b) the total impedance at resonance; (c) I, V<sub>L</sub> and V<sub>C</sub> at resonance; (d) reactive powers Q<sub>C</sub> and Q<sub>L</sub>; (e) the quality factor Q<sub>s</sub> = reactive power / average power; (f) draw the total impedance versus frequency using a semilog plot from F<sub>r</sub>/100 to F<sub>r</sub>×100. (Write the results given in the workspace window.)</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>At resonance X<sub>L</sub> = X<sub>C</sub>, which happens at ω<sub>r</sub> = 1/√(LC). Then Z = R only, so the current is biggest. Everything else is Ohm's law. For the plot, compute |Z| = |R + j(ωL − 1/ωC)| for many frequencies.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>R = RG + Rcoil = 55 Ω. Source rms = 16/√2.</li><li>ω<sub>r</sub> = 1/√(LC), f<sub>r</sub> = ω<sub>r</sub>/2π.</li><li>I = E/R, V<sub>L</sub> = I·X<sub>L</sub>, Q<sub>L</sub> = I²·X<sub>L</sub>, Q<sub>s</sub> = Q<sub>L</sub>/(I²R).</li><li>Make f with <code>linspace</code>, compute Z with <code>./</code>, plot with <code>semilogx</code>.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+RG = 50;  Rcoil = 5;  L = 2.2e-3;  C = 0.044e-6;   % 2.2 mH and 0.044 uF
+E  = 16/sqrt(2);                % rms value of 16 sin(wt)
+R  = RG + Rcoil;                % total resistance
+%% (a) resonant frequency
+wr = 1/sqrt(L*C)                % rad/s
+fr = wr/(2*pi)                  % Hz
+%% (b) impedance at resonance
+Zr = R                          % reactances cancel
+%% (c) current and voltages
+I  = E/Zr
+XL = wr*L;   XC = 1/(wr*C);     % equal at resonance
+VL = I*XL
+VC = I*XC
+%% (d) reactive powers
+QL = I^2*XL
+QC = I^2*XC
+%% (e) quality factor
+Qs = QL/(I^2*R)                 % reactive / average power
+%% (f) impedance versus frequency
+f = linspace(fr/100, fr*100, 2000);
+w = 2*pi*f;
+Z = abs(R + j*(w*L - 1./(w*C)));   % ./ because w is a vector
+semilogx(f,Z), grid on, xlabel('f (Hz)'), ylabel('|Z| (ohm)')</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave; the sheet's answers are 102 krad/s, 16.2 kHz, 55 Ω, 0.206 A, 46 V, 9.46 VAr, 4.07):</p>
+      <pre class="out">wr = 1.0164e+05
+fr = 1.6176e+04
+Zr = 55
+I  = 0.2057
+VL = 45.997
+VC = 45.997
+QL = 9.4617
+QC = 9.4617
+Qs = 4.0656</pre>
+      <img src="guide-img/pl_rlc.png" alt="Semilog plot of impedance: a V shape with its minimum 55 ohm at 16.2 kHz">
+      <div class="note tip"><b>"Q OF THE COIL"</b>The final says "quality factor of the coil". If you use only the coil's resistance, Q = Q<sub>L</sub>/(I²·R<sub>coil</sub>) = 44.7. Write the line you use, and say which resistance it is.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>The sheet adds (g) and (h): redraw with RG = 200 and 1000 Ω using <code>hold on</code>, and with L doubled / C halved. The higher R gives a flatter, wider curve.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Repeat (b), (c) and (e) with RG = 200 Ω. What happens to Q<sub>s</sub>?</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="out">Zr = 205      I = 0.055189      Qs = 1.0908</pre>
+        <p>Q<sub>s</sub> drops from 4.07 to 1.09: more resistance makes the resonance much less sharp. f<sub>r</sub> does not change (it depends only on L and C).</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-tline">
+  <div class="fam-top">
+    <h3>Draw the transmission line layout</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">New in 2024, then reused in Midterm 2024/25</span> Final 2024 Q2 · 7 marks</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_24_tline.jpg" alt="Sub-conductors a, b, c of line A stacked 6 m apart; d and e of line B, 9 m to the right" style="margin-top:4px;width:320px">
+      <blockquote class="exam"><span class="yr">Final 2024 · Q2</span>The figure shows a single-phase overhead transmission line with two lines A and B. Sub-conductors a, b and c are phase A; d and e are phase B. Write a MATLAB M-file to <mark>accept the needed data</mark> and then draw this figure as shown. If possible, show all labels and dimension values on the same figure (dimension arrows not needed).</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Each conductor is just a point. Put line A at x = 0 and line B at x = D. Stack the points 6 m apart. Draw them as circles, then add the letters and dimensions with <code>text</code>.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Read D (9 m) and the spacing s (6 m) with <code>input</code>. ("Accept the needed data".)</li><li>Coordinates: a, b, c at (0, 2s), (0, s), (0, 0); d, e at (D, 2s), (D, s).</li><li><code>plot</code> with <code>'ko'</code> (black circles), <code>hold on</code>, then <code>text</code> for letters and numbers.</li><li><code>axis equal</code> so it isn't stretched.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+D = input('Horizontal distance between A and B (m) = ');     % 9
+s = input('Vertical spacing between sub-conductors (m) = '); % 6
+xA = [0 0 0];   yA = [2*s s 0];          % a, b, c
+xB = [D D];     yB = [2*s s];            % d, e
+plot(xA,yA,'ko', xB,yB,'ko', 'MarkerSize',12), hold on   % circles
+plot(xA,yA,'k+', xB,yB,'k+', 'MarkerSize',12)            % + inside each circle
+text(xA+0.6, yA, {'a','b','c'})          % one label per point
+text(xB+0.6, yB, {'d','e'})
+text(-0.3, -2, 'A'),   text(D-0.3, -2, 'B')
+text(D/2-0.5, 2*s+1.2, [num2str(D) ' m'])                % top dimension
+text(-2.8, 1.5*s, [num2str(s) ' m']),  text(-2.8, 0.5*s, [num2str(s) ' m'])
+text(D+1.5, 1.5*s, [num2str(s) ' m'])
+axis([-4 D+4 -4 2*s+3]), axis equal, hold off
+title('Single-phase overhead transmission line')</pre>
+      <p><b>What MATLAB prints</b> (it asks for the data first):</p>
+      <pre class="out">Horizontal distance between A and B (m) = 9
+Vertical spacing between sub-conductors (m) = 6</pre>
+      <img src="guide-img/pl_tline.png" alt="The drawn layout: a, b, c on the left, d, e on the right, with 9 m and 6 m labels" style="width:340px">
+      <div class="note tip"><b>NEW WORDS</b><code>input('text')</code> shows the text and waits for the user to type a number (Lecture 5). <code>{'a','b','c'}</code> with curly brackets is a list of strings, so <code>text</code> puts one label on each point.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Midterm 2024/25 Q2 asked the same drawing. If the spacings differ, read each one with its own <code>input</code>.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Change the drawing so line B also has three sub-conductors (d, e, f), with D = 12 m and s = 4 m.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">xB = [D D D];   yB = [2*s s 0];        % d, e, f
+text(xB+0.6, yB, {'d','e','f'})
+text(D+1.5, 0.5*s, [num2str(s) ' m'])  % one more dimension label</pre>
+        <p>Everything else stays the same. Type 12 and 4 when asked.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<div class="check">
+  <h3>Check yourself before Lecture 4</h3>
+  <p style="margin:4px 0 0">Sheet 3 Q1 (d, e): for x from 0 to 2π (step 0.1π), plot sin(x) as a dashed red line and cos(x) as a dotted green line, with a legend.</p>
+  <details><summary>Show the answer</summary><div class="in">
+    <pre class="code">x = 0:0.1*pi:2*pi;
+plot(x, sin(x), '--r', x, cos(x), ':g')
+legend('sin(x)', 'cos(x)')</pre>
+  </div></details>
+</div>
+</section>

@@ -1,0 +1,231 @@
+<section class="lec" id="s1">
+<div class="lec-head">
+  <div class="num">Simulink 1</div>
+  <h2>Blocks, wires, and how to draw a model on paper</h2>
+  <p>In the exam: Simulink is about 25% of the marks. Every final gives you a printed chart of blocks (below) and asks you to draw a model from them.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>Simulink</dt><dd>The part of MATLAB where you build a system by connecting blocks with wires instead of typing code.</dd>
+    <dt>block</dt><dd>A box that does one job: makes a signal, changes it, or shows it.</dd>
+    <dt>signal</dt><dd>A value that changes with time, carried by a wire (line) from one block to the next.</dd>
+    <dt>port</dt><dd>The small arrow on a block where a wire goes in (input, left) or comes out (output, right).</dd>
+    <dt>parameter</dt><dd>A setting inside a block (amplitude, frequency, gain…). Set it by double-clicking. On paper, write it next to the block.</dd>
+    <dt>source / sink</dt><dd>Source = a block that creates a signal (Sine Wave, Step, Constant, Clock). Sink = a block that shows or stores it (Scope, To Workspace).</dd>
+    <dt>stop time</dt><dd>How long the simulation runs (in seconds of simulated time).</dd>
+    <dt>u(1), u(2)</dt><dd>Inside an Fcn block: the 1st and 2nd inputs (when several wires are combined with a Mux).</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The block chart printed in every final</h3>
+  <img src="guide-img/sim_blocks.jpg" alt="Chart of 30 Simulink blocks: Constant, Step, Ramp, Sine Wave, Terminator, Add, Subtract, Product, Divide, Math Function, Scope, XY Graph, To Workspace, Ground, Clock, In1, Out1, Goto, From, Stop Simulation, Manual Switch, Switch, Mux, Demux, Subsystem, Gain, Abs, Complex to Magnitude-Angle, Complex to Real-Imag, Integrator, Transfer Fcn, Fcn, Saturation, Rate Limiter, PID Controller, logic gates" style="margin-top:6px">
+  <p style="margin:10px 0 0"><b>How to draw a model on paper</b> (this is what gets marks):</p>
+  <ol style="margin:4px 0 0;padding-left:22px">
+    <li>Draw each block as a box with its <b>name</b> inside (Sine Wave, Gain, Scope…).</li>
+    <li>Connect them with arrows, left to right, in the direction the signal flows.</li>
+    <li>Next to every block, write its <b>parameters</b>: "Amplitude = 100, Frequency = 3 rad/s", "Gain = 1/200", "Scope: 3 inputs".</li>
+    <li>Write one line explaining what the model does.</li>
+  </ol>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-blocks">
+  <div class="fam-top">
+    <h3>The function of each block in one sentence</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Block chart (Exercise 9)</span> Final 2021 Part 2 Q5 · also part of Final 2024 Q7(a)</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q5</span>In one sentence (Arabic or English), mention the function of the following blocks: Stop Simulation; Terminator; XY Graph; Saturation; Goto; In1; Clock; Mux; Gain; Complex to Real-Imag; Subsystem.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Learn one short sentence per block. The table covers every block on the printed chart.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Say what goes in, what comes out, and what it's used for.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <table class="t">
+        <tr><th>Block</th><th>Function in one sentence</th></tr>
+        <tr><td>Constant</td><td>Outputs a fixed value that does not change with time.</td></tr>
+        <tr><td>Step</td><td>Outputs an initial value, then jumps to a final value at the step time.</td></tr>
+        <tr><td>Ramp</td><td>Outputs a signal that rises at a constant slope.</td></tr>
+        <tr><td>Sine Wave</td><td>Outputs A·sin(ωt + φ) with the chosen amplitude, frequency (rad/s) and phase.</td></tr>
+        <tr><td>Clock</td><td>Outputs the current simulation time t.</td></tr>
+        <tr><td>Add / Subtract</td><td>Adds or subtracts its inputs, according to the list of signs (e.g. <code>+-</code>).</td></tr>
+        <tr><td>Product / Divide</td><td>Multiplies / divides its inputs.</td></tr>
+        <tr><td>Gain</td><td>Multiplies its input by a constant (the gain).</td></tr>
+        <tr><td>Abs</td><td>Outputs the absolute value of the input.</td></tr>
+        <tr><td>Math Function</td><td>Applies a chosen maths function (e<sup>u</sup>, log, square, rem…) to the input.</td></tr>
+        <tr><td>Fcn</td><td>Applies an expression you type, using u(1), u(2)… as inputs.</td></tr>
+        <tr><td>Integrator (1/s)</td><td>Outputs the integral of its input over time.</td></tr>
+        <tr><td>Transfer Fcn</td><td>Models a linear system by its transfer function (numerator / denominator in s).</td></tr>
+        <tr><td>PID Controller</td><td>Applies proportional + integral + derivative control to an error signal.</td></tr>
+        <tr><td>Saturation</td><td>Limits a signal between an upper and a lower value.</td></tr>
+        <tr><td>Rate Limiter</td><td>Limits how fast a signal is allowed to rise or fall.</td></tr>
+        <tr><td>Switch</td><td>Passes input 1 if the middle (control) input meets the criterion, otherwise passes input 3.</td></tr>
+        <tr><td>Manual Switch</td><td>Selects one of two inputs by double-clicking it during the simulation.</td></tr>
+        <tr><td>Mux</td><td>Combines several signals into one vector signal (one wire).</td></tr>
+        <tr><td>Demux</td><td>Splits a vector signal back into separate signals.</td></tr>
+        <tr><td>Goto / From</td><td>Send a signal by a tag name (e.g. [A]) and receive it elsewhere without drawing a wire.</td></tr>
+        <tr><td>In1 / Out1</td><td>Input and output ports of a model or subsystem.</td></tr>
+        <tr><td>Subsystem</td><td>Groups several blocks into one block to keep a model tidy.</td></tr>
+        <tr><td>Scope</td><td>Displays signals against time, like an oscilloscope.</td></tr>
+        <tr><td>XY Graph</td><td>Plots one signal (y) against another (x) instead of against time.</td></tr>
+        <tr><td>To Workspace</td><td>Saves a signal into a MATLAB variable so it can be used in an M-file.</td></tr>
+        <tr><td>Terminator</td><td>Ends an unused output so Simulink doesn't give a warning.</td></tr>
+        <tr><td>Ground</td><td>Gives zero to an unused input.</td></tr>
+        <tr><td>Stop Simulation</td><td>Stops the simulation when its input becomes non-zero.</td></tr>
+        <tr><td>Complex to Real-Imag</td><td>Splits a complex signal into its real and imaginary parts.</td></tr>
+        <tr><td>Complex to Magnitude-Angle</td><td>Splits a complex signal into its magnitude and angle.</td></tr>
+        <tr><td>Logical Operator</td><td>AND, OR, NAND, NOR, XOR, NOT on its inputs (1 = true, 0 = false).</td></tr>
+      </table>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>2024 Q7(a): "define the used blocks in this model and the function of each". The same sentences, for the blocks in the given model.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Cover the right column and say the sentence for: Mux, Goto, Saturation, Clock, Subsystem.</p>
+      <details><summary>Show the answer</summary><div class="in"><p>See the table above. One sentence each is enough for full marks.</p></div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-toworkspace">
+  <div class="fam-top">
+    <h3>Using the To Workspace block</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Simulink guide ch 16 + Exercise 4</span> Final 2021 Part 2 Q2 · Final 2022 Q7 · Final 2023 Q3c</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q2</span>Briefly, show how the To Workspace block can be used in the previous question and mention its function.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>To Workspace takes a signal out of Simulink and stores it as a MATLAB variable. After the run, an M-file can plot or process it. The time vector is saved as <code>tout</code>.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Connect the signal (or a Mux of several signals) to To Workspace.</li><li>Set Variable name (e.g. <code>v_data</code>) and Save format = Array.</li><li>Run, then plot in an M-file.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <div class="chain"><span class="blk">Sine v1</span><span class="to">+</span><span class="blk">Sine v2</span><span class="to">→</span><span class="blk">Mux (2)</span><span class="to">→</span><span class="blk">To Workspace: v_data, Array</span></div>
+      <p><b>Function:</b> it saves the simulated signals into the MATLAB workspace as a variable, so they can be plotted or analysed with MATLAB commands after the simulation.</p>
+      <pre class="code">%% after running the model
+plot(tout, v_data(:,1), tout, v_data(:,2)), grid on   % column 1 = v1, column 2 = v2
+legend('v1', 'v2')</pre>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>2022: name the variable "TruthTable" and write an M-file to plot it. See <a href="#q-sim-fcn">the next page</a>.</li><li>2023: "store the values of y on workspace" (Van der Pol).</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>A Mux of three signals goes into To Workspace named <code>D</code>. How do you plot the 3rd signal?</p>
+      <details><summary>Show the answer</summary><div class="in"><pre class="code">plot(tout, D(:,3))      % all rows, column 3</pre></div></details>
+    </li>
+  </ol>
+</article>
+</section>
+
+<section class="lec" id="s2">
+<div class="lec-head">
+  <div class="num">Simulink 2</div>
+  <h2>Logic circuits and timing diagrams</h2>
+  <p>In the exam: a logic circuit with a timing diagram on 3 sub-windows was in <b>every Simulink part from 2021 to 2023</b>, and the Fcn version in two.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>timing diagram</dt><dd>A drawing of digital signals (0 or 1) against time, one row per signal.</dd>
+    <dt>Logical Operator</dt><dd>The gate block. Double-click it to choose AND, OR, NAND, NOR, XOR or NOT and the number of inputs.</dd>
+    <dt>Scope layout</dt><dd>A Scope can show several inputs in separate sub-windows (subplots). Set "Number of input ports" = 3 and the layout to 3 rows.</dd>
+    <dt>pulse from steps</dt><dd>A signal that goes 0 → 1 at t₁ and back 1 → 0 at t₂ = Step(t₁) − Step(t₂).</dd>
+  </dl>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-sim-logic">
+  <div class="fam-top">
+    <h3>Logic circuit (XOR / 5-NAND) with inputs from a timing diagram, on one Scope</h3>
+    <div class="meta"><span class="pill hot">3 of 4 finals</span><span class="pill src">Simulink guide ch 11 + Exercise 9 Q2</span> Final 2021 P2 Q3 · Final 2022 Q6 · Final 2023 Q3a</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_22_q6.jpg" alt="Timing diagram of inputs A and B" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2022 Q6 = Final 2023 Q3a</span>Implement the Boolean function (F = A'B + AB') using MATLAB Simulink. Display the timing diagram of inputs A and B as well as the output F <mark>on one oscilloscope, each on a sub-window</mark>. Note that the inputs A and B should be entered as given in the timing diagram. Connect the blocks correctly and write, briefly, your notes to illustrate block parameters.</blockquote>
+      <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q3</span>The same with the five 2-input NAND gates circuit of <a href="#q-nand">Lecture 7</a>. "The two inputs can be controlled manually or adjusted initially as given in the timing diagram."</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Three parts: (1) make signals A and B that look like the timing diagram; (2) the gates; (3) a Scope with 3 inputs. A and B are built from Step blocks: each rising edge is a +Step, each falling edge a −Step.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Read the edge times of A from the diagram (e.g. up at 1, down at 6, up at 7, down at 8).</li><li>A = Step(1) − Step(6) + Step(7) − Step(8), using 4 Step blocks and an Add block with signs <code>+-+-</code>. Same for B.</li><li>Gates: either one Logical Operator set to XOR, or NOT, AND, OR gates for A'B + AB' (or five NANDs for 2021).</li><li>A, B and F into a Scope with 3 inputs, 3 sub-windows.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <p><b>Input A</b> (B is built the same way with its own times):</p>
+      <div class="chain"><span class="blk">Step t=1</span><span class="blk">Step t=6</span><span class="blk">Step t=7</span><span class="blk">Step t=8</span><span class="to">→</span><span class="blk">Add, signs +-+-</span><span class="to">→</span><span class="blk">A</span></div>
+      <p><b>The logic</b> for F = A'B + AB':</p>
+      <div class="chain"><span class="blk">A</span><span class="to">→</span><span class="blk">NOT</span><span class="to">→</span><span class="blk">AND (with B)</span><span class="to">→</span><span class="blk">OR</span><span class="to">→</span><span class="blk">F</span></div>
+      <div class="chain"><span class="blk">B</span><span class="to">→</span><span class="blk">NOT</span><span class="to">→</span><span class="blk">AND (with A)</span><span class="to">↗</span><span class="blk">(2nd input of OR)</span></div>
+      <div class="chain"><span class="blk">A</span><span class="blk">B</span><span class="blk">F</span><span class="to">→</span><span class="blk">Scope: 3 input ports, layout 3×1</span></div>
+      <p><b>Block parameters to write:</b></p>
+      <ul>
+        <li>Each Step: Step time = the edge time, Initial value = 0, Final value = 1.</li>
+        <li>Add: List of signs = <code>+-+-</code> (rising, falling, rising, falling).</li>
+        <li>Logical Operators: NOT (1 input), AND (2 inputs), OR (2 inputs). Or simply one XOR block.</li>
+        <li>Scope: Number of input ports = 3, layout 3 rows × 1 column, so A, B, F each get a sub-window.</li>
+        <li>Stop time = the end of the timing diagram (e.g. 10 s).</li>
+      </ul>
+      <p><b>For 2021 (5 NANDs):</b> five Logical Operator blocks set to NAND: G1 = NAND(A,A), G2 = NAND(B,B), G3 = NAND(G1,B), G4 = NAND(A,G2), C = NAND(G3,G4). The output is the same as XOR. "Controlled manually": each input can instead be a Manual Switch between Constant 1 and Constant 0.</p>
+      <p><b>What the Scope shows</b>: F is 1 exactly where A and B differ.</p>
+      <img src="guide-img/pl_xor.png" alt="Scope with three sub-windows: A, B and F = A xor B">
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>The same timing diagram in 2021, 2022 and 2023. Only the gate circuit changed (5 NANDs vs XOR).</li><li>Next part: do it again with an Fcn block instead of gates.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>How would you make a B that goes up at 3 and down at 6, then up at 8.5 and down at 9?</p>
+      <details><summary>Show the answer</summary><div class="in"><p>Four Step blocks with step times 3, 6, 8.5, 9 (initial 0, final 1) into an Add block with signs <code>+-+-</code>.</p></div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-sim-fcn">
+  <div class="fam-top">
+    <h3>The same logic with an Fcn block + To Workspace "TruthTable" + M-file plot</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Exercises 3 and 4 + guide ch 13, 16</span> Final 2022 Q7 · Final 2021 P2 Q4</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <blockquote class="exam"><span class="yr">Final 2022 · Q7</span>Repeat the previous question <mark>using an Fcn block instead of logic gates</mark> and store the values of A and B and the output F in the workspace with the name <mark>"TruthTable"</mark>. After running the Simulink model, write a simple MATLAB M-file program to plot the timing diagram of A, B and F.</blockquote>
+      <blockquote class="exam"><span class="yr">Final 2021 · Part 2 Q4</span>How can the Fcn block be used to display the output of the Boolean function F = x(x + y' + z)? (No logic gates allowed.) Inputs and outputs as in the previous question.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>A Mux joins A and B into one wire; inside the Fcn block they are u(1) and u(2). Type the Boolean formula with them. Then a second Mux joins A, B, F and sends them to both the Scope and To Workspace.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>A, B made from Steps as before.</li><li>Mux(2) → Fcn with the formula.</li><li>Mux(3) of A, B, F → Scope and → To Workspace "TruthTable" (Array).</li><li>M-file: 3 subplots using columns 1, 2, 3.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <div class="chain"><span class="blk">A</span><span class="blk">B</span><span class="to">→</span><span class="blk">Mux (2)</span><span class="to">→</span><span class="blk">Fcn: (~u(1)&amp;&amp;u(2))||(u(1)&amp;&amp;~u(2))</span><span class="to">→</span><span class="blk">F</span></div>
+      <div class="chain"><span class="blk">A</span><span class="blk">B</span><span class="blk">F</span><span class="to">→</span><span class="blk">Mux (3)</span><span class="to">→</span><span class="blk">Scope</span><span class="to">and</span><span class="blk">To Workspace: TruthTable, Array</span></div>
+      <pre class="code">%% M-file after running the model
+subplot(3,1,1), plot(tout, TruthTable(:,1)), grid on, title('Input A')
+subplot(3,1,2), plot(tout, TruthTable(:,2)), grid on, title('Input B')
+subplot(3,1,3), plot(tout, TruthTable(:,3)), grid on, title('Output F'), xlabel('time')</pre>
+      <p><b>2021 (F = x(x + y' + z))</b>: Mux(3) of x, y, z → Fcn: <code>u(1)&amp;&amp;(u(1)||~u(2)||u(3))</code>.</p>
+      <div class="note tip"><b>FCN SYNTAX</b>Inside an Fcn block, <code>&amp;&amp;</code> is AND, <code>||</code> is OR, <code>~</code> (or <code>!</code>) is NOT, and the inputs are u(1), u(2), u(3) in the order they enter the Mux.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>"No logic gates allowed" means the Fcn block is the only way.</li><li>The variable name ("TruthTable") must be exactly as given.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Write the Fcn expression for F = xy + xy' + y'z (inputs x, y, z through a Mux).</p>
+      <details><summary>Show the answer</summary><div class="in"><pre class="code">(u(1)&&u(2)) || (u(1)&&~u(2)) || (~u(2)&&u(3))</pre></div></details>
+    </li>
+  </ol>
+</article>
+</section>

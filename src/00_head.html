@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELE222 Finals Guide: lecture by lecture</title>
+<style>
+:root{
+  --bg:#eef1f4; --surface:#fff; --fg:#14202b; --muted:#4d5a66; --line:#d3dae1;
+  --accent:#0a6a70; --accent-soft:#dcefef;
+  --code-bg:#f5f7f9; --out-bg:#0f171e; --out-fg:#cfeccb;
+  --word:#1d5bb8; --word-bg:#e6effb;
+  --tip:#1f7a45; --tip-bg:#e4f3e9;
+  --trap:#9a4f00; --trap-bg:#fbefdf;
+  --hot:#a3261d; --hot-bg:#fbe6e4;
+  --warm:#8a5a00; --warm-bg:#fcf1d8;
+  --cool:#4d5a66; --cool-bg:#eceff2;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+code{font:0.92em/1.4 ui-monospace,Consolas,"Cascadia Mono",monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{margin:6px 0 0;padding:10px 12px;border-radius:8px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Consolas,"Cascadia Mono",monospace;white-space:pre}
+pre.code{background:var(--code-bg);border:1px solid var(--line)}
+pre.out{background:var(--out-bg);color:var(--out-fg)}
+img{max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px}
+h2{font-size:24px;line-height:1.3;margin:0}
+h3{font-size:19px;margin:0}
+h4{font-size:16px;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;align-items:center}
+.bar a{flex:none;text-decoration:none;font-size:14px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);color:var(--fg);background:var(--surface);white-space:nowrap}
+.bar a:hover{border-color:var(--accent)}
+.bar a.done{background:var(--tip-bg);border-color:var(--tip);color:var(--tip)}
+.bar .home{font-weight:600;border:none}
+
+/* sections */
+.lec{margin-top:36px}
+.lec-head{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.lec-head .num{font-size:13px;color:var(--muted);text-transform:none}
+.lec-head p{margin:6px 0 0;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:14px}
+.block > h3{margin-bottom:8px}
+.part-title{font-size:13px;font-weight:600;color:var(--accent);margin:26px 0 0;letter-spacing:.02em}
+
+/* words box */
+.words{background:var(--word-bg);border:1px solid #c5d7f2;border-radius:14px;padding:14px 18px;margin-top:14px}
+.words h3{color:var(--word);font-size:16px;margin-bottom:6px}
+.words dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}
+.words dt{font-weight:600;font-family:ui-monospace,Consolas,monospace;font-size:14px;padding-top:1px}
+.words dd{margin:0}
+
+/* command block */
+.cmd{border-top:1px solid var(--line);padding:14px 0 4px}
+.cmd:first-of-type{border-top:none;padding-top:4px}
+.cmd h4 code{font-size:15px;background:var(--accent-soft);color:var(--accent)}
+.row{display:grid;grid-template-columns:118px 1fr;gap:4px 12px;margin-top:8px}
+.row > .k{font-size:13px;color:var(--muted);font-weight:600;padding-top:3px}
+.row > .v > p{margin:0}
+.row > .v > ul{margin:0;padding-left:18px}
+
+/* exam family card */
+.fam{background:var(--surface);border:2px solid var(--line);border-radius:14px;margin-top:16px;overflow:hidden}
+.fam.is-done{border-color:var(--tip)}
+.fam-top{padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+.fam-top h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meta{margin-top:6px;font-size:14px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin:2px 4px 2px 0;white-space:nowrap}
+.hot{background:var(--hot-bg);color:var(--hot)}
+.warm{background:var(--warm-bg);color:var(--warm)}
+.cool{background:var(--cool-bg);color:var(--cool)}
+.src{background:var(--accent-soft);color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0}
+.steps > li{padding:14px 20px;border-top:1px solid var(--line);position:relative}
+.steps > li:first-child{border-top:none}
+.sn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;align-items:center;justify-content:center;margin-right:8px;flex:none}
+.st{display:flex;align-items:center;font-weight:600;margin-bottom:6px}
+.steps p{margin:6px 0 0}
+.steps ol,.steps ul{margin:6px 0 0;padding-left:22px}
+blockquote.exam{margin:8px 0 0;padding:10px 14px;background:#fafaf6;border:1px solid #e3e1d3;border-left:4px solid #b9b28e;border-radius:0 8px 8px 0;font-size:15px}
+blockquote.exam .yr{display:block;font-size:12px;font-weight:700;color:#7a7350;margin-bottom:2px}
+mark{background:#fff0a8;padding:0 2px;border-radius:3px}
+.tw{margin:6px 0 0;padding-left:0;list-style:none}
+.tw li{padding:4px 0 4px 22px;position:relative}
+.tw li::before{content:"↻";position:absolute;left:0;color:var(--warm);font-weight:700}
+.done-row{padding:12px 20px;border-top:1px solid var(--line);background:#fafbfc;display:flex;gap:8px;align-items:center;font-size:14px}
+.done-row input{width:18px;height:18px;accent-color:var(--tip)}
+.row > .v,.steps > li,.block,.fam,.words,.check,details > .in{min-width:0}
+pre{max-width:100%}
+.copywrap{position:relative;height:0}
+
+/* notes */
+.note{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:15px}
+.note b{display:block;font-size:12px;margin-bottom:2px;letter-spacing:.02em}
+.tip{background:var(--tip-bg);color:#14472a}
+.tip b{color:var(--tip)}
+.trap{background:var(--trap-bg);color:#5a3000}
+.trap b{color:var(--trap)}
+
+/* details */
+details{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#fbfcfd}
+details > summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:14px;color:var(--accent);list-style:none}
+details > summary::-webkit-details-marker{display:none}
+details > summary::before{content:"▸ ";}
+details[open] > summary::before{content:"▾ ";}
+details > .in{padding:0 12px 12px}
+
+/* flowchart */
+.fc{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0 0;font-size:14px}
+.fc .n{border:2px solid #5c6b78;background:#fff;padding:6px 14px;text-align:center;max-width:340px}
+.fc .t{border-radius:999px}
+.fc .io{transform:skewX(-14deg)}
+.fc .io > span{display:inline-block;transform:skewX(14deg)}
+.fc .d{border-color:var(--warm);background:var(--warm-bg);border-radius:6px}
+.fc .d::before{content:"◇ ";color:var(--warm)}
+.fc .ar{color:#5c6b78;line-height:1;padding:2px 0}
+.fc .side{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* simulink block chain */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.blk{border:1.5px solid #5c6b78;border-radius:6px;padding:3px 9px;font-size:13px;background:#fff;font-family:ui-monospace,Consolas,monospace}
+.chain .to{color:#5c6b78}
+
+/* tables */
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:#f3f6f8}
+
+/* home map */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}
+.map a{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--accent)}
+.map .mt{font-weight:600}
+.map .ms{font-size:13px;color:var(--muted);margin-top:2px}
+.map .prog{font-size:12px;margin-top:6px;color:var(--tip);font-weight:600}
+.copy{position:absolute;right:6px;top:12px;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--muted);z-index:1}
+pre.code{padding-right:64px}
+.check{background:#f6f2fb;border:1px solid #ddd0f0;border-radius:14px;padding:14px 18px;margin-top:16px}
+.check h3{font-size:16px;color:#5b3596}
+footer{margin-top:40px;font-size:14px;color:var(--muted);text-align:center}
+
+@media (max-width:620px){
+  .row{grid-template-columns:1fr}
+  .row > .k{padding-top:6px}
+  .words dl{grid-template-columns:1fr}
+  .words dd{margin-bottom:6px}
+  .steps > li,.fam-top,.block{padding-left:14px;padding-right:14px}
+  pre{font-size:12.5px}
+}
+@media print{.bar,.done-row,.copy{display:none} details{border:none} details > .in{display:block}}
+</style>
+</head>
+<body>
+<nav class="bar"><div class="in">
+  <a class="home" href="#top">ELE222</a>
+  <a href="#l1" data-sec="l1">L1 Basics</a>
+  <a href="#l2" data-sec="l2">L2 Matrices</a>
+  <a href="#l3" data-sec="l3">L3 Plots</a>
+  <a href="#l4" data-sec="l4">L4 Functions</a>
+  <a href="#l5" data-sec="l5">L5 Input/output</a>
+  <a href="#l6" data-sec="l6">L6 Decisions</a>
+  <a href="#l7" data-sec="l7">L7 Loops</a>
+  <a href="#l8" data-sec="l8">L8 Fitting</a>
+  <a href="#s1" data-sec="s1">Simulink 1</a>
+  <a href="#s2" data-sec="s2">Simulink 2</a>
+  <a href="#s3" data-sec="s3">Simulink 3</a>
+  <a href="#s4" data-sec="s4">Simulink 4</a>
+</div></nav>
+<div class="wrap" id="top">

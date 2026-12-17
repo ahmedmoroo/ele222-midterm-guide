@@ -1,0 +1,298 @@
+<section class="lec" id="l2">
+<div class="lec-head">
+  <div class="num">Lecture 2</div>
+  <h2>Matrices, and solving circuits with them</h2>
+  <p>In the exam: every circuit question (mesh, 3-phase) and the feeder table. This is the most important lecture.</p>
+</div>
+
+<div class="words">
+  <h3>Words you need</h3>
+  <dl>
+    <dt>matrix</dt><dd>A table of numbers with rows and columns. A vector is a matrix with one row (or one column).</dd>
+    <dt>row / column</dt><dd>A row goes across ↔. A column goes down ↕. Size is written rows × columns.</dd>
+    <dt>; inside [ ]</dt><dd>Starts a new row. <code>[1 2 ; 3 4]</code> is 2 rows × 2 columns. (Different from <code>;</code> at the end of a line.)</dd>
+    <dt>index</dt><dd>The position of an element. <code>A(2,3)</code> = row 2, column 3.</dd>
+    <dt>' (apostrophe)</dt><dd>Transpose: turns rows into columns. <code>[1 2 3]'</code> becomes a column.</dd>
+    <dt>.* ./ .^</dt><dd>Multiply, divide, power <b>element by element</b>. The dot means "pair up the elements".</dd>
+    <dt>loop current</dt><dd>In mesh analysis you imagine one current going round each closed loop (I1, I2). Real branch currents come from them.</dd>
+    <dt>KVL</dt><dd>Kirchhoff's voltage law: around any closed loop, the voltage rises from sources = the voltage drops across resistors.</dd>
+    <dt>impedance Z</dt><dd>The AC version of resistance: Z = R + jωL for a coil, ω = 2πf.</dd>
+    <dt>phasor</dt><dd>An AC voltage written as size∠angle, like 120∠60°. In MATLAB: <code>120*(cosd(60)+j*sind(60))</code>.</dd>
+  </dl>
+</div>
+
+<div class="block">
+  <h3>The commands</h3>
+
+  <div class="cmd">
+    <h4><code>[1 2 ; 3 4]</code> · build a matrix</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Spaces separate the numbers in a row; <code>;</code> starts the next row.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">A = [4 -2 ; -2 6]      % 2 rows, 2 columns
+B = [2 ; 6]            % 2 rows, 1 column</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">A =
+     4    -2
+    -2     6
+B =
+     2
+     6</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>The resistance (or impedance) matrix of every circuit, and the source vector.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>A(r,c)</code>, <code>A(:,c)</code>, <code>A(r,:)</code> · pick elements out</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p><code>A(r,c)</code> is the element in row r, column c. A colon <code>:</code> alone means "all": <code>A(:,2)</code> is all of column 2.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">M = [5 8 3 ; 1 2 3 ; 2 4 6];
+x1 = M(2,3)            % row 2, column 3
+x2 = M(:,1)'           % all of column 1, turned into a row with '
+I = [1.2 ; 1.4];
+I1 = I(1)              % a vector needs only one index</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">x1 =
+     3
+x2 =
+     5     1     2
+I1 =
+    1.2000</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>After solving a circuit, <code>I(1)</code> is loop current I1 and <code>I(2)</code> is I2.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>.*</code> <code>./</code> <code>.^</code> · element-by-element maths</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Pairs up two vectors of the same length: 1st with 1st, 2nd with 2nd… Without the dot, <code>*</code> means matrix multiplication, which is different and usually gives an error here.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">V = [10 20 30];
+I = [1 2 3];
+P = V.*I               % power = V times I, element by element
+Isq = I.^2             % square every element</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">P =
+    10    40    90
+Isq =
+     1     4     9</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Power factor <code>pf = P./S</code>, losses <code>abs(I).^2*R</code>, impedance sweeps <code>1./(w*C)</code>. If two vectors meet with <code>*</code>, <code>/</code> or <code>^</code>, you need the dot.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>A\B</code> or <code>inv(A)*B</code> · solve a set of equations</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><p>Finds the unknowns X in <code>A*X = B</code>. <code>\</code> is the backslash key (above Enter), not <code>/</code>. The doctor often writes <code>inv(A)*B</code> or <code>A^-1*B</code>; all three give the same answer.</p></div>
+      <div class="k">Example</div><div class="v"><pre class="code">% 2x + y = 5   and   x - y = 1
+A = [2 1 ; 1 -1];      % numbers in front of x and y, one row per equation
+B = [5 ; 1];           % numbers on the right of =
+X = A\B                % solve</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">X =
+     2
+     1</pre><p>So x = 2 and y = 1.</p></div>
+      <div class="k">In the exam</div><div class="v"><p>Every circuit: A = resistances or impedances, B = source voltages, X = loop currents.</p></div>
+    </div>
+  </div>
+
+  <div class="cmd">
+    <h4><code>sortrows(M,c)</code>, <code>size(M)</code>, <code>rand</code> · sort, measure, random</h4>
+    <div class="row">
+      <div class="k">What it does</div><div class="v"><ul><li><code>sortrows(M,4)</code>: reorders the rows so column 4 goes from small to big. Each row stays together.</li><li><code>[r,c] = size(M)</code>: number of rows and columns. <code>length(M)</code>: the bigger of the two.</li><li><code>rand(1,24)</code>: 24 random numbers between 0 and 1.</li></ul></div>
+      <div class="k">Example</div><div class="v"><pre class="code">M = [1 50 ; 2 20 ; 3 40];
+Ms = sortrows(M,2)     % sort by column 2
+[r, c] = size(M)</pre></div>
+      <div class="k">MATLAB prints</div><div class="v"><pre class="out">Ms =
+     2    20
+     3    40
+     1    50
+r =
+     3
+c =
+     2</pre></div>
+      <div class="k">In the exam</div><div class="v"><p>Feeder parts (j), (k), (l).</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="block">
+  <h3>The mesh method: from a circuit to a matrix</h3>
+  <p style="margin:4px 0 0">This is the skill behind 4 exam questions. Learn it once here. The circuit is from Final 2021 (and Sheet 2 Q8, Q11).</p>
+  <img src="guide-img/fin_21_mesh.jpg" alt="Circuit with E1 = 6 V, R1 = 2 ohm, R2 = 2 ohm with E2 = 4 V in the middle branch, R3 = 4 ohm, E3 = 2 V" style="margin-top:10px;width:520px">
+  <ol style="margin:10px 0 0;padding-left:22px">
+    <li><b>Draw one clockwise loop current in each window.</b> I1 in the left loop (a-b-c-d), I2 in the right loop (d-c-e-f).</li>
+    <li><b>Write KVL for loop 1.</b> R1 carries only I1. R2 is shared, so it carries I1 − I2.<br>
+      2·I1 + 2·(I1 − I2) = E1 − E2 &nbsp;→&nbsp; <b>4·I1 − 2·I2 = 6 − 4</b></li>
+    <li><b>Write KVL for loop 2.</b> R2 carries I2 − I1, R3 carries only I2.<br>
+      2·(I2 − I1) + 4·I2 = E2 + E3 &nbsp;→&nbsp; <b>−2·I1 + 6·I2 = 4 + 2</b></li>
+    <li><b>Put the numbers in front of I1, I2 into A, the right-hand sides into B, and solve.</b></li>
+  </ol>
+  <pre class="code">R1 = 2;  R2 = 2;  R3 = 4;           % resistances (ohm)
+E1 = 6;  E2 = 4;  E3 = 2;           % sources (V)
+z = [R1+R2  -R2 ; -R2  R2+R3];      % resistance matrix: diagonal = loop total, off-diagonal = minus the shared R
+E = [E1-E2 ; E2+E3];                % source vector (sources in each loop)
+I = z\E                             % loop currents I1 and I2
+IR2 = I(1) - I(2)                   % real current in the shared resistor R2</pre>
+  <pre class="out">I =
+    1.2000
+    1.4000
+IR2 =
+   -0.2000</pre>
+  <div class="note tip"><b>THE PATTERN (works for any 2-loop circuit)</b>Diagonal = sum of all R in that loop. Off-diagonal = minus the shared R. Right side = sources in that loop (+ if it pushes current the clockwise way, − if against). The doctor's model answer for this circuit uses exactly <code>[6-E2 ; 2+E2]</code>, so E2 subtracts in loop 1 and adds in loop 2.</div>
+  <div class="note trap"><b>CHECK</b>Sheet 2 Q8 gives the answer: the current in the 4 Ω resistor is 1.4 A. That is I2. ✓</div>
+</div>
+
+<div class="part-title">EXAM QUESTIONS YOU CAN NOW SOLVE</div>
+
+<article class="fam" id="q-feeder">
+  <div class="fam-top">
+    <h3>The 24-hour feeder table (12 parts)</h3>
+    <div class="meta"><span class="pill cool">1 of 4 finals</span><span class="pill src">Sheet 1 Q19, word for word</span> Final 2024 Q4 · 12 marks · solved in Lecture 2</div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/feeder.jpg" alt="Feeder table: hourly kW and kVAr for 24 hours" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2024 · Q4 (same as Sheet 1 Q19)</span>Write a script M-file to read the measured active and reactive powers, then: (a) calculate the feeder loading in VA each hour and draw the loading curve; (b) find the maximum loading and its hour; (c) find the average daily loading; (d) draw the power factor with time and find the worst and best power factor and their hours; (e) find the circuit breaker rating current (safety factor 125%, 380 V line voltage); (f) at what hour is the feeder heavily loaded; (g) draw voltage and current sine waves at hour 7; (h) draw the reactive power needed to keep pf at 0.95 lagging; (i) build a matrix of kW, kVAr, I, pf and S for every hour; (j) sort it by current; (k) find its rows, columns and length; (l) repeat (i) with a random voltage within ±5%.</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>Type the table as two vectors, P (kW) and Q (kVAr). Then every part is one or two lines using the formulas you know from power: S = √(P² + Q²), pf = P/S, I = S/(√3·V).</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Type <code>hr</code>, <code>P</code>, <code>Q</code> (multiply by 1000 to get W and VAr).</li><li>S with <code>abs(P + j*Q)</code>; this is the same as √(P²+Q²).</li><li>Use <code>max</code>, <code>min</code>, <code>mean</code> with two outputs to get the value and the hour.</li><li>Build the matrix with columns, then <code>sortrows</code> and <code>size</code>.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+hr = 1:24;                                    % the 24 hours
+P = [1370 1120 1050 980 980 1075 1230 1450 1509 1520 1640 1750 ...
+     1720 1740 1680 1530 1630 1760 1850 2020 1980 1720 1660 1580]*1000;   % W  (... continues the line)
+Q = [550 530 500 460 500 520 520 650 540 605 700 720 ...
+     715 685 695 590 635 750 780 800 820 715 650 600]*1000;               % VAr
+%% (a) loading in VA and its curve
+S = abs(P + j*Q);                             % S = sqrt(P^2 + Q^2) for every hour
+plot(hr,S), grid on, xlabel('daily hour'), ylabel('S (VA)')
+%% (b) maximum loading and its hour
+[S_max, hr_max] = max(S)
+%% (c) average loading
+S_mean = mean(S)
+%% (d) power factor, best and worst
+pf = P./S;                                    % ./ because P and S are vectors
+figure, plot(hr,pf), grid on, xlabel('daily hour'), ylabel('pf')
+[pf_best, hr_best] = max(pf)
+[pf_worst, hr_worst] = min(pf)
+%% (e) circuit breaker current
+I = S/(sqrt(3)*380);                          % 3-phase: S = sqrt(3) * V_line * I
+I_CB = 1.25*max(I)                            % 125% of the largest current
+%% (f) heavily loaded hour = the hour of maximum S
+hr_heavy = hr_max
+%% (g) voltage and current waves at hour 7
+t = 0:0.0001:0.04;                            % two cycles of 50 Hz
+theta = acos(pf(7));                          % angle between V and I at hour 7
+v = 380*sqrt(2)*sin(2*pi*50*t);               % peak = rms * sqrt(2)
+i7 = I(7)*sqrt(2)*sin(2*pi*50*t - theta);     % current lags by theta
+figure, plotyy(t,v,t,i7), grid on             % two y-axes: volts and amps
+%% (h) reactive power for pf = 0.95 lagging
+Qc = Q - P*tan(acos(0.95));                   % what a capacitor must supply each hour
+figure, plot(hr,Qc), grid on, xlabel('daily hour'), ylabel('Qc (VAr)')
+%% (i) matrix of all data
+M = [hr' P' Q' I' pf' S'];                    % ' turns each row into a column
+%% (j) sort by current (column 4)
+Ms = sortrows(M,4)
+%% (k) rows, columns, length
+[rows, cols] = size(Ms)
+len = length(Ms)
+%% (l) random voltage within +/-5%
+V = 380 + 380*0.05*(2*rand(1,24) - 1);        % between 361 and 399 V
+I2 = S./(sqrt(3)*V);
+M2 = [hr' P' Q' I2' pf' S'];</pre>
+      <p><b>What MATLAB prints</b> (the important lines, checked in Octave):</p>
+      <pre class="out">S_max = 2.1726e+06        hr_max = 20
+S_mean = 1.6502e+06
+pf_best = 0.9415          hr_best = 9
+pf_worst = 0.8908         hr_worst = 5
+I_CB = 4126.2
+hr_heavy = 20
+rows = 24     cols = 6     len = 24</pre>
+      <p><b>On paper</b>, sketch the two curves like this:</p>
+      <img src="guide-img/pl_feeder.png" alt="Loading curve peaking at hour 20, and power factor curve between 0.89 and 0.94">
+      <div class="note tip"><b>READ 2.1726e+06</b>"e+06" means × 10⁶. So the peak loading is 2.1726 MVA, at 8 pm (hour 20).</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>It was copied word for word from the sheet, so the main risk is running out of time. Practise writing it in under 20 minutes.</li><li>The lecture finds the current with <code>conj(S./(sqrt(3)*V_line))</code> using complex S. Taking <code>abs</code> of that gives the same numbers as above.</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Using the same P and Q: (1) how many hours have a power factor below 0.9? (2) What is the total energy in the day, in kWh?</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">n_low = length(find(pf < 0.9))     % find gives the positions where pf < 0.9
+E_day = sum(P)/1000                % each hour counts once: kW * 1 h, summed</pre>
+        <pre class="out">n_low = 1
+E_day = 36544</pre>
+        <p>Only hour 5 has pf below 0.9 (0.8908). The day's energy is 36 544 kWh.</p>
+        <p><code>find</code> is taught properly in Lecture 6.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<article class="fam" id="q-3ph">
+  <div class="fam-top">
+    <h3>Balanced 3-phase circuit: IbB and VAN at 100 Hz</h3>
+    <div class="meta"><span class="pill warm">2 of 4 finals</span><span class="pill src">Sheet 2 Q13</span> Final 2022 Q4(a) · Final 2023 Q2a(i) · the sweep part is in <a href="#q-sweep">Lecture 5</a></div>
+  </div>
+  <ol class="steps">
+    <li><div class="st"><span class="sn">1</span>How it shows up</div>
+      <img src="guide-img/fin_22_3ph.jpg" alt="Balanced 3-phase star circuit: sources 120 at 60, -60 and 180 degrees; line 2 ohm + 1.6 mH; load 10 ohm + 10 mH per phase" style="margin-top:4px">
+      <blockquote class="exam"><span class="yr">Final 2022 Q4 and Final 2023 Q2a</span>The circuit represents a balanced three-phase circuit; the load is star connected. Write a MATLAB M-file (one program) to: (a) find the line current I<sub>bB</sub> and the phase voltage V<sub>AN</sub> using mesh-current analysis. f = 100 Hz. Use disp and fprintf to display the results (I<sub>bB</sub> and V<sub>AN</sub> are complex).</blockquote>
+    </li>
+    <li><div class="st"><span class="sn">2</span>The idea in plain words</div>
+      <p>The same mesh method as above, with impedances instead of resistances. Loop 1 goes a → A → N → B → b, loop 2 goes b → B → N → C → c. Each line is 2 Ω + 1.6 mH; each load phase is 10 Ω + 10 mH.</p>
+    </li>
+    <li><div class="st"><span class="sn">3</span>Plan</div>
+      <ol><li>Write the three source phasors with <code>cosd</code>/<code>sind</code>.</li><li>Impedances: Z = R + j·2πf·L.</li><li>Matrix: diagonal = everything in the loop, off-diagonal = minus the shared part (zBN + zbB).</li><li>IbB = I2 − I1 (the b line carries both loops). VAN = I1 · zAN.</li></ol>
+    </li>
+    <li><div class="st"><span class="sn">4</span>The answer</div>
+      <pre class="code">clear all, clc
+%% System data and impedance matrix
+f = 100;                                     % Hz
+van = 120*(cosd(60)  + j*sind(60));          % 120 at 60 degrees
+vbn = 120*(cosd(-60) + j*sind(-60));         % 120 at -60 degrees
+vcn = 120*(cosd(180) + j*sind(180));         % 120 at 180 degrees
+zaA = 2 + j*2*pi*f*1.6e-3;   zbB = zaA;  zcC = zaA;   % line: R + j*w*L  (1.6e-3 = 1.6 mH)
+zAN = 10 + j*2*pi*f*10e-3;   zBN = zAN;  zCN = zAN;   % load phase
+%% Mesh solving
+A = [zaA+zAN+zBN+zbB   -(zBN+zbB) ;
+     -(zBN+zbB)        zcC+zCN+zBN+zbB];
+B = [van-vbn ; vbn-vcn];                     % source in each loop
+I = A\B;                                     % I(1) = I1, I(2) = I2
+IbB = I(2) - I(1);                           % line b carries I2 one way and I1 the other
+VAN = I(1)*zAN;                              % voltage across load phase A
+disp(' ====== the results of part-1 ====== ')
+fprintf('The current IbB = %f %+fj A \n', real(IbB), imag(IbB))
+fprintf('The voltage VAN = %f %+fj V \n', real(VAN), imag(VAN))</pre>
+      <p><b>What MATLAB prints</b> (checked in Octave; it matches the doctor's slide):</p>
+      <pre class="out"> ====== the results of part-1 ======
+The current IbB = -0.189946 -8.544886j A
+The voltage VAN = 49.139634 +88.172302j V</pre>
+      <div class="note tip"><b>HOW fprintf PRINTS A COMPLEX NUMBER</b>fprintf can't print complex numbers directly, so you print the real part and the imaginary part separately. <code>%f</code> = a number with 6 decimals. <code>%+f</code> = the same, always with a + or − sign. <code>\n</code> = new line. More in <a href="#l5">Lecture 5</a>.</div>
+    </li>
+    <li><div class="st"><span class="sn">5</span>Twists he has used</div>
+      <ul class="tw"><li>Part (b): sweep f from 25 to 250 Hz with a <code>for</code> loop. Part (c): the same without a loop, plus powers. Both are in <a href="#q-sweep">Lecture 5</a>.</li><li>"or another suitable method": since the circuit is balanced you can also do one phase only, <code>IaA = van/(zaA+zAN)</code>. That shortcut is used in part (c).</li></ul>
+    </li>
+    <li><div class="st"><span class="sn">6</span>Try it yourself</div>
+      <p>Change f to 50 Hz and find |IbB| (the magnitude) and the angle of VAN in degrees.</p>
+      <details><summary>Show the answer</summary><div class="in">
+        <pre class="code">IbB_mag = abs(IbB)
+VAN_deg = angle(VAN)*180/pi</pre>
+        <pre class="out">IbB_mag = 9.5685
+VAN_deg = 60.548</pre>
+        <p>Lower frequency → smaller jωL → slightly bigger current.</p>
+      </div></details>
+    </li>
+  </ol>
+</article>
+
+<div class="check">
+  <h3>Check yourself before Lecture 3</h3>
+  <p style="margin:4px 0 0">Sheet 2 Q1: <code>a = [12 17 3 6]</code>, <code>b = [5 8 3 ; 1 2 3 ; 2 4 6]</code>. Find x1 = the 2nd value of a, x2 = the 3rd column of b, x3 = the 3rd row of b, x4 = the diagonal of b (b₁₁, b₂₂, b₃₃).</p>
+  <details><summary>Show the answer</summary><div class="in">
+    <pre class="code">x1 = a(1,2)                      % 17   (or simply a(2))
+x2 = b(:,3)                      % 3 ; 3 ; 6
+x3 = b(3,:)                      % 2 4 6
+x4 = [b(1,1) b(2,2) b(3,3)]      % 5 2 6</pre>
+  </div></details>
+</div>
+</section>

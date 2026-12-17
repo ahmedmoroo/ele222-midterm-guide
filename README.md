@@ -1,14 +1,27 @@
-# ELE222 Complete Study Guide (Midterm + Final)
+# ELE222 Finals Guide (lecture by lecture)
 
-Unified study guide for **Computer Applications (ELE222)** — Damietta University, Electrical Engineering Department.
+Study guide for **Computer Applications (ELE222)**, Damietta University, Electrical Engineering.
 
-## What's Included
-- **Lectures 1–7 (MATLAB Core):** Basics, Matrices & Circuits, Plotting, Functions, I/O, Selection & Logic, Loops & Flowcharts.
-- **Final-Only MATLAB Extras:** AC Voltage/Current Phase Shift & Power Factor Detector (`UPF / Lead / Lag`), Double-Variable Mesh Sweep (`E1`, `E3` + `plossfun.m`), Practical 0.7 V Half-Wave Rectifier (`find`, no loops), Vector Multiples of 3.
-- **Lecture 8 (Numerical Techniques):** Linear & Cubic Spline Interpolation (`interp1`), Polynomial Curve Fitting (`polyfit` / `polyval`), plus Mid 2020 Q3 solved.
-- **Part II — MATLAB Simulink (from `All Sheets.pdf`):**
-  - Official 30-Block Exam Reference Chart (Fig. VII) with 1-sentence exam functions & key parameters.
-  - Decisions (`Switch` / `If-Action`), Logic Gates vs `Fcn` block, `For-Iterator`, `MATLAB Function`, `To Workspace`, and MATLAB Simulink Scripting (`new_system`, `add_block`, `add_line`, `sim`).
-  - Calculus, Algebraic Equations, and 1st/2nd-Order Differential Equations (4-step exam recipe).
-  - **All Sheet Exercises 1–9** + **All Past Final Simulink Questions (2020/21 – 2023/24):** Van der Pol ODE (`Goto`/`From`), Odd Harmonics, 5-NAND / XOR + `Fcn` + `TruthTable`, 3-Phase Full-Bridge Rectifier without diodes, Half-Wave SCR Thyristor Firing-Angle Gate Control, PID Feedback Loop Analysis, and Complex Vector Currents.
-- **Interactive Mode Switcher:** Toggle between **All (Full Course)**, **Final Focus (New + Simulink)**, and **MUST DO Only**.
+Live site: https://ahmedmoroo.github.io/ele222-midterm-guide/
+
+## How it is organised
+- **Lectures 1 → 8, then Simulink 1 → 4**, in teaching order.
+- Each lecture starts with **Words you need**, then the commands, each in the same four parts:
+  what it does · a tiny example · what MATLAB prints · where the exam uses it.
+- Then the **exam questions you can now solve**: every question from the finals of 2020/21 – 2023/24,
+  placed at the lecture where you can first solve it. Each has the same six steps:
+  how it shows up (exact exam wording) · the idea in plain words · plan · the answer · twists he has used · try it yourself.
+- Tick **I can do this** on each question; progress is saved in the browser and shown on the map.
+
+All MATLAB answers were run in Octave to check the printed output. Plots are drawn from the same formulas.
+
+## Editing
+The page is built from `src/*.html`. Edit those, then run:
+
+```
+python src/build.py
+```
+
+It joins the parts into `index.html` and escapes everything inside `<pre>` blocks, so code can be written as-is.
+
+The previous version of the guide is kept as `old-guide.html`.
